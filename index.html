@@ -157,13 +157,13 @@
     transition: all 0.16s;
   }
   .nav-tab::before {
-    content: "";
-    display: inline-block;
-    width: 15px;
-    height: 15px;
-    flex-shrink: 0;
-    background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C8860A' stroke-width='2'%3E%3Cpolygon points='12,2 22,12 12,22 2,12'/%3E%3Ccircle cx='12' cy='12' r='4' stroke='%231E4BFF'/%3E%3C/svg%3E");
-  }
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  background: url('tab-emblem.png') center / contain no-repeat;
+}
   .nav-tab:hover { color: var(--ink); }
   .nav-tab.active {
     background: var(--surface);
@@ -521,45 +521,23 @@
   .act-header h2 { font-size: 20px; }
   .act-header span { font-size: 13px; color: var(--ink-sub); }
 
-  /* ================= MOLDURA ORNAMENTAL IN-BETWEEN THEATER (CSS/SVG PURO) ================= */
   .mission-card {
-    position: relative;
-    overflow: visible;
-    background: var(--surface);
-    border: 2px solid color-mix(in srgb, var(--gold) 55%, var(--border));
-    border-radius: 16px;
-    padding: 20px 22px;
-    box-shadow:
-      inset 0 0 0 3px var(--surface),
-      inset 0 0 0 4px color-mix(in srgb, var(--cobalt) 35%, transparent),
-      var(--shadow-sm);
-    transition: opacity 0.2s, border-color 0.2s;
-  }
-  .mission-card::before,
-  .mission-card::after {
-    content: "";
-    position: absolute;
-    width: 22px;
-    height: 22px;
-    pointer-events: none;
-    border: 3px solid var(--gold);
-  }
-  .mission-card::before {
-    top: -1px;
-    left: -1px;
-    border-right: none;
-    border-bottom: none;
-    border-top-left-radius: 14px;
-    box-shadow: 3px 3px 0 -1px var(--cobalt-soft);
-  }
-  .mission-card::after {
-    bottom: -1px;
-    right: -1px;
-    border-left: none;
-    border-top: none;
-    border-bottom-right-radius: 14px;
-    box-shadow: -3px -3px 0 -1px var(--cobalt-soft);
-  }
+  position: relative;
+  overflow: visible;
+  background: var(--surface);
+  border: 18px solid transparent;
+  border-image-source: url('frame-ui.jpg');
+  border-image-slice: 140 140 fill;
+  border-image-repeat: stretch;
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  transition: opacity 0.2s, transform 0.15s;
+}
+.mission-card::before,
+.mission-card::after {
+  display: none;
+}
   .mission-card:hover { border-color: var(--gold); }
   .mission-card.done { opacity: 0.56; }
   .mission-card.hidden-item { display: none !important; }
