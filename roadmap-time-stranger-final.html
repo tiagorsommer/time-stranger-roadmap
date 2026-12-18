@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digimon Story: Time Stranger — Guia Tático & Roadmap 100% AP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F4EF;
+    --bg-alt: #ECE8DF;
+    --surface: #FFFFFF;
+    --surface-sub: #FAF9F5;
+    --border: #E2DDD2;
+    --border-strong: #C9C1B2;
+    --ink: #121622;
+    --ink-sub: #4B5568;
+    --ink-muted: #7C8597;
+
+    --cobalt: #1E4BFF;
+    --cobalt-soft: rgba(30, 75, 255, 0.09);
+    --gold: #C8860A;
+    --gold-soft: rgba(200, 134, 10, 0.12);
+    --crimson: #D9384A;
+    --crimson-soft: rgba(217, 56, 74, 0.10);
+    --emerald: #0F9D68;
+    --emerald-soft: rgba(15, 157, 104, 0.11);
+
+    --p-loyalty: #475569;
+    --p-wisdom: #6D28D9;
+    --p-philanthropy: #DB2777;
+    --p-valor: #DC2626;
+    --p-amicability: #0284C7;
+
+    --a-vaccine: #1D4ED8;
+    --a-data: #059669;
+    --a-virus: #7C3AED;
+    --a-unknown: #334155;
+    --a-free: #0F766E;
+
+    --shadow-sm: 0 2px 8px rgba(18, 22, 34, 0.05);
+    --shadow-md: 0 10px 30px rgba(18, 22, 34, 0.08);
+    --shadow-lg: 0 20px 50px rgba(18, 22, 34, 0.16);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0B0F1A;
+    --bg-alt: #111827;
+    --surface: #141C2E;
+    --surface-sub: #1A243B;
+    --border: #25324D;
+    --border-strong: #374A70;
+    --ink: #F1F5F9;
+    --ink-sub: #94A3B8;
+    --ink-muted: #64748B;
+
+    --cobalt: #4C7CFF;
+    --cobalt-soft: rgba(76, 124, 255, 0.16);
+    --gold: #F59E0B;
+    --gold-soft: rgba(245, 158, 11, 0.16);
+    --crimson: #FB7185;
+    --crimson-soft: rgba(251, 113, 133, 0.16);
+    --emerald: #10B981;
+    --emerald-soft: rgba(16, 185, 129, 0.16);
+
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: clip;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  h1, h2, h3, h4, .font-head { font-family: 'Space Grotesk', sans-serif; margin: 0; letter-spacing: -0.02em; }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+  img { max-width: 100%; display: block; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--cobalt);
+    transform: rotate(45deg);
+    box-shadow: 0 0 0 3px var(--cobalt-soft);
+    flex-shrink: 0;
+  }
+  .nav-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    background: var(--bg-alt);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    background: transparent;
+    color: var(--ink-sub);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.16s;
+  }
+  .nav-tab::before {
+    content: "";
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C8860A' stroke-width='2'%3E%3Cpolygon points='12,2 22,12 12,22 2,12'/%3E%3Ccircle cx='12' cy='12' r='4' stroke='%231E4BFF'/%3E%3C/svg%3E");
+  }
+  .nav-tab:hover { color: var(--ink); }
+  .nav-tab.active {
+    background: var(--surface);
+    color: var(--cobalt);
+    box-shadow: var(--shadow-sm);
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 680px) {
+    .topbar-inner { flex-direction: column; align-items: stretch; gap: 8px; }
+    .nav-tabs { width: 100%; }
+    .top-actions { justify-content: flex-start; }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    min-height: 36px;
+  }
+  .btn:hover { border-color: var(--cobalt); color: var(--cobalt); background: var(--cobalt-soft); }
+  .btn.primary { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+  .btn.primary:hover { filter: brightness(1.08); color: #fff; }
+  .btn.gold { background: var(--gold); border-color: var(--gold); color: #fff; }
+  .btn.gold:hover { filter: brightness(1.08); color: #fff; }
+  .btn.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .btn.danger:hover { border-color: var(--crimson); color: var(--crimson); background: var(--crimson-soft); }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: #0D1322;
+    color: #F8FAFC;
+    border-bottom: 3px solid var(--gold);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.34;
+    filter: saturate(1.15);
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, rgba(11, 15, 26, 0.94) 0%, rgba(11, 15, 26, 0.78) 55%, rgba(30, 75, 255, 0.25) 100%);
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: clamp(28px, 4vw, 48px) 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+    gap: 28px;
+    align-items: center;
+  }
+  @media (max-width: 900px) { .hero-inner { grid-template-columns: 1fr; } }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #FCD34D;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(252, 211, 77, 0.35);
+    padding: 4px 11px;
+    border-radius: 99px;
+    margin-bottom: 12px;
+  }
+  .hero h1 { font-size: clamp(28px, 4.2vw, 44px); line-height: 1.08; color: #FFFFFF; }
+  .hero p { color: #CBD5E1; margin: 12px 0 0; max-width: 64ch; font-size: 15px; }
+  .hero-cover-card {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    background: #0F172A;
+  }
+  .hero-cover-card img { width: 100%; height: auto; }
+  .hero-cover-cap {
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #94A3B8;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .container { max-width: 1320px; margin: 0 auto; padding: 24px 16px 56px; }
+  .page-view { display: none; }
+  .page-view.active { display: block; animation: fadeIn 0.22s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .dash-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 980px) { .dash-grid { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .panel-title {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-sub);
+  }
+
+  .mini-team-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 720px) { .mini-team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .mini-digi {
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 6px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+    position: relative;
+    overflow: visible;
+  }
+  .mini-digi:hover {
+    transform: translateY(-3px);
+    border-color: var(--cobalt);
+    box-shadow: var(--shadow-md);
+  }
+  .mini-digi.must { border-color: var(--gold); }
+  .must-pill {
+    position: absolute;
+    top: -7px;
+    right: 6px;
+    z-index: 2;
+    background: var(--gold);
+    color: #fff;
+    font-size: 8.5px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 99px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
+  .mini-digi .d-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 11.5px;
+    line-height: 1.15;
+    margin-top: 6px;
+    color: var(--ink);
+  }
+  .mini-digi .d-role { font-size: 10px; color: var(--ink-muted); margin-top: 2px; }
+
+  .digi-img-wrap {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto;
+    border-radius: 12px;
+    background: radial-gradient(circle at 50% 35%, var(--bg-alt), var(--surface));
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: zoom-in;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .digi-img-wrap.sm { width: 44px; height: 44px; border-radius: 9px; margin: 0; }
+  .digi-img-wrap.md { width: 68px; height: 68px; border-radius: 13px; margin: 0; }
+  .digi-img-wrap.lg { width: 96px; height: 96px; border-radius: 16px; margin: 0; }
+  .digi-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 3px;
+    transition: transform 0.2s;
+  }
+  .digi-img-wrap:hover img { transform: scale(1.08); }
+  .digi-fallback {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 800;
+    font-size: clamp(9px, 2.2vw, 11.5px);
+    color: var(--cobalt);
+    text-align: center;
+    padding: 4px;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 580px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+  .kpi {
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .kpi.highlight {
+    background: var(--gold-soft);
+    border-color: color-mix(in srgb, var(--gold) 45%, transparent);
+  }
+  .kpi .val { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.1; color: var(--cobalt); }
+  .kpi.highlight .val { color: var(--gold); }
+  .kpi .lbl { font-size: 11px; color: var(--ink-sub); margin-top: 2px; }
+
+  .prog-bar-wrap { margin-top: 10px; }
+  .prog-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-sub); margin-bottom: 5px; gap: 8px; flex-wrap: wrap; }
+  .prog-track { height: 8px; border-radius: 99px; background: var(--bg-alt); overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--cobalt), var(--emerald)); transition: width 0.3s ease; }
+
+  .disc-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .disc-pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 8px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .disc-pill b { font-family: 'JetBrains Mono', monospace; color: var(--emerald); }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .act-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pill-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-sub);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .pill-btn:hover { background: var(--bg-alt); color: var(--ink); }
+  .pill-btn.active { background: var(--cobalt-soft); color: var(--cobalt); border-color: color-mix(in srgb, var(--cobalt) 35%, transparent); }
+  .search-input {
+    background: var(--surface-sub);
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    padding: 7px 12px;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    width: 220px;
+    max-width: 100%;
+  }
+  .search-input:focus { outline: none; border-color: var(--cobalt); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .badge.Loyalty { background: var(--p-loyalty); }
+  .badge.Wisdom { background: var(--p-wisdom); }
+  .badge.Philanthropy { background: var(--p-philanthropy); }
+  .badge.Valor { background: var(--p-valor); }
+  .badge.Amicability { background: var(--p-amicability); }
+  .badge.Vaccine { background: var(--a-vaccine); }
+  .badge.Data { background: var(--a-data); }
+  .badge.Virus { background: var(--a-virus); }
+  .badge.Unknown { background: var(--a-unknown); }
+  .badge.Free { background: var(--a-free); }
+
+  .el { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; color: #fff; }
+  .Fogo { background: #DC2626; } .Água { background: #0284C7; } .Gelo { background: #0EA5E9; }
+  .Elétrico { background: #CA8A04; } .Terra { background: #92400E; } .Vento { background: #0D9488; }
+  .Planta { background: #16A34A; } .Luz { background: #D97706; } .Trevas { background: #581C87; }
+  .Aço { background: #475569; } .Null { background: #64748B; }
+
+  .act-section { display: grid; gap: 16px; margin-bottom: 28px; }
+  .act-section.hidden-act { display: none; }
+  .act-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--cobalt);
+    box-shadow: var(--shadow-sm);
+  }
+  .act-header h2 { font-size: 20px; }
+  .act-header span { font-size: 13px; color: var(--ink-sub); }
+
+  /* ================= MOLDURA ORNAMENTAL IN-BETWEEN THEATER (CSS/SVG PURO) ================= */
+  .mission-card {
+    position: relative;
+    overflow: visible;
+    background: var(--surface);
+    border: 2px solid color-mix(in srgb, var(--gold) 55%, var(--border));
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow:
+      inset 0 0 0 3px var(--surface),
+      inset 0 0 0 4px color-mix(in srgb, var(--cobalt) 35%, transparent),
+      var(--shadow-sm);
+    transition: opacity 0.2s, border-color 0.2s;
+  }
+  .mission-card::before,
+  .mission-card::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+    border: 3px solid var(--gold);
+  }
+  .mission-card::before {
+    top: -1px;
+    left: -1px;
+    border-right: none;
+    border-bottom: none;
+    border-top-left-radius: 14px;
+    box-shadow: 3px 3px 0 -1px var(--cobalt-soft);
+  }
+  .mission-card::after {
+    bottom: -1px;
+    right: -1px;
+    border-left: none;
+    border-top: none;
+    border-bottom-right-radius: 14px;
+    box-shadow: -3px -3px 0 -1px var(--cobalt-soft);
+  }
+  .mission-card:hover { border-color: var(--gold); }
+  .mission-card.done { opacity: 0.56; }
+  .mission-card.hidden-item { display: none !important; }
+
+  .m-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .m-title-grp { display: flex; align-items: center; gap: 11px; flex-wrap: wrap; }
+  .m-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--cobalt-soft);
+    color: var(--cobalt);
+  }
+  .mission-card.done .m-num { background: var(--emerald-soft); color: var(--emerald); }
+  .m-title-grp h3 { font-size: 19px; }
+
+  .ap-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: var(--gold-soft);
+    color: var(--gold);
+    white-space: nowrap;
+  }
+  .ap-badge.zero { background: var(--bg-alt); color: var(--ink-muted); font-weight: 500; }
+
+  .m-block { margin-top: 14px; }
+  .block-lbl {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-bottom: 7px;
+  }
+  .route-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .route-node {
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 7px;
+    font-size: 13px;
+  }
+  .route-sep { color: var(--gold); font-weight: 700; }
+
+  .boss-list { display: grid; gap: 8px; }
+  .boss-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 12px;
+  }
+
+  .sub-panel {
+    margin-top: 14px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 13px 16px;
+  }
+  .sub-panel.evo { border-left: 4px solid var(--gold); }
+  .sub-panel.an { border-left: 4px solid var(--p-wisdom); }
+
+  input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--emerald);
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .ck-row {
+    display: grid;
+    grid-template-columns: 22px 1fr auto;
+    gap: 5px 11px;
+    align-items: start;
+    padding: 8px 0;
+    border-top: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .ck-row:first-of-type { border-top: none; padding-top: 2px; }
+  .ck-row.done .ck-text { opacity: 0.5; text-decoration: line-through; }
+
+  .evo-item {
+    display: grid;
+    grid-template-columns: 22px auto 1fr;
+    gap: 10px 14px;
+    align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .evo-item:first-of-type { border-top: none; padding-top: 2px; }
+  .evo-item.done .evo-info { opacity: 0.5; }
+  .evo-item.done .evo-title { text-decoration: line-through; }
+  .evo-portraits { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .evo-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; }
+  .stat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 5px 0; }
+  .stat-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink-sub);
+  }
+  .stat-chip.disc { border-color: var(--emerald); color: var(--emerald); background: var(--emerald-soft); }
+  .stat-chip s { opacity: 0.55; margin-right: 4px; }
+  @media (max-width: 640px) {
+    .evo-item { grid-template-columns: 22px 1fr; }
+    .evo-portraits, .evo-info { grid-column: 2; }
+  }
+
+  .scan-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .scan-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .scan-btn.key { border-color: var(--gold); color: var(--gold); }
+  .scan-btn[aria-pressed="true"] {
+    background: var(--emerald-soft);
+    border-color: var(--emerald);
+    color: var(--emerald);
+    text-decoration: line-through;
+  }
+
+  .tip-note {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--cobalt-soft);
+    border-left: 3px solid var(--cobalt);
+    font-size: 13.5px;
+  }
+
+  .rank-gate {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 2px solid var(--gold);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+  }
+  .rank-gate-banner {
+    position: relative;
+    padding: 20px 22px;
+    background: #0F172A;
+    color: #fff;
+    overflow: hidden;
+  }
+  .rank-gate-banner img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.28;
+  }
+  .rank-gate-banner > div { position: relative; z-index: 2; }
+  .rank-gate-banner h3 { font-size: 24px; color: #FCD34D; }
+  .rank-gate-banner p { margin: 4px 0 0; font-size: 14px; color: #E2E8F0; }
+  .rank-gate-body { padding: 16px 20px; }
+
+  .builds-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 900px) { .builds-grid { grid-template-columns: 1fr; } }
+  .build-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .build-card.core-build { border-top: 4px solid var(--gold); }
+  .build-head { display: flex; gap: 16px; align-items: center; }
+  .build-meta h3 { font-size: 21px; }
+  .build-spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  @media (max-width: 480px) { .build-spec-grid { grid-template-columns: 1fr; } }
+  .spec-box {
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 11px;
+    font-size: 12.5px;
+  }
+  .spec-box b { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 2px; }
+  .evo-chain-track {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .chain-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 8px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .chain-step.owned {
+    background: var(--emerald-soft);
+    border-color: var(--emerald);
+    color: var(--emerald);
+  }
+
+  .trees-header-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+  @media (max-width: 860px) { .trees-header-panel { grid-template-columns: 1fr; } }
+  .tree-selector { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tree-tab-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.16s;
+  }
+  .tree-tab-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+    box-shadow: var(--shadow-md);
+  }
+  .tree-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 980px) { .tree-workspace { grid-template-columns: 1fr; } }
+
+  .board-frame {
+    background: #0E1424;
+    border: 2px solid var(--border-strong);
+    border-radius: 18px;
+    padding: 16px;
+    color: #F8FAFC;
+    box-shadow: var(--shadow-md);
+  }
+  .board-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11.5px; color: #CBD5E1; margin-bottom: 10px; }
+  .leg-chip { display: inline-flex; align-items: center; gap: 5px; }
+  .leg-chip i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+  .node-inspector {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 76px;
+  }
+
+  .cross-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 28px; }
+  @media (max-width: 960px) { .cross-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .cross-grid { grid-template-columns: 1fr; } }
+  .cross-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cross-card.unlocked {
+    border-color: var(--emerald);
+    background: color-mix(in srgb, var(--emerald-soft) 45%, var(--surface));
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(10, 14, 24, 0.82);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 780px;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 24px;
+    box-shadow: var(--shadow-lg);
+  }
+  .lightbox-grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 22px; align-items: start; }
+  @media (max-width: 700px) { .lightbox-grid { grid-template-columns: 1fr; } }
+  .lightbox-art-stage {
+    background: radial-gradient(circle at 50% 40%, var(--bg-alt), var(--surface-sub));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+  }
+  .lightbox-art-stage img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    margin: 0 auto;
+    transition: transform 0.25s ease;
+    cursor: zoom-in;
+  }
+  .lightbox-art-stage img.zoomed { transform: scale(1.45); cursor: zoom-out; }
+  .modal-box textarea {
+    width: 100%;
+    height: 180px;
+    margin: 12px 0;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-sub);
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 200;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 11px 18px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: all 0.22s ease;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  footer { border-top: 1px solid var(--border); background: var(--surface); padding: 28px 20px; font-size: 13px; color: var(--ink-sub); }
+  .footer-inner { max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-mini">
+      <span class="brand-dot"></span>
+      <span>TIME STRANGER · GUIA 100% AP</span>
+    </div>
+
+    <nav class="nav-tabs" id="mainNav" aria-label="Páginas do Guia">
+      <button type="button" class="nav-tab active" data-page="roadmap">1. Roadmap (M13–M42)</button>
+      <button type="button" class="nav-tab" data-page="team">2. Time Endgame &amp; Builds</button>
+      <button type="button" class="nav-tab" data-page="trees">3. 5 Árvores de Skills</button>
+      <button type="button" class="nav-tab" data-page="cross">4. Cross Arts &amp; Farm AP</button>
+    </nav>
+
+    <div class="top-actions">
+      <button type="button" class="btn" id="themeToggle" title="Alternar Modo Claro/Escuro">☾ Modo Noturno</button>
+      <button type="button" class="btn" id="openBackup">Backup JSON</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="hero-bg" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1984270/library_hero.jpg" alt="Digimon Story Time Stranger Banner" onerror="this.style.display='none'">
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-kicker">✦ DIGITAL WORLD: ILIAD · EDIÇÃO TÁTICA COMPLETA</div>
+      <h1>Digimon Story: Time Stranger<br>Guia Tático &amp; Roadmap 100% AP</h1>
+      <p>Planejamento completo da <strong>Missão 13 ao Pós-Jogo (Rank 10)</strong> focado no meta de Endgame ao redor de <strong>Mastemon</strong> e <strong>Venusmon</strong>, com todas as 5 Árvores de Agent Skills (incluindo Cross Arts) e rastreamento total de Anomaly Points.</p>
+    </div>
+    <div class="hero-cover-card">
+      <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1984270/header.jpg" alt="Capa oficial Digimon Story Time Stranger" onerror="this.parentElement.style.display='none'">
+      <div class="hero-cover-cap">
+        <span>M13 → M42 + PÓS-JOGO</span>
+        <span>5 ÁRVORES · 100% AP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <section class="page-view active" id="page-roadmap">
+    <div class="dash-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">◈ Time Endgame (Clique na arte para Zoom &amp; Build)</span>
+          <button type="button" class="btn" style="padding:4px 10px;min-height:28px;font-size:11.5px" onclick="switchPage('team')">Ver Builds Completas →</button>
+        </div>
+        <div class="mini-team-grid" id="miniTeamGrid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">✦ Telemetria de Anomaly Points &amp; Descontos</span>
+          <label style="font-size:12px;color:var(--ink-sub);display:flex;align-items:center;gap:6px">
+            AP Inicial:
+            <input type="number" id="initApMain" min="0" style="width:72px;padding:3px 7px;border-radius:7px;border:1px solid var(--cobalt);background:var(--surface-sub);color:var(--cobalt);font-family:'JetBrains Mono',monospace;font-weight:700">
+          </label>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="val" id="kMis">0/30</div><div class="lbl">Missões</div></div>
+          <div class="kpi"><div class="val" id="kGain">350</div><div class="lbl">AP Ganhos</div></div>
+          <div class="kpi"><div class="val" id="kSpent">0</div><div class="lbl">AP Gastos</div></div>
+          <div class="kpi highlight"><div class="val" id="kBal">350</div><div class="lbl">Saldo Livre</div></div>
+        </div>
+        <div class="prog-bar-wrap">
+          <div class="prog-meta">
+            <span>Progresso 100% das 5 Árvores de Skills</span>
+            <strong class="font-mono" id="kTreePct">0%</strong>
+          </div>
+          <div class="prog-track"><div class="prog-fill" id="kTreeBar" style="width:0%"></div></div>
+        </div>
+        <div class="disc-strip" id="discStrip"></div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="act-pills" id="actPills">
+        <button type="button" class="pill-btn active" data-act="all">Todos os Atos</button>
+        <button type="button" class="pill-btn" data-act="act1">Ato I (M13–M19)</button>
+        <button type="button" class="pill-btn" data-act="act2">Rank 5 &amp; M20–M27</button>
+        <button type="button" class="pill-btn" data-act="act3">Rank 7 &amp; M28–M33</button>
+        <button type="button" class="pill-btn" data-act="act4">Rank 8+ &amp; M34–M42</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <input type="search" class="search-input" id="roadSearch" placeholder="Buscar chefe, área, side quest...">
+        <button type="button" class="btn" id="btnHideDone">Ocultar concluídas</button>
+      </div>
+    </div>
+
+    <div id="roadmapFeed"></div>
+  </section>
+
+  <section class="page-view" id="page-team">
+    <div class="panel" style="margin-bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px">
+      <div>
+        <h2 style="font-size:24px">Melhor Time de Endgame / Mega+ (Núcleo Mastemon + Venusmon)</h2>
+        <p style="margin:4px 0 0;color:var(--ink-sub)">Construído para máxima sinergia de <strong>Overheal + Combo Magic + Debuff Stack</strong> e cobertura total contra Chefes com Reflect Mágico, Apollomon e os 7 Demon Lords.</p>
+      </div>
+      <div class="badge" style="background:var(--gold);padding:6px 12px;font-size:12px">3 TITULARES + 3 RESERVAS TÁTICOS</div>
+    </div>
+    <div class="builds-grid" id="buildsGrid"></div>
+  </section>
+
+  <section class="page-view" id="page-trees">
+    <div class="trees-header-panel">
+      <div>
+        <h2 style="font-size:24px">Todas as 5 Árvores de Agent Skills (100% Completas)</h2>
+        <p style="margin:4px 0 0;color:var(--ink-sub);font-size:14px">
+          Todos os nós começam <strong>NÃO GASTOS (0 aplicado)</strong>. Defina quantos APs você possui, marque os nós comprados e clique em <strong>Exportar Resumo</strong>.
+        </p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--surface-sub);padding:10px 14px;border-radius:12px;border:1px solid var(--border)">
+          <label style="font-size:13px;font-weight:700">Meus APs Iniciais:</label>
+          <input type="number" id="initApTrees" min="0" style="width:90px;padding:5px 9px;border-radius:8px;border:1px solid var(--cobalt);background:var(--surface);color:var(--cobalt);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px">
+          <span style="font-size:13px">Saldo: <strong class="font-mono" id="treeSaldo" style="color:var(--gold)">350 AP</strong></span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button type="button" class="btn primary" id="btnExportTrees" style="flex:1">Exportar meu estado das Árvores</button>
+          <button type="button" class="btn danger" id="btnClearTrees">Zerar Árvores</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:18px;padding:14px 18px">
+      <div class="prog-meta">
+        <span><strong>Meta 100% AP:</strong> Preenchimento Total das 5 Árvores</span>
+        <span class="font-mono" id="globalTreeStats">0 / 0 nós · 0 / 0 AP</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="globalTreeBar" style="width:0%"></div></div>
+    </div>
+
+    <div class="tree-selector" id="treeSelector">
+      <button type="button" class="tree-tab-btn active" data-tree="Loyalty"><span class="badge Loyalty">Agent</span> Bonds of Loyalty (Cross Arts)</button>
+      <button type="button" class="tree-tab-btn" data-tree="Wisdom"><span class="badge Wisdom">INT</span> Bonds of Wisdom</button>
+      <button type="button" class="tree-tab-btn" data-tree="Philanthropy"><span class="badge Philanthropy">SPI</span> Bonds of Philanthropy</button>
+      <button type="button" class="tree-tab-btn" data-tree="Valor"><span class="badge Valor">ATK</span> Bonds of Valor</button>
+      <button type="button" class="tree-tab-btn" data-tree="Amicability"><span class="badge Amicability">DEF</span> Bonds of Amicability</button>
+    </div>
+
+    <div class="tree-workspace">
+      <div class="board-frame">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <h3 id="activeTreeTitle" style="font-size:19px;color:#fff">Bonds of Loyalty</h3>
+          <span class="font-mono" id="activeTreeCount" style="font-size:12.5px;color:#FCD34D">0 / 0 nós</span>
+        </div>
+        <div class="board-legend">
+          <span class="leg-chip"><i style="background:#1E293B;border:1px solid #475569"></i>Não gasto</span>
+          <span class="leg-chip"><i style="background:#D97706;border:1px solid #FDE047"></i>Comprado / Ativo</span>
+          <span class="leg-chip"><i style="background:#1E4BFF;border:1px solid #93C5FD"></i>Selecionado</span>
+        </div>
+        <div id="skillBoardContainer"></div>
+      </div>
+
+      <aside class="node-inspector" id="nodeInspector">
+        <div class="panel-title" style="margin-bottom:8px">◈ Inspetor de Habilidade</div>
+        <p style="color:var(--ink-sub);font-size:13.5px;margin:0">Clique em qualquer quadrado da árvore ao lado para ver detalhes e marcar/desmarcar.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="page-view" id="page-cross">
+    <div class="panel" style="margin-bottom:18px">
+      <h2 style="font-size:23px">As 9 Cross Arts do Protagonista (Bonds of Loyalty)</h2>
+      <p style="margin:4px 0 0;color:var(--ink-sub);font-size:14px">Habilidades ativas disparadas pelo Agente durante a batalha. Marcar aqui sincroniza automaticamente com a árvore <strong>Bonds of Loyalty</strong>.</p>
+    </div>
+    <div class="cross-grid" id="crossArtsGrid"></div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 style="font-size:22px">Rastreador Mestre de Side Quests (Farm 100% AP — M13 à M42+)</h2>
+          <p style="margin:3px 0 0;color:var(--ink-sub);font-size:13.5px">Todas as Side Quests com Anomaly Points a partir da Missão 13 sincronizadas com o Roadmap.</p>
+        </div>
+        <div class="ap-badge" id="masterSqSummary" style="font-size:13px;padding:6px 14px">0 / 0 AP</div>
+      </div>
+      <div id="masterSqList"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div style="max-width:78ch">
+      <strong>Créditos e Direitos Autorais:</strong> Digimon e Digimon Story: Time Stranger © Akiyoshi Hongo, Toei Animation e Bandai Namco Entertainment Inc. Artes oficiais do Digimon Reference Book e capturas promocionais usadas apenas para referência pessoal sem fins comerciais.
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button type="button" class="btn danger" id="btnResetAll">Resetar Tudo</button>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="lightboxModal">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 id="lbName" style="font-size:24px">Digimon</h2>
+        <span id="lbAttr" class="badge Vaccine">Vaccine</span>
+      </div>
+      <button type="button" class="btn" id="closeLightbox">Fechar ✕</button>
+    </div>
+    <div class="lightbox-grid">
+      <div class="lightbox-art-stage">
+        <img id="lbImg" src="" alt="">
+        <div style="margin-top:10px;display:flex;justify-content:center;gap:8px">
+          <button type="button" class="btn" id="btnToggleZoom">Alternar Zoom</button>
+        </div>
+      </div>
+      <div id="lbDetails" style="display:grid;gap:10px"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="backupModal">
+  <div class="modal-box" style="max-width:560px">
+    <h3 id="backupTitle" style="font-size:20px">Backup &amp; Restauração (JSON)</h3>
+    <p id="backupDesc" style="font-size:13.5px;color:var(--ink-sub);margin:6px 0 0">Copie o código abaixo para salvar seu progresso ou cole um backup anterior para restaurar.</p>
+    <textarea id="backupArea" spellcheck="false"></textarea>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+      <button type="button" class="btn primary" id="btnCopyArea">Copiar Texto</button>
+      <button type="button" class="btn" id="btnRestoreJson">Restaurar JSON</button>
+      <button type="button" class="btn" id="closeBackup">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copiado!</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const STORAGE_KEY = 'ts_iliad_guide_v4';
+  let S = { initAP: 350, theme: 'light' };
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved && typeof saved === 'object') S = { ...S, ...saved };
+  } catch (e) {}
+
+  const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); } catch (e) {} };
+  const isOn = k => !!S[k];
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  const showToast = msg => {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2400);
+  };
+
+  const applyTheme = () => {
+    document.documentElement.setAttribute('data-theme', S.theme || 'light');
+    $('themeToggle').textContent = S.theme === 'dark' ? '☀ Modo Claro' : '☾ Modo Noturno';
+  };
+  applyTheme();
+  $('themeToggle').addEventListener('click', () => {
+    S.theme = S.theme === 'dark' ? 'light' : 'dark';
+    save();
+    applyTheme();
+  });
+
+  const DIGI_DB = {
+    'Mastemon': {
+      api: 'Mastemon', slug: 'mastemon', attr: 'Vaccine', role: 'Magic Nuke DPS · Obrigatória', core: true,
+      pers: 'Astute (Wisdom)', pSkill: 'Combo Magic (dispara a magia 2x com HP alto)',
+      sigs: 'Holy Desire (reduz res. a Luz + bônus vs Evil) · Chaos Degradation (dano % HP)',
+      attach: 'Magma Fall III, Thunder Fall III, Gale Storm III, Full Metal Pile III',
+      equip: "Blue Steel Data Fragment · The Sky God's Thunderbolt",
+      chain: ['DemiDevimon', 'Devimon', 'LadyDevimon', 'Gatomon', 'Angewomon', 'Mastemon'],
+      note: 'Fusão DNA exige Angewomon (Tolerant) + LadyDevimon (Enlightened) no Rank 7. Após fundir, troque a Mastemon para Astute (Wisdom) para ativar Combo Magic!'
+    },
+    'Venusmon': {
+      api: 'Venusmon', slug: 'venusmon', attr: 'Vaccine', role: 'Healer Suprema & Overheal · Obrigatória', core: true,
+      pers: 'Overprotective (Philanthropy)', pSkill: 'Great Embrace (dobra o HP máximo via Overheal)',
+      sigs: 'LOVE YOU (cura massiva + overheal + limpa debuffs) · Healing Therapy',
+      attach: 'Safety Guard, Restore, X-Revive, X-Aura',
+      equip: "Multiwall · Hiroko's Hot Perm Rods",
+      chain: ['Renamon', 'Kyubimon', 'Taomon', 'Venusmon'],
+      note: 'Abre toda luta com LOVE YOU dobrando o HP da equipe e garantindo o gatilho de Combo Magic da Mastemon.'
+    },
+    'Lilithmon': {
+      api: 'Lilithmon', slug: 'lilithmon', attr: 'Virus', role: 'Debuffer Mágico & Veneno · Titular', core: true,
+      pers: 'Astute (Wisdom)', pSkill: 'Planning Ahead (reduz DEF/SPI dos chefes por 3 turnos)',
+      sigs: 'Phantom Pain (dano Trevas + Deadly Poison / Injury que bloqueia cura)',
+      attach: 'Spell Boost, Acceleration Boost, Character Reversal, Reset Body',
+      equip: 'Darkness Guard DX · INT Augment Chip',
+      chain: ['DemiDevimon', 'Devimon', 'LadyDevimon', 'Lilithmon'],
+      note: 'Crie 2 LadyDevimon (via DemiDevimon ou Impmon): uma vai para a DNA da Mastemon e a segunda evolui para Lilithmon!'
+    },
+    'Imperialdramon: Paladin Mode': {
+      api: 'Imperialdramon_Paladin_Mode', slug: 'imperialdramonpaladinmode', attr: 'Vaccine', role: 'Physical DPS Anti-Reflect · Reserva', core: false,
+      pers: 'Daring (Valor)', pSkill: 'Valor Boost / Crit Focus',
+      sigs: 'Omni Sword (dano físico massivo de Luz que ignora barreiras mágicas)',
+      attach: 'Attack Charge Field, Acceleration Boost, Cross Counter',
+      equip: 'Omni Blade (requisito) · ATK Augment Chip III',
+      chain: ['Veemon', 'Wormmon', 'Paildramon', 'Imperialdramon_FM', 'Imperialdramon: Paladin Mode'],
+      note: 'Substitui a Mastemon em chefes com Reflect Mágico (SkullSeadramon, UltimateBrachiomon). Libera no Rank 8 com a Omni Blade.'
+    },
+    'Lotosmon': {
+      api: 'Lotosmon', slug: 'lotusmon', attr: 'Data', role: 'Debuffer Luz & Anti-Apollomon · Reserva', core: false,
+      pers: 'Astute (Wisdom) / Sociable', pSkill: 'Magic Break / Support Aura',
+      sigs: "Seven's Fantasia (AoE Luz + debuff -30% DEF/SPI que empilha com Lilithmon)",
+      attach: 'Holy Light III, X-Aura, Mental Charge Field, Dispel',
+      equip: 'SPI Augment Chip III · Status Barrier',
+      chain: ['Palmon', 'Togemon', 'Lilymon', 'Lotosmon'],
+      note: 'Essencial contra Apollomon (Missão 39) e sinergia absurda com Mastemon amplificando dano de Luz.'
+    },
+    'Apocalymon': {
+      api: 'Apocalymon', slug: 'apocalymon', attr: 'Unknown', role: 'Shredder de HP% (20% fixo) · Reserva', core: false,
+      pers: 'Zealous / Daring (Valor)', pSkill: 'HP Shred / Tanky Core',
+      sigs: 'Darkness Zone (dano fixo de 20% do HP atual — derrete chefes esponja do NG+)',
+      attach: 'Safety Guard, Character Reversal, Guard Charge Field, X-Revive',
+      equip: 'HP Augment Chip III · Multiwall',
+      chain: ['Piedmon', 'Machinedramon', 'Apocalymon'],
+      note: 'Meta absoluto contra os 7 Demon Lords e Chronomon no Endgame/Mega+.'
+    },
+    'Angewomon': { api: 'Angewomon', slug: 'angewomon', attr: 'Vaccine', role: 'Base DNA Mastemon', pers: 'Tolerant (Philanthropy)' },
+    'LadyDevimon': { api: 'LadyDevimon', slug: 'ladydevimon', attr: 'Virus', role: 'Base DNA Mastemon & Lilithmon', pers: 'Enlightened (Wisdom)' },
+    'Gatomon': { api: 'Gatomon', slug: 'tailmon', attr: 'Vaccine', role: 'Champion (Linha Mastemon)', pers: 'Tolerant (Philanthropy)' },
+    'DemiDevimon': { api: 'DemiDevimon', slug: 'picodevimon', attr: 'Virus', role: 'Rookie (Linha Mastemon/Lilithmon)', pers: 'Enlightened (Wisdom)' },
+    'Devimon': { api: 'Devimon', slug: 'devimon', attr: 'Virus', role: 'Champion (Linha Mastemon/Lilithmon)', pers: 'Enlightened (Wisdom)' },
+    'Renamon': { api: 'Renamon', slug: 'renamon', attr: 'Data', role: 'Rookie (Linha Venusmon)', pers: 'Enlightened (Wisdom)' },
+    'Kyubimon': { api: 'Kyubimon', slug: 'kyubimon', attr: 'Data', role: 'Champion (Linha Venusmon)', pers: 'Enlightened (Wisdom)' },
+    'Taomon': { api: 'Taomon', slug: 'taomon', attr: 'Data', role: 'Ultimate (Linha Venusmon)', pers: 'Enlightened → Philanthropy' },
+    'Veemon': { api: 'Veemon', slug: 'v-mon', attr: 'Free', role: 'Rookie (Linha Paladin Mode)', pers: 'Daring (Valor)' },
+    'Wormmon': { api: 'Wormmon', slug: 'wormmon', attr: 'Free', role: 'Rookie (Linha Paladin Mode)', pers: 'Friendly (Amicability)' },
+    'Paildramon': { api: 'Paildramon', slug: 'paildramon', attr: 'Free', role: 'Ultimate DNA (Linha Paladin Mode)', pers: 'Daring (Valor)' },
+    'Imperialdramon_FM': { api: 'Imperialdramon_Fighter_Mode', slug: 'imperialdramon_fm', attr: 'Free', role: 'Mega (Base Paladin Mode)', pers: 'Daring (Valor)' },
+    'Palmon': { api: 'Palmon', slug: 'palmon', attr: 'Data', role: 'Rookie (Linha Lotosmon)', pers: 'Sociable (Amicability)' },
+    'Togemon': { api: 'Togemon', slug: 'togemon', attr: 'Data', role: 'Champion (Linha Lotosmon)', pers: 'Sociable (Amicability)' },
+    'Lilymon': { api: 'Lilymon', slug: 'lilimon', attr: 'Data', role: 'Ultimate (Linha Lotosmon)', pers: 'Astute (Wisdom)' },
+    'Impmon': { api: 'Impmon', slug: 'impmon', attr: 'Virus', role: 'Rookie Alternativo p/ 2ª LadyDevimon', pers: 'Sly (Wisdom)' },
+    'Piedmon': { api: 'Piedmon', slug: 'piemon', attr: 'Virus', role: 'Base Apocalymon', pers: 'Sly (Wisdom)' },
+    'Machinedramon': { api: 'Machinedramon', slug: 'mugendramon', attr: 'Virus', role: 'Base Apocalymon', pers: 'Zealous (Valor)' },
+    'Fugamon': { api: 'Fugamon', slug: 'fugamon', attr: 'Virus', role: 'Chefe (M13 / M19)' },
+    'Ogremon': { api: 'Ogremon', slug: 'orgemon', attr: 'Virus', role: 'Chefe (M13 / M19)' },
+    'Hyogamon': { api: 'Hyougamon', slug: 'hyougamon', attr: 'Virus', role: 'Chefe (M13 / M19)' },
+    'Parrotmon': { api: 'Parrotmon', slug: 'parrotmon', attr: 'Vaccine', role: 'Chefe (M14)' },
+    'UltimateBrachiomon': { api: 'UltimateBrachimon', slug: 'ultimatebrachimon', attr: 'Data', role: 'Chefe (M15)' },
+    'Vulcanusmon': { api: 'Vulcanusmon', slug: 'vulcanusmon', attr: 'Data', role: 'Chefe Olympos XII (M15)' },
+    'Sharkmon': { api: 'Sharkmon', slug: 'sharkmon', attr: 'Virus', role: 'Chefe (M17)' },
+    'Cherrymon': { api: 'Cherrymon', slug: 'jyureimon', attr: 'Virus', role: 'Chefe (M18 / M30)' },
+    'Okuwamon': { api: 'Okuwamon', slug: 'okuwamon', attr: 'Virus', role: 'Chefe (M18)' },
+    'GranKuwagamon': { api: 'GranKuwagamon', slug: 'grankuwagamon', attr: 'Virus', role: 'Chefe (M19)' },
+    'Titamon': { api: 'Titamon', slug: 'titamon', attr: 'Virus', role: 'Chefe (M21)' },
+    'SkullSeadramon': { api: 'SkullSeadramon', slug: 'skullseadramon', attr: 'Virus', role: 'Chefe (M27)' },
+    'Lanamon': { api: 'Ranamon', slug: 'ranamon', attr: 'Data', role: 'Chefe (M28)' },
+    'Calmaramon': { api: 'Calamaramon', slug: 'calamaramon', attr: 'Data', role: 'Chefe (M28)' },
+    'CannonBeemon': { api: 'CannonBeemon', slug: 'cannonbeemon', attr: 'Virus', role: 'Chefe (M30)' },
+    'Witchmon': { api: 'Witchmon', slug: 'witchmon', attr: 'Data', role: 'Chefe (M31)' },
+    'TyrantKabuterimon': { api: 'TyrantKabuterimon', slug: 'tyrantkabuterimon', attr: 'Virus', role: 'Chefe (M31)' },
+    'Phantomon': { api: 'Phantomon', slug: 'fantomon', attr: 'Virus', role: 'Chefe (M32)' },
+    'KingEtemon': { api: 'KingEtemon', slug: 'kingetemon', attr: 'Virus', role: 'Chefe (M32)' },
+    'GrapLeomon': { api: 'GrappLeomon', slug: 'grappleomon', attr: 'Data', role: 'Chefe (M32)' },
+    'SkullMammothmon': { api: 'SkullMammothmon', slug: 'skullmammon', attr: 'Vaccine', role: 'Chefe (M33)' },
+    'Callismon': { api: 'Callismon', slug: 'callismon', attr: 'Virus', role: 'Chefe Colosseum (M33)' },
+    'Volcanomon': { api: 'Volcanomon', slug: 'volcamon', attr: 'Data', role: 'Chefe (M36)' },
+    'VenomMyotismon': { api: 'VenomMyotismon', slug: 'venomvamdemon', attr: 'Virus', role: 'Chefe (M36)' },
+    'Kimeramon': { api: 'Kimeramon', slug: 'chimairamon', attr: 'Data', role: 'Chefe (M36)' },
+    'ZombiePlutomon': { api: 'Plutomon', slug: 'plutomon', attr: 'Virus', role: 'Chefe Submundo (M37)' },
+    'Apollomon': { api: 'Apollomon', slug: 'apollomon', attr: 'Vaccine', role: 'Chefe Olympos XII (M39)' },
+    'Dianamon': { api: 'Dianamon', slug: 'dianamon', attr: 'Data', role: 'Chefe Olympos XII (M39)' },
+    'ClavisAngemon': { api: 'ClavisAngemon', slug: 'clavisangemon', attr: 'Vaccine', role: 'Chefe (M40)' },
+    'Junomon': { api: 'Junomon', slug: 'junomon', attr: 'Virus', role: 'Chefe Olympos XII (M40)' },
+    'Barbamon': { api: 'Barbamon', slug: 'barbamon', attr: 'Virus', role: 'Demon Lord (M42)' },
+    'Creepymon': { api: 'Creepymon', slug: 'demon', attr: 'Virus', role: 'Demon Lord (M42)' },
+    'Lilithmon_Boss': { api: 'Lilithmon', slug: 'lilithmon', attr: 'Virus', role: 'Demon Lord (M42)' },
+    'Leviamon': { api: 'Leviamon', slug: 'leviamon', attr: 'Virus', role: 'Demon Lord (M42)' },
+    'Lucemon': { api: 'Lucemon_Satan_Mode', slug: 'lucemon_sm', attr: 'Virus', role: 'Demon Lord (M42)' },
+    'Beelzemon': { api: 'Beelzemon_Blast_Mode', slug: 'beelzebumon_bm', attr: 'Virus', role: 'Demon Lord (M42)' },
+    'Belphemon': { api: 'Belphemon_Rage_Mode', slug: 'belphemon_rm', attr: 'Virus', role: 'Demon Lord (M42)' },
+    'Chronomon': { api: 'Chronomon_Holy_Mode', slug: 'chronomonhm', attr: 'Unknown', role: 'Chefe Final (M42)' }
+  };
+
+  const getPrimaryUrl = name => {
+    const d = DIGI_DB[name];
+    const api = d ? d.api : name.replace(/\s+/g, '_');
+    return `https://digi-api.com/images/digimon/w/${api}.png`;
+  };
+  const getFallbackUrl = name => {
+    const d = DIGI_DB[name];
+    const slug = d ? d.slug : name.toLowerCase().replace(/[^a-z0-9]/g, '');
+    return `https://digimon.net/cimages/digimon/${slug}.jpg`;
+  };
+
+  window.handleDigiImgErr = (img, name) => {
+    if (!img.dataset.triedFallback) {
+      img.dataset.triedFallback = '1';
+      img.src = getFallbackUrl(name);
+    } else {
+      img.style.display = 'none';
+      const fb = document.createElement('div');
+      fb.className = 'digi-fallback';
+      fb.textContent = name.replace('_Boss', '').replace('_FM', ' FM').slice(0, 14);
+      img.parentElement.appendChild(fb);
+    }
+  };
+
+  const renderDigiPortrait = (name, sizeCls = '') => {
+    const safeName = esc(name);
+    return `<div class="digi-img-wrap ${sizeCls}" onclick="event.preventDefault();event.stopPropagation();openDigiLightbox('${safeName}')" title="Clique para ampliar ${safeName}">
+      <img src="${getPrimaryUrl(name)}" alt="${safeName}" loading="lazy" onerror="handleDigiImgErr(this, '${safeName}')">
+    </div>`;
+  };
+
+  window.openDigiLightbox = name => {
+    const d = DIGI_DB[name] || { attr: 'Unknown', role: 'Digimon', pers: 'Livre' };
+    $('lbName').textContent = name.replace('_Boss', '').replace('_FM', ' (Fighter Mode)');
+    const attrEl = $('lbAttr');
+    attrEl.textContent = d.attr || 'Unknown';
+    attrEl.className = 'badge ' + (d.attr || 'Unknown');
+
+    const img = $('lbImg');
+    img.classList.remove('zoomed');
+    img.style.display = 'block';
+    delete img.dataset.triedFallback;
+    img.src = getPrimaryUrl(name);
+    img.onerror = () => {
+      if (!img.dataset.triedFallback) {
+        img.dataset.triedFallback = '1';
+        img.src = getFallbackUrl(name);
+      }
+    };
+
+    const rows = [
+      ['Papel / Categoria', d.role || 'Digimon do Guia'],
+      d.pers ? ['Personalidade Ideal', d.pers] : null,
+      d.pSkill ? ['Personality Skill', d.pSkill] : null,
+      d.sigs ? ['Habilidades Assinatura', d.sigs] : null,
+      d.attach ? ['Attachment Skills Recomendadas', d.attach] : null,
+      d.equip ? ['Equipamentos Ideais', d.equip] : null,
+      d.note ? ['Nota Tática', d.note] : null
+    ].filter(Boolean);
+
+    $('lbDetails').innerHTML = rows.map(([k, v]) => `
+      <div class="spec-box">
+        <b>${esc(k)}</b>
+        <span>${esc(v)}</span>
+      </div>
+    `).join('');
+
+    $('lightboxModal').classList.add('open');
+  };
+
+  $('closeLightbox').addEventListener('click', () => $('lightboxModal').classList.remove('open'));
+  $('lightboxModal').addEventListener('click', e => { if (e.target === $('lightboxModal')) $('lightboxModal').classList.remove('open'); });
+  $('btnToggleZoom').addEventListener('click', () => $('lbImg').classList.toggle('zoomed'));
+  $('lbImg').addEventListener('click', () => $('lbImg').classList.toggle('zoomed'));
+
+  const TREE_META = {
+    Loyalty: { name: 'Bonds of Loyalty (Agent Skills & Cross Arts)', color: '#475569', coreTxt: '★' },
+    Wisdom: { name: 'Bonds of Wisdom (INT · SPI · Magic)', color: '#6D28D9', coreTxt: '∞' },
+    Philanthropy: { name: 'Bonds of Philanthropy (HP · Cura · SPI)', color: '#DB2777', coreTxt: '♥' },
+    Valor: { name: 'Bonds of Valor (ATK · CRIT · SPD)', color: '#DC2626', coreTxt: '⚔' },
+    Amicability: { name: 'Bonds of Amicability (DEF · SPD · Bond)', color: '#0284C7', coreTxt: '✦' }
+  };
+
+  const buildPersonalityTree = (prefix, statMain, statSec, perfName1, perfName2) => [
+    { id: `${prefix}_st3`, col: 3, row: 0, icon: 'stairs', cost: 40, isStair: true, name: `3ª Digivolution of ${prefix} (-20%)`, desc: `Reduz em 20% os requisitos de stats para evoluir Digimons ${prefix} (acumula até -80%).` },
+    { id: `${prefix}_cp1`, col: 4, row: 0, icon: 'c', cost: 20, name: `CP Efficiency I (${prefix})`, desc: 'Aumenta o ganho de CP em batalha com Digimons deste grupo.' },
+    { id: `${prefix}_aff1`, col: 5, row: 0, icon: 'inf', cost: 50, name: `Deep Affinity I (${prefix})`, desc: `Aumenta +10% os ganhos de treino de ${statMain} no DigiFarm.` },
+    { id: `${prefix}_perf1`, col: 6, row: 0, icon: 'perf', cost: 100, name: `${perfName1} Perfection`, desc: `+25% em TODOS os atributos em batalha para Digimons ${prefix}.` },
+    { id: `${prefix}_cp2`, col: 1, row: 1, icon: 'c', cost: 20, name: `CP Efficiency II (${prefix})`, desc: 'Reduz o custo de Cross Arts quando a equipe tem Digimons deste grupo.' },
+    { id: `${prefix}_atk1`, col: 2, row: 1, icon: 'sword', cost: 40, name: `${statMain} Mastery II`, desc: `Aumenta permanentemente ${statMain} de todos os Digimons ${prefix}.` },
+    { id: `${prefix}_sh1`, col: 3, row: 1, icon: 'shield', cost: 20, name: `${statSec} Guard I`, desc: `Aumenta ${statSec} e resistência contra debuffs.` },
+    { id: `${prefix}_sh2`, col: 4, row: 1, icon: 'shield', cost: 40, name: `${statSec} Guard II`, desc: `Bônus intermediário de ${statSec} para o grupo.` },
+    { id: `${prefix}_sh3`, col: 5, row: 1, icon: 'shield', cost: 60, name: `${statSec} Guard III`, desc: `Bônus avançado de ${statSec} para o grupo.` },
+    { id: `${prefix}_spd2`, col: 7, row: 1, icon: 'run', cost: 45, name: `Swift Action II`, desc: 'Aumenta a velocidade (SPD) de ação na barra de turnos.' },
+    { id: `${prefix}_awk2`, col: 2, row: 2, icon: 'lion', cost: 80, name: `Awakening Potential II`, desc: 'Aumenta o limite de Talent ao converter Digimons deste grupo.' },
+    { id: `${prefix}_sp1`, col: 3, row: 2, icon: 'spiral', cost: 10, name: `Spirit Flow I`, desc: 'Recupera SP extra ao final de cada batalha.' },
+    { id: `${prefix}_run1`, col: 6, row: 2, icon: 'run', cost: 15, name: `Quick Step I`, desc: 'Conector rápido para a 2ª escada de Digivolução.' },
+    { id: `${prefix}_run2`, col: 7, row: 2, icon: 'run', cost: 30, name: `Quick Step II`, desc: 'Aumenta iniciativa e libera a 2ª escada.' },
+    { id: `${prefix}_st2`, col: 8, row: 2, icon: 'stairs', cost: 40, isStair: true, name: `2ª Digivolution of ${prefix} (-20%)`, desc: `Reduz em 20% os requisitos de stats para evoluir Digimons ${prefix}.` },
+    { id: `${prefix}_star2`, col: 2, row: 3, icon: 'star', cost: 20, name: `Talent Spark II`, desc: 'Bônus de atributos ao subir de nível.' },
+    { id: `${prefix}_star1`, col: 3, row: 3, icon: 'star', cost: 10, name: `Talent Spark I`, desc: 'Abre a rota esquerda para a 3ª e 4ª escadas.' },
+    { id: `${prefix}_hp1`, col: 6, row: 3, icon: 'heart', cost: 10, name: `Vitality I`, desc: 'Aumenta HP base e abre o acesso à 1ª escada.' },
+    { id: `${prefix}_cp0`, col: 7, row: 3, icon: 'c', cost: 15, name: `Bond Link I`, desc: 'Aumenta ganho de Bond em batalhas.' },
+    { id: `${prefix}_book1`, col: 4, row: 4, icon: 'book', cost: 10, name: `Study of ${prefix} I`, desc: `+EXP bônus para todos os Digimons ${prefix} no time.` },
+    { id: `${prefix}_perc`, col: 5, row: 4, icon: 'lion', cost: 30, name: `Peerless Perception`, desc: 'Aumenta chance de habilidades raras ao trocar personalidade.' },
+    { id: `${prefix}_st1`, col: 6, row: 4, icon: 'stairs', cost: 40, isStair: true, name: `1ª Digivolution of ${prefix} (-20%)`, desc: `Primeiro desconto de 20% nos stats de evolução de ${prefix}.` },
+    { id: `${prefix}_st4`, col: 2, row: 5, icon: 'stairs', cost: 40, isStair: true, name: `4ª Digivolution of ${prefix} (-20%)`, desc: `Fecha 80% de desconto máximo nos requisitos de stats de ${prefix}!` },
+    { id: `${prefix}_sw1`, col: 3, row: 5, icon: 'sword', cost: 20, name: `${statMain} Mastery I`, desc: `Conector para a 4ª escada de ${prefix}.` },
+    { id: `${prefix}_book2`, col: 4, row: 5, icon: 'book', cost: 20, name: `Study of ${prefix} II`, desc: 'Aumenta ainda mais o EXP ganho por Digimons deste grupo.' },
+    { id: `${prefix}_awk1`, col: 5, row: 5, icon: 'lion', cost: 90, name: `Awakening Sagacity`, desc: 'Aumenta significativamente Talent e stats bônus na conversão.' },
+    { id: `${prefix}_perf2`, col: 7, row: 6, icon: 'perf', cost: 100, name: `${perfName2} Perfection`, desc: `+25% em TODOS os atributos em batalha (sinergia Endgame).` }
+  ];
+
+  const TREES = {
+    Loyalty: [
+      { id: 'l_edu1', col: 1, row: 1, icon: 'book', cost: 50, name: 'Education: In-Training & Rookie', desc: '+EXP passivo escalável com Agent Rank para In-Training e Rookies.' },
+      { id: 'l_edu2', col: 1, row: 2, icon: 'book', cost: 50, name: 'Education: Champion', desc: '+EXP passivo escalável com Agent Rank para Champions.' },
+      { id: 'l_edu3', col: 1, row: 3, icon: 'book', cost: 50, name: 'Education: Ultimate', desc: '+EXP passivo escalável com Agent Rank para Ultimates.' },
+      { id: 'l_edu4', col: 1, row: 4, icon: 'book', cost: 50, name: 'Education: Armor & Hybrid', desc: '+EXP passivo escalável com Agent Rank para Armor/Hybrid.' },
+      { id: 'l_edu5', col: 1, row: 5, icon: 'book', cost: 50, name: 'Education: Mega & Mega+', desc: '+EXP passivo escalável com Agent Rank para Megas e Mega+.' },
+      { id: 'l_bond1', col: 2, row: 2, icon: 'heart', cost: 30, name: 'Bond of Strength I', desc: 'Aumenta o dano base de todas as Cross Arts com base no Bond do time.' },
+      { id: 'l_cp1', col: 2, row: 3, icon: 'c', cost: 30, name: 'Strategic CP Application', desc: 'Inicia batalhas com barra de CP parcialmente carregada.' },
+      { id: 'l_rec1', col: 2, row: 4, icon: 'shield', cost: 30, name: 'Agent Recovery Support', desc: 'Aumenta a eficácia de itens de cura e revive usados pelo protagonista.' },
+      { id: 'l_bond2', col: 3, row: 2, icon: 'star', cost: 40, name: 'Bond of Strength II', desc: 'Amplifica bônus de stats das Cross Arts Field e High Field.' },
+      { id: 'l_cp2', col: 3, row: 4, icon: 'spiral', cost: 40, name: 'CP Overcharge', desc: 'Gera CP extra ao explorar fraquezas elementais.' },
+      { id: 'ca_field', col: 6, row: 3, icon: 'cross', cost: 0, isCross: true, name: 'Cross Art: Field (Inicial)', desc: 'Aumenta ATK/INT/DEF/SPI de todo o time por 3 turnos. (Custo 0 AP — inicial).' },
+      { id: 'ca_burst', col: 6, row: 2, icon: 'cross', cost: 30, isCross: true, name: 'Cross Art: Burst', desc: 'Ataque combinado em área de alto dano que escala com o time ativo.' },
+      { id: 'ca_aura', col: 7, row: 2, icon: 'cross', cost: 40, isCross: true, name: 'Cross Art: Aura', desc: 'Buff defensivo + redução de dano recebido para sobreviver a ultimates de chefes.' },
+      { id: 'ca_reverse', col: 6, row: 4, icon: 'cross', cost: 40, isCross: true, name: 'Cross Art: Reverse', desc: 'Inverte afinidades de atributo (Vaccine/Data/Virus) do chefe temporariamente.' },
+      { id: 'ca_strike', col: 7, row: 3, icon: 'cross', cost: 40, isCross: true, name: 'Cross Art: Strike', desc: 'Golpe focado de alvo único com alta taxa de crítico e quebra de guarda.' },
+      { id: 'ca_break', col: 8, row: 2, icon: 'cross', cost: 50, isCross: true, name: 'Cross Art: Break', desc: 'Quebra escudos/barreiras de chefes e reduz DEF/SPI massivamente.' },
+      { id: 'ca_heal', col: 7, row: 4, icon: 'cross', cost: 50, isCross: true, name: 'Cross Art: Heal', desc: 'Cura HP e remove status negativos de toda a equipe sem gastar turno do Digimon.' },
+      { id: 'ca_revive', col: 8, row: 4, icon: 'cross', cost: 50, isCross: true, name: 'Cross Art: Revive', desc: 'Ressuscita aliados caídos com HP restaurado instantaneamente.' },
+      { id: 'ca_highfield', col: 8, row: 0, icon: 'perf', cost: 100, isCross: true, name: 'Cross Art: High Field', desc: 'Versão suprema de Field: buff massivo em todos os stats do time para chefes finais!' }
+    ],
+    Wisdom: buildPersonalityTree('Wisdom', 'INT', 'SPI', 'Astute', 'Enlightened'),
+    Philanthropy: buildPersonalityTree('Philanthropy', 'SPI', 'HP', 'Overprotective', 'Tolerant'),
+    Valor: buildPersonalityTree('Valor', 'ATK', 'CRIT', 'Daring', 'Zealous'),
+    Amicability: buildPersonalityTree('Amicability', 'DEF', 'SPD', 'Sociable', 'Friendly')
+  };
+
+  const ALL_NODES = {};
+  Object.entries(TREES).forEach(([treeKey, list]) => {
+    list.forEach(n => { ALL_NODES[n.id] = { ...n, tree: treeKey }; });
+  });
+
+  const getStairDiscount = tree => {
+    const count = (TREES[tree] || []).filter(n => n.isStair && isOn('n:' + n.id)).length;
+    return Math.min(80, count * 20);
+  };
+
+  const EVOS = {
+    devimon: { from: ['DemiDevimon'], to: 'Devimon', rank: 3, tree: 'Wisdom', pers: 'Enlightened', stats: [{ k: 'SP', v: 640 }, { k: 'SPD', v: 430 }], note: 'Faça 2 linhas de DemiDevimon/Impmon se quiser garantir Mastemon + Lilithmon.' },
+    kyubimon: { from: ['Renamon'], to: 'Kyubimon', rank: 3, tree: 'Wisdom', pers: 'Enlightened', stats: [{ k: 'INT', v: 730 }], note: 'Renamon já nasce Enlightened (Wisdom).' },
+    togemon: { from: ['Palmon'], to: 'Togemon', rank: 3, tree: 'Amicability', pers: 'Sociable', stats: [{ k: 'HP', v: 680 }, { k: 'DEF', v: 390 }], note: 'Base da Lotosmon (Anti-Apollomon & Debuffer de Luz).' },
+    angewomon: { from: ['Gatomon'], to: 'Angewomon', rank: 5, tree: 'Philanthropy', pers: 'Tolerant', stats: [{ k: 'INT', v: 970 }, { k: 'SPI', v: 910 }], note: 'Mantenha Tolerant! Obrigatório para a DNA da Mastemon.' },
+    ladydevimon: { from: ['Devimon'], to: 'LadyDevimon', rank: 5, tree: 'Wisdom', pers: 'Enlightened', stats: [{ k: 'HP', v: 1290 }, { k: 'INT', v: 770 }, { k: 'SPD', v: 830 }], note: 'Mantenha Enlightened para a DNA da Mastemon (e evolua uma 2ª para Lilithmon).' },
+    taomon: { from: ['Kyubimon'], to: 'Taomon', rank: 5, tree: 'Wisdom', pers: 'Enlightened', stats: [{ k: 'SP', v: 860 }, { k: 'INT', v: 1020 }], note: 'Após evoluir para Taomon, mude a personalidade para Philanthropy (Overprotective/Tolerant).' },
+    paildramon: { from: ['Veemon', 'Wormmon'], to: 'Paildramon', rank: 5, tree: 'Valor', pers: 'Daring', stats: [{ k: 'ATK', v: 980 }, { k: 'SPD', v: 920 }], note: 'DNA de ExVeemon + Stingmon — sua linha física Anti-Reflect.' },
+    lilymon: { from: ['Togemon'], to: 'Lilymon', rank: 5, tree: 'Wisdom', pers: 'Astute', stats: [{ k: 'INT', v: 940 }, { k: 'SPI', v: 900 }], note: 'Prepara a evolução para Lotosmon no Rank 7.' },
+    mastemon: { from: ['Angewomon', 'LadyDevimon'], to: 'Mastemon', rank: 7, tree: 'Wisdom', pers: 'Astute (pós-DNA)', stats: [{ k: 'DNA: Angewomon (Tolerant) + LadyDevimon (Enlightened)', v: null }], note: 'Após fundir, mude para Astute (Wisdom) com Combo Magic!' },
+    venusmon: { from: ['Taomon'], to: 'Venusmon', rank: 7, tree: 'Philanthropy', pers: 'Overprotective', stats: [{ k: 'SP', v: 1170 }, { k: 'SPI', v: 2040 }], note: 'Com 80% de desconto em Philanthropy, SPI cai de 2040 para 408! Coloque Great Embrace.' },
+    lilithmon: { from: ['LadyDevimon'], to: 'Lilithmon', rank: 7, tree: 'Wisdom', pers: 'Astute', stats: [{ k: 'SP', v: 1320 }, { k: 'INT', v: 2150 }], note: 'Debuffer titular do trio Mega+ com Planning Ahead e Deadly Poison.' },
+    lotosmon: { from: ['Lilymon'], to: 'Lotosmon', rank: 7, tree: 'Wisdom', pers: 'Astute', stats: [{ k: 'INT', v: 1850 }, { k: 'SPI', v: 1780 }], note: 'Pronta para destruir Apollomon na Missão 39 e empilhar debuff de Luz com Mastemon.' },
+    paladin: { from: ['Paildramon'], to: 'Imperialdramon: Paladin Mode', rank: 8, tree: 'Valor', pers: 'Daring', stats: [{ k: 'ATK', v: 2450 }, { k: 'SPD', v: 1850 }], note: 'Requer Omni Blade no Rank 8. Substituto físico perfeito contra Reflect Mágico.' },
+    apocalymon: { from: ['Piedmon', 'Machinedramon'], to: 'Apocalymon', rank: 8, tree: 'Valor', pers: 'Zealous', stats: [{ k: 'HP', v: 2900 }, { k: 'DEF', v: 2100 }], note: 'Shredder de 20% HP fixo para os 7 Demon Lords e Chronomon.' }
+  };
+
+  const MISSIONS = [
+    { n: 13, act: 'act1', t: 'Rumble in the Underground', mainAp: 0, a: ['Central Town', 'Duto (Lunamon)', 'Spiral Waterway', 'Nível Inferior', 'In-Between Theater'], b: [['Fugamon', 'Virus', 'Água,Gelo'], ['Ogremon', 'Virus', 'Fogo,Terra'], ['Hyogamon', 'Virus', 'Fogo,Aço']], s: [], sc: ['DemiDevimon*', 'Impmon*', 'Palmon*', 'Parrotmon', 'Gekomon'], ev: ['devimon', 'kyubimon', 'togemon'], skills: ['l_edu1', 'l_edu2', 'ca_burst'], tip: 'Comece aplicando seus APs livres na aba "5 Árvores de Skills" — priorize Education (EXP) e Cross Art: Burst.' },
+    { n: 14, act: 'act1', t: 'Gathering Storm Clouds', mainAp: 0, a: ['Central Town: Downtown', "Warrior's Watering Hole", 'Central Tower', 'Steel Maze', 'Steel Point'], b: [['Parrotmon', 'Vaccine', 'Fogo,Terra', 'Crista fraca a Água, Gelo e Luz']], s: [], sc: ['Veemon*', 'Wormmon*', 'Kudamon', 'ToyAgumon', 'Centaurmon'], ev: [], skills: ['Wisdom_st1', 'Wisdom_book1'], tip: 'Pegue os Training Sets Boombox A, Punching Bag A e o Rusty Iron Texture no Steel Maze.' },
+    { n: 15, act: 'act1', t: 'Incoming Conflict', mainAp: 0, a: ['Central Town', 'Factorial Town', 'Câmara do Vulcanusmon', 'Central Town: Station'], b: [['UltimateBrachiomon', 'Data', 'Planta,Vento', 'Alterna resistência física e mágica'], ['Vulcanusmon', 'Data', 'Planta,Água', 'Braços e corpo fracos a Virus']], s: [["The Blacksmith's Request", 50, 'Zudomon, forja na entrada de Central Town (Rusty Iron Texture).'], ['A Delayed Return', 40, 'Hagurumon, oeste de Downtown.'], ['From Pegasusmon to the World', 45, 'Pegasusmon, oeste de Downtown.']], sc: ['Hagurumon', 'Guardromon', 'Clockmon'], ev: [], skills: ['Wisdom_st2', 'ca_aura'], tip: '135 AP em side quests aqui! Cross Art: Aura ajuda muito contra os golpes em área do Vulcanusmon.' },
+    { n: 16, act: 'act1', t: 'Audience With An Oracle', mainAp: 0, a: ['Guardian Terminal', 'Guardian Palace', 'Sala de Junomon'], b: [], s: [['Back to the Skies', 55, 'Destrava I Want to Go Someplace Legendary!'], ['Quick to Fight, Quick on the Job', 40, 'Guardromon, Guardian Terminal.'], ['The Trial', 35, 'Solarmon, Guardian Terminal (pena do Parrotmon).'], ["The Craftsman's Partner", 40, 'Zudomon, Guardian Terminal.']], sc: [], ev: [], skills: ['Philanthropy_st1', 'Philanthropy_st2'], tip: '170 AP fáceis sem chefe! Excelente parada para treinar stats no DigiFarm.' },
+    { n: 17, act: 'act1', t: 'On the Shores of Another World', mainAp: 0, a: ['Abyss Beach', 'Casa do Shellmon', 'Fundo do Mar', 'Corrente do Sharkmon', 'Vila em Ruínas'], b: [['Sharkmon', 'Virus', 'Elétrico,Gelo', 'Com 2 Divermon; Jasper fraco a Terra e Aço']], s: [["PlatinumNumemon's Jewelry", 45, 'Big Bearmon, oeste de Downtown.'], ['I Want to Go Someplace Legendary!', 50, 'Requer Back to the Skies (M16).']], sc: ['Gomamon', 'Seadramon', 'Dragomon'], ev: [], skills: ['l_edu3', 'ca_heal'], tip: 'Pegue o Training Set Classroom A em Abyss Surface para acelerar INT da Angewomon e LadyDevimon.' },
+    { n: 18, act: 'act1', t: "The World Tree's Cry", mainAp: 0, a: ['Gear Forest: Station', 'Gear Forest Village', 'Trilha do Santuário', 'Floating Island Plains'], b: [['Cherrymon', 'Virus', 'Fogo,Aço'], ['Okuwamon', 'Virus', 'Elétrico,Terra']], s: [['A Missing Friend', 40, 'Motimon, estação de Central Town.'], ["Divermon's Woes", 55, 'Abyss Depths (chame Whamon com a concha).'], ['Secret of the Hidden Honey Base', 50, 'Muchomon, Shade Tree Pier (8 anos atrás).'], ['The Color the Water Speaks Of', 40, 'Kamemon, sul da Abyss Beach.'], ['Impatience and Determination', 55, 'Lunamon, sul de Central Town.']], sc: ['Kabuterimon', 'Sunflowmon', 'Woodmon'], ev: [], skills: ['Wisdom_st3', 'Valor_st1'], tip: '240 AP em side quests! Limpe todas antes de avançar para a guerra na Missão 19.' },
+    { n: 19, act: 'act1', t: 'War!', mainAp: 0, a: ['Guardian Terminal', 'Trem Locomon', 'Grand Terminal', 'Sala do Trono'], b: [['GranKuwagamon', 'Virus', 'Fogo,Aço', 'Luta roteirizada'], ['Fugamon', 'Virus', 'Água,Gelo'], ['Ogremon', 'Virus', 'Fogo,Terra'], ['Hyogamon', 'Virus', 'Fogo,Aço']], s: [['The Mighty Bearmon Brothers', 65, 'Irmãos Bearmon perto da Locomon Station. Destrava Message from Beyond Time.']], sc: [], ev: [], skills: ['Philanthropy_st3', 'ca_break'], tip: 'Cross Art: Break reduz DEF/SPI dos chefes e acelera a revanche.' },
+    { g: 'Agent Rank 5 — Desbloqueio dos Ultimates', act: 'act2', id: 'gate-r5', gt: 'Evolua seu núcleo para Ultimate e garanta as 2 LadyDevimon (uma para DNA da Mastemon, outra para Lilithmon).', ev: ['angewomon', 'ladydevimon', 'taomon', 'paildramon', 'lilymon'] },
+    { n: 20, act: 'act2', t: 'The Beginning of the End', mainAp: 0, a: ['In-Between Theater', 'Shinjuku em Colapso'], b: [], s: [], sc: [], ev: [], skills: [], tip: 'Equipe seus novos Ultimates e confira se Angewomon segue Tolerant e LadyDevimon segue Enlightened.' },
+    { n: 21, act: 'act2', t: 'The Defense of Nishi-Shinjuku', mainAp: 0, a: ['Shinjuku Underground Waterway', 'Shinjuku Station', 'Waterfall Plaza', 'Prédio do Governo'], b: [['Titamon', 'Virus', 'Luz,Vento', 'Duas batalhas seguidas (Normal + Berserk)']], s: [], sc: ['Coredramon'], ev: [], skills: ['Wisdom_st4'], tip: 'Com a 4ª escada de Wisdom comprada, você atinge -80% de desconto para Lilithmon e Lotosmon!' },
+    { n: 22, act: 'act2', t: 'Revelation in the White Light', mainAp: 0, a: ['In-Between Theater', 'Vision Square'], b: [], s: [], sc: [], ev: [], skills: [], tip: 'Trecho de história.' },
+    { n: 23, act: 'act2', t: 'Re: The Time Stranger', mainAp: 0, a: ['In-Between Theater', 'Fenda Temporal'], b: [], s: [], sc: [], ev: [], skills: ['Valor_st2', 'Valor_st3'], tip: 'Avance as escadas de Valor preparando Paildramon → Imperialdramon.' },
+    { n: 24, act: 'act2', t: '8 Years', mainAp: 0, a: ['Mundo Digital (8 Anos Atrás)'], b: [], s: [], sc: [], ev: [], skills: [], tip: 'Trecho narrativo.' },
+    { n: 25, act: 'act2', t: 'On My Life', mainAp: 0, a: ['In-Between Theater', 'DigiFarm'], b: [], s: [], sc: [], ev: [], skills: ['Philanthropy_st4'], tip: 'Mude a personalidade da Taomon para Philanthropy (Overprotective) no DigiFarm agora! Com -80% de desconto, Venusmon pede apenas 408 SPI.' },
+    { n: 26, act: 'act2', t: 'Metamorphosis', mainAp: 0, a: ['In-Between Theater'], b: [], s: [], sc: [], ev: [], skills: ['l_edu5'], tip: 'Ative Education: Mega & Mega+ antes de destravar o Rank 7.' },
+    { n: 27, act: 'act2', t: 'Red Seas and Regret', mainAp: 0, a: ['Abyss Beach', 'Rota Submarina', 'Domínio do Neptunemon', 'Santuário da Venusmon'], b: [['SkullSeadramon', 'Virus', 'Fogo,Luz', 'Corpo toma Mágico; cauda toma Físico']], s: [], sc: [], ev: [], skills: ['ca_revive'], tip: 'Paildramon (físico) + Angewomon (Luz mágica) resolvem as duas fases do chefe.' },
+    { g: 'Agent Rank 7 — Desbloqueio dos Megas (Núcleo Titular Online!)', act: 'act3', id: 'gate-r7', gt: 'Hora de formar o trio invencível: Mastemon (Astute + Combo Magic), Venusmon (Overprotective + Great Embrace) e Lilithmon (Astute + Planning Ahead)!', ev: ['mastemon', 'venusmon', 'lilithmon', 'lotosmon'] },
+    { n: 28, act: 'act3', t: 'A Promise on a Scarf', mainAp: 0, a: ['Abyss Beach', 'MasterBlimpmon', 'Abyss Sanctuary'], b: [['Lanamon', 'Data', 'Elétrico,Planta'], ['Calmaramon', 'Data', 'Elétrico']], s: [], sc: ['Plesiomon', 'Zudomon'], ev: [], skills: [], tip: 'Pegue SPI Augment Chip II e ATK Augment Chip II no Abyss Sanctuary.' },
+    { n: 29, act: 'act3', t: 'Class-S Anomalies', mainAp: 0, a: ['Abyss Beach', 'Central Town', 'Rebellion Town'], b: [], s: [], sc: [], ev: [], skills: [], tip: 'Libera Rebellion Town.' },
+    { n: 30, act: 'act3', t: 'Too Late', mainAp: 0, a: ['Gear Forest Village', 'Forest Sanctuary'], b: [['CannonBeemon', 'Virus', 'Terra,Vento', 'Trio'], ['Cherrymon', 'Virus', 'Fogo,Aço']], s: [['Listen to the Voice', 75, 'JumboGamemon, cela no nordeste do Abyss Sanctuary.']], sc: [], ev: [], skills: ['Amicability_st1', 'Amicability_st2'], tip: '75 AP fáceis no Abyss Sanctuary.' },
+    { n: 31, act: 'act3', t: "The Titans' Grudge", mainAp: 0, a: ['Gear Forest Village', 'World of Dreams', 'Forest Sanctuary'], b: [['Witchmon', 'Data', 'Planta,Terra', 'Lilithmon derrete com Virus/Veneno'], ['TyrantKabuterimon', 'Virus', 'Água,Gelo', 'Mastemon + Venusmon dominam']], s: [], sc: ['Garudamon', 'Etemon'], ev: [], skills: [], tip: 'Teste o combo: Venusmon (LOVE YOU) → Lilithmon (Spell Boost) → Mastemon (Combo Magic).' },
+    { n: 32, act: 'act3', t: 'The Destruction of All Order', mainAp: 0, a: ['Rebellion Village', 'Factorial Town', 'Shinjuku: Kabukicho', 'Underground Arena', 'Vision Square'], b: [['Phantomon', 'Virus', 'Fogo,Luz', 'Trio'], ['KingEtemon', 'Virus', 'Fogo,Vento,Elétrico'], ['GrapLeomon', 'Data', 'Planta,Terra']], s: [['Hidden Honey Base Strikes Back', 55, 'Peckmon, sul de Gear Forest Village.'], ['Message from Beyond Time', 60, 'Irmãos Drimogemon, Floating Rock Islands.']], sc: [], ev: [], skills: ['Valor_st4'], tip: '115 AP em side quests; fecha 80% de desconto em Valor para o Rank 8.' },
+    { n: 33, act: 'act3', t: 'The Paradise Colosseum', mainAp: 0, a: ['Underground Arena', 'Factorial Town', 'Paradise Colosseum'], b: [['SkullMammothmon', 'Vaccine', 'Fogo,Trevas'], ['Callismon', 'Virus', 'Fogo', 'Chefe final do torneio']], s: [], sc: [], ev: [], skills: ['ca_highfield'], tip: 'Priorize comprar Cross Art: High Field (100 AP) para o Ato IV!' },
+    { g: 'Agent Rank 8+ — Mega+ & Reserva Tática Completa', act: 'act4', id: 'gate-r8', gt: 'Finalize Imperialdramon: Paladin Mode (com Omni Blade) e Apocalymon para cobertura absoluta contra os chefes finais e NG+.', ev: ['paladin', 'apocalymon'] },
+    { n: 34, act: 'act4', t: 'The Violence of Humans', mainAp: 0, a: ['Rebellion Village', 'Quarto do Dr. Simmons'], b: [], s: [['The Greatest OMNI Carnival', 200, 'Volcanomon, Colosseum em Factorial Town (200 AP!).'], ['How to Cheer Up a Warrior', 70, 'Marsmon, Paradise Colosseum.'], ['Stuck in the Restroom', 45, 'Rebellion Village.']], sc: [], ev: [], skills: ['Wisdom_perf1', 'Philanthropy_perf1'], tip: '315 AP em side quests! Ative Astute Perfection (Mastemon/Lilithmon) e Overprotective Perfection (Venusmon).' },
+    { n: 35, act: 'act4', t: 'Where Did the Ribbon Go?', mainAp: 0, a: ['Rebellion Village', 'In-Between Theater'], b: [], s: [], sc: [], ev: [], skills: [], tip: 'Transição narrativa.' },
+    { n: 36, act: 'act4', t: "The God of Speed's Wish", mainAp: 0, a: ['In-Between Theater', 'Rebellion Village', 'Central Town'], b: [['Volcanomon', 'Data', 'Elétrico,Luz'], ['VenomMyotismon', 'Virus', 'Elétrico,Luz'], ['Kimeramon', 'Data', 'Água,Terra']], s: [], sc: [], ev: [], skills: [], tip: 'Mastemon com Holy Desire + Thunder Fall III limpa todas as lutas.' },
+    { n: 37, act: 'act4', t: 'Throne of the Underworld', mainAp: 0, a: ['Portão do Submundo', 'Salão do Trono Infernal'], b: [['ZombiePlutomon', 'Virus', 'Luz,Água', '2x fraco a Vaccine e Luz']], s: [["I Don't Belong Anywhere Yet", 70, "MarineAngemon, Warrior's Watering Hole."], ['The Easy Road Is Best', 75, 'ZubaEagermon, Shinjuku: A Certain Back Alley.']], sc: [], ev: [], skills: ['Valor_perf1'], tip: 'Lilithmon aplica Injury/Deadly Poison para bloquear a autocura do ZombiePlutomon enquanto Mastemon finaliza com Luz.' },
+    { n: 38, act: 'act4', t: 'No Cure for Stupidity', mainAp: 0, a: ['Rebellion Village', 'Government Building', 'Underground Base'], b: [['Chronomon', 'Unknown', '', 'Dr. Kuga (Power Loader) — sem fraqueza elemental']], s: [], sc: [], ev: [], skills: [], tip: 'Use Cross Art: High Field + Darkness Zone do Apocalymon para derreter o HP.' },
+    { n: 39, act: 'act4', t: 'Fire and Ice at War', mainAp: 0, a: ['Cosmic Terminal', 'Heat Cosmic', 'Chill Cosmic'], b: [['Apollomon', 'Vaccine', 'Trevas,Gelo,Água', 'Traga Lotosmon (Data) + Lilithmon!'], ['Dianamon', 'Data', 'Fogo,Vento', 'Lilithmon (Virus) + Mastemon']], s: [], sc: ['Piedmon*', 'Machinedramon*'], ev: [], skills: [], tip: 'Lotosmon brilha aqui contra Apollomon e empilha debuffs de Luz/DEF.' },
+    { n: 40, act: 'act4', t: 'The Mad Oracle', mainAp: 0, a: ['Terminal Otherside', 'Gamma/Alpha/Beta Devices', 'Sala do Trono'], b: [['ClavisAngemon', 'Vaccine', 'Trevas,Null', 'Apenas a 3ª luta exige vitória'], ['Junomon', 'Virus', 'Luz,Planta', 'Quebre as lanças com Gelo']], s: [], sc: ['Wisemon'], ev: [], skills: ['Amicability_st3', 'Amicability_st4'], tip: 'Pegue SPI Augment Chip III e HP Augment Chip III no labirinto.' },
+    { n: 41, act: 'act4', t: 'The Cycle of Time', mainAp: 0, a: ['In-Between Theater', 'Convergência Temporal'], b: [], s: [], sc: [], ev: [], skills: [], tip: 'Última parada antes da maratona dos 7 Demon Lords.' },
+    { n: 42, act: 'act4', t: 'The Final Battle over the Natural Order', mainAp: 0, a: ['Central Town', 'Casa Misono', 'Factorial Area', 'Shinjuku'], b: [['Barbamon', 'Virus', 'Água,Luz'], ['Creepymon', 'Virus', 'Gelo,Luz'], ['Lilithmon_Boss', 'Virus', 'Aço,Luz'], ['Leviamon', 'Virus', 'Elétrico,Luz'], ['Lucemon', 'Virus', 'Luz,Null'], ['Beelzemon', 'Virus', 'Terra,Luz'], ['Belphemon', 'Virus', 'Gelo,Luz'], ['Chronomon', 'Unknown', '', 'Chefe Final']], s: [['A Gift from the Hosts', 100, 'Libera pós-jogo e farm infinito de AP.'], ['Dreams or Reality?', 150, 'Side quest pós-jogo.'], ['Memories of Bonds', 50, 'Pós-jogo em Akihabara.']], sc: [], ev: [], skills: ['Amicability_perf1'], tip: 'Todos os 7 Demon Lords são Virus e fracos a Luz: Mastemon + Venusmon + Lilithmon + Apocalymon atropelam o endgame!' }
+  ];
+
+  window.switchPage = pageId => {
+    document.querySelectorAll('.page-view').forEach(p => p.classList.toggle('active', p.id === 'page-' + pageId));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  $('mainNav').addEventListener('click', e => {
+    const btn = e.target.closest('.nav-tab');
+    if (btn) switchPage(btn.dataset.page);
+  });
+
+  const TARGET_TEAM = ['Mastemon', 'Venusmon', 'Lilithmon', 'Imperialdramon: Paladin Mode', 'Lotosmon', 'Apocalymon'];
+  let activeAct = 'all';
+  let hideDone = false;
+
+  const renderMiniTeam = () => {
+    $('miniTeamGrid').innerHTML = TARGET_TEAM.map(name => {
+      const d = DIGI_DB[name];
+      return `<div class="mini-digi${d.core ? ' must' : ''}" onclick="openDigiLightbox('${esc(name)}')">
+        ${d.core ? `<span class="must-pill">${name === 'Lilithmon' ? 'TITULAR' : 'CORE'}</span>` : ''}
+        ${renderDigiPortrait(name)}
+        <div class="d-name">${esc(name.replace('Imperialdramon: ', 'Imp. '))}</div>
+        <div class="d-role">${esc(d.attr)}</div>
+      </div>`;
+    }).join('');
+  };
+
+  const renderEvoRow = id => {
+    const e = EVOS[id];
+    const k = 'e:' + id;
+    const disc = e.stats[0].v === null ? 0 : getStairDiscount(e.tree);
+    const statsHtml = e.stats.map(st => {
+      if (st.v === null) return `<span class="stat-chip">${esc(st.k)}</span>`;
+      if (disc > 0) {
+        const v = Math.round(st.v * (1 - disc / 100));
+        return `<span class="stat-chip disc">${st.k} <s>${st.v}</s><b>${v}</b> (-${disc}%)</span>`;
+      }
+      return `<span class="stat-chip">${st.k} <b>${st.v}</b></span>`;
+    }).join('');
+
+    return `<label class="evo-item${isOn(k) ? ' done' : ''}">
+      <input type="checkbox" data-k="${k}"${isOn(k) ? ' checked' : ''}>
+      <div class="evo-portraits">
+        ${e.from.map(x => renderDigiPortrait(x, 'sm')).join('<span style="color:var(--gold);font-weight:800">+</span>')}
+        <span style="color:var(--gold);font-weight:800">→</span>
+        ${renderDigiPortrait(e.to, 'md')}
+      </div>
+      <div class="evo-info">
+        <div class="evo-title">${esc(e.from.join(' + '))} → ${esc(e.to)} <span class="badge ${e.tree}" style="margin-left:6px">Rank ${e.rank}</span></div>
+        <div class="stat-chips">${statsHtml}</div>
+        <div style="font-size:12.5px;color:var(--ink-sub)">Personalidade: <b>${esc(e.pers)}</b> · ${esc(e.note)}</div>
+      </div>
+    </label>`;
+  };
+
+  const renderRoadmap = () => {
+    const acts = [
+      { id: 'act1', title: 'Ato I — Campeões & Farm Inicial (Missões 13 a 19)', sub: 'Rank 3 → 5 · +610 AP em side quests' },
+      { id: 'act2', title: 'Rank 5 & Ato II — Ultimates (Missões 20 a 27)', sub: 'Rank 5 → 7 · Conversão da Taomon e fechamento de descontos' },
+      { id: 'act3', title: 'Rank 7 & Ato III — Trio Titular Mega Online (Missões 28 a 33)', sub: 'Mastemon, Venusmon e Lilithmon em campo' },
+      { id: 'act4', title: 'Rank 8+ & Ato IV — Demon Lords & Pós-Jogo (Missões 34 a 42)', sub: 'Perfection Skills, OMNI Carnival (+200 AP) e 100% das Árvores' }
+    ];
+
+    $('roadmapFeed').innerHTML = acts.map(act => {
+      const list = MISSIONS.filter(m => m.act === act.id);
+      return `<section class="act-section" data-act-sec="${act.id}">
+        <div class="act-header">
+          <h2>${esc(act.title)}</h2>
+          <span>${esc(act.sub)}</span>
+        </div>
+        ${list.map(m => {
+          if (m.g) {
+            return `<div class="rank-gate" id="${m.id}">
+              <div class="rank-gate-banner">
+                <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1984270/capsule_616x353.jpg" alt="" onerror="this.style.display='none'">
+                <div>
+                  <h3>★ ${esc(m.g)}</h3>
+                  <p>${esc(m.gt)}</p>
+                </div>
+              </div>
+              <div class="rank-gate-body">
+                <div class="sub-panel evo" style="margin-top:0">
+                  <div class="block-lbl">✦ Digivoluções deste Portão (Desconto calculado das suas Árvores)</div>
+                  ${m.ev.map(renderEvoRow).join('')}
+                </div>
+              </div>
+            </div>`;
+          }
+          const k = 'm:' + m.n;
+          const sqSum = m.s.reduce((acc, q) => acc + (q[1] || 0), 0);
+          return `<article class="mission-card${isOn(k) ? ' done' : ''}" id="m${m.n}">
+            <div class="m-top">
+              <div class="m-title-grp">
+                <input type="checkbox" data-k="${k}"${isOn(k) ? ' checked' : ''}>
+                <span class="m-num">M${m.n}</span>
+                <h3>${esc(m.t)}</h3>
+              </div>
+              <span class="ap-badge${sqSum ? '' : ' zero'}">${sqSum ? '+' + sqSum + ' AP em Side Quests' : 'Sem Side Quest AP'}</span>
+            </div>
+
+            ${m.a.length ? `<div class="m-block"><div class="block-lbl">▸ Rota &amp; Áreas</div><div class="route-chain">${m.a.map(x => `<span class="route-node">${esc(x)}</span>`).join('<span class="route-sep">›</span>')}</div></div>` : ''}
+
+            ${m.b.length ? `<div class="m-block"><div class="block-lbl">⚔ Chefes &amp; Fraquezas (clique na arte p/ detalhes)</div><div class="boss-list">${m.b.map(b => `
+              <div class="boss-item">
+                ${renderDigiPortrait(b[0], 'sm')}
+                <strong>${esc(b[0].replace('_Boss', ''))}</strong>
+                <span class="badge ${b[1]}">${b[1]}</span>
+                ${b[2] ? b[2].split(',').map(el => `<span class="el ${el.trim()}">${el.trim()}</span>`).join('') : ''}
+                ${b[3] ? `<span style="font-size:12.5px;color:var(--ink-sub)">— ${esc(b[3])}</span>` : ''}
+              </div>
+            `).join('')}</div></div>` : ''}
+
+            ${m.s.length ? `<div class="m-block"><div class="block-lbl">★ Side Quests (Farm 100% AP)</div>${m.s.map(q => {
+              const qk = 'q:' + q[0];
+              return `<label class="ck-row${isOn(qk) ? ' done' : ''}">
+                <input type="checkbox" data-k="${qk}"${isOn(qk) ? ' checked' : ''}>
+                <span class="ck-text"><b>${esc(q[0])}</b><br><small style="color:var(--ink-sub)">${esc(q[2])}</small></span>
+                <span class="ap-badge">+${q[1]} AP</span>
+              </label>`;
+            }).join('')}</div>` : ''}
+
+            ${m.sc.length ? `<div class="m-block"><div class="block-lbl">◎ Escanear (toque para marcar)</div><div class="scan-chips">${m.sc.map(s => {
+              const clean = s.replace('*', '');
+              const sk = 's:' + clean;
+              return `<button type="button" class="scan-btn${s.endsWith('*') ? ' key' : ''}" data-scan="${sk}" aria-pressed="${isOn(sk)}">${esc(clean)}</button>`;
+            }).join('')}</div></div>` : ''}
+
+            ${m.ev && m.ev.length ? `<div class="sub-panel evo"><div class="block-lbl">✦ Digivoluir nesta etapa</div>${m.ev.map(renderEvoRow).join('')}</div>` : ''}
+
+            ${m.skills && m.skills.length ? `<div class="sub-panel an"><div class="block-lbl">⬡ Metas de Agent Skills (sincronizado com as 5 Árvores)</div>${m.skills.map(nid => {
+              const nd = ALL_NODES[nid];
+              if (!nd) return '';
+              const nk = 'n:' + nid;
+              return `<label class="ck-row${isOn(nk) ? ' done' : ''}">
+                <input type="checkbox" data-k="${nk}"${isOn(nk) ? ' checked' : ''}>
+                <span class="ck-text"><span class="badge ${nd.tree}">${nd.tree}</span> <b>${esc(nd.name)}</b><br><small style="color:var(--ink-sub)">${esc(nd.desc)}</small></span>
+                <span class="ap-badge">${nd.cost} AP</span>
+              </label>`;
+            }).join('')}</div>` : ''}
+
+            ${m.tip ? `<div class="tip-note"><strong>Dica Tática:</strong> ${esc(m.tip)}</div>` : ''}
+          </article>`;
+        }).join('')}
+      </section>`;
+    }).join('');
+
+    applyRoadmapFilters();
+  };
+
+  const applyRoadmapFilters = () => {
+    const q = ($('roadSearch').value || '').trim().toLowerCase();
+    document.querySelectorAll('.act-section').forEach(sec => {
+      sec.classList.toggle('hidden-act', activeAct !== 'all' && sec.dataset.actSec !== activeAct);
+    });
+    document.querySelectorAll('.mission-card').forEach(card => {
+      const done = card.classList.contains('done');
+      const match = !q || card.textContent.toLowerCase().includes(q);
+      card.classList.toggle('hidden-item', (hideDone && done) || !match);
+    });
+  };
+
+  const renderBuildsPage = () => {
+    $('buildsGrid').innerHTML = TARGET_TEAM.map(name => {
+      const d = DIGI_DB[name];
+      return `<article class="build-card${d.core ? ' core-build' : ''}">
+        <div class="build-head">
+          ${renderDigiPortrait(name, 'lg')}
+          <div class="build-meta">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px">
+              <span class="badge ${d.attr}">${d.attr}</span>
+              ${d.core ? '<span class="badge" style="background:var(--gold)">TITULAR MEGA+</span>' : '<span class="badge" style="background:var(--ink-sub)">RESERVA TÁTICO</span>'}
+            </div>
+            <h3>${esc(name)}</h3>
+            <div style="font-size:13px;color:var(--ink-sub)">${esc(d.role)}</div>
+          </div>
+        </div>
+        <div class="build-spec-grid">
+          <div class="spec-box"><b>Personalidade Ideal</b>${esc(d.pers)}</div>
+          <div class="spec-box"><b>Personality Skill</b>${esc(d.pSkill)}</div>
+          <div class="spec-box" style="grid-column:1/-1"><b>Habilidades Assinatura</b>${esc(d.sigs)}</div>
+          <div class="spec-box" style="grid-column:1/-1"><b>Attachment Skills</b>${esc(d.attach)}</div>
+          <div class="spec-box" style="grid-column:1/-1"><b>Equipamentos</b>${esc(d.equip)}</div>
+        </div>
+        <div style="font-size:13px;color:var(--ink-sub)">${esc(d.note)}</div>
+        <div>
+          <div class="block-lbl" style="margin-bottom:6px">Meu Time Atual (clique nas etapas já obtidas):</div>
+          <div class="evo-chain-track">
+            ${d.chain.map((step, idx) => {
+              const ck = `own:${name}:${step}`;
+              return `${idx > 0 ? '<span style="color:var(--gold);font-weight:700">→</span>' : ''}
+                <button type="button" class="chain-step${isOn(ck) ? ' owned' : ''}" data-own="${ck}">${isOn(ck) ? '✓ ' : ''}${esc(step.replace('_FM', ' FM'))}</button>`;
+            }).join('')}
+          </div>
+        </div>
+      </article>`;
+    }).join('');
+  };
+
+  let currentTree = 'Loyalty';
+  let selectedNodeId = null;
+
+  const getTileIcon = (type, color) => {
+    switch (type) {
+      case 'stairs': return `<path d="M11 25 H17 V20 H22 V15 H28" fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round"/><path d="M24 15 H28 V19" fill="none" stroke="${color}" stroke-width="2.2"/>`;
+      case 'cross': return `<path d="M20 11 V27 M12 19 H28" stroke="${color}" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="19" r="3" fill="${color}"/>`;
+      case 'star': return `<polygon points="20,10 22.8,16.5 29.5,17 24.4,21.4 26,28 20,24.4 14,28 15.6,21.4 10.5,17 17.2,16.5" fill="${color}"/>`;
+      case 'book': return `<rect x="12" y="12" width="7" height="14" rx="1" fill="${color}"/><rect x="21" y="12" width="7" height="14" rx="1" fill="${color}"/>`;
+      case 'heart': return `<path d="M20 27 C12 21, 10 14, 15 12 C18 11, 20 14, 20 14 C20 14, 22 11, 25 12 C30 14, 28 21, 20 27 Z" fill="${color}"/>`;
+      case 'shield': return `<path d="M13 12 H27 V20 C27 25, 20 28, 20 28 C20 28, 13 25, 13 20 Z" fill="none" stroke="${color}" stroke-width="2.3"/>`;
+      case 'sword': return `<line x1="13" y1="27" x2="26" y2="14" stroke="${color}" stroke-width="2.6" stroke-linecap="round"/>`;
+      case 'c': return `<path d="M25 14 H14 V25 H25" fill="none" stroke="${color}" stroke-width="2.6"/>`;
+      case 'spiral': return `<path d="M20 13 C26 13, 27 22, 21 24 C16 25, 15 19, 19 18" fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round"/>`;
+      case 'perf': return `<polyline points="12,25 17,19 21,21 27,13" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/><polyline points="22,13 27,13 27,18" fill="none" stroke="${color}" stroke-width="2.2"/>`;
+      case 'lion': return `<circle cx="20" cy="19" r="7" fill="none" stroke="${color}" stroke-width="2.2" stroke-dasharray="3 2"/><circle cx="20" cy="19" r="3.5" fill="${color}"/>`;
+      case 'run': return `<circle cx="21" cy="13" r="2.5" fill="${color}"/><path d="M15 24 L19 18 L24 20 L26 25" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/>`;
+      default: return `<circle cx="20" cy="19" r="5" fill="none" stroke="${color}" stroke-width="2.2"/>`;
+    }
+  };
+
+  const renderInspector = nid => {
+    const n = ALL_NODES[nid];
+    if (!n) return;
+    const bought = isOn('n:' + nid);
+    $('nodeInspector').innerHTML = `
+      <div class="panel-title" style="margin-bottom:8px">◈ Inspetor de Habilidade</div>
+      <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;flex-wrap:wrap">
+        <span class="badge ${n.tree}">${n.tree}</span>
+        <span class="ap-badge">${n.cost} AP</span>
+        ${bought ? '<span class="badge" style="background:var(--emerald)">COMPRADO</span>' : '<span class="badge" style="background:var(--ink-muted)">NÃO GASTO</span>'}
+      </div>
+      <h3 style="font-size:18px;margin-bottom:6px">${esc(n.name)}</h3>
+      <p style="font-size:13.5px;color:var(--ink-sub);margin:0 0 14px">${esc(n.desc)}</p>
+      <button type="button" class="btn ${bought ? 'danger' : 'gold'}" style="width:100%" onclick="toggleSkillNode('${nid}')">
+        ${bought ? '✕ Desmarcar Nó (Devolver ' + n.cost + ' AP)' : '✓ Marcar como Comprado (-' + n.cost + ' AP)'}
+      </button>
+    `;
+  };
+
+  const renderActiveTreeBoard = () => {
+    const meta = TREE_META[currentTree];
+    const nodes = TREES[currentTree];
+    $('activeTreeTitle').textContent = meta.name;
+    const boughtCount = nodes.filter(n => isOn('n:' + n.id)).length;
+    $('activeTreeCount').textContent = `${boughtCount} / ${nodes.length} nós comprados`;
+
+    const cellW = 54, cellH = 50, padX = 14, padY = 14;
+    const W = 9 * cellW + padX * 2;
+    const H = 7 * cellH + padY * 2;
+    const centerX = padX + 5 * cellW;
+    const centerY = padY + 3 * cellH;
+
+    const lines = nodes.map(n => {
+      const nx = padX + n.col * cellW + cellW / 2;
+      const ny = padY + n.row * cellH + cellH / 2;
+      const bought = isOn('n:' + n.id);
+      return `<line x1="${centerX}" y1="${centerY}" x2="${nx}" y2="${ny}" stroke="${bought ? '#F59E0B' : 'rgba(148,163,184,0.2)'}" stroke-width="${bought ? 2 : 1.1}"/>`;
+    }).join('');
+
+    const tiles = nodes.map(n => {
+      const x = padX + n.col * cellW + 5;
+      const y = padY + n.row * cellH + 4;
+      const w = cellW - 10, h = cellH - 8;
+      const bought = isOn('n:' + n.id);
+      const sel = selectedNodeId === n.id;
+
+      let fill = '#1E293B', stroke = '#475569', iconCol = '#CBD5E1', costCol = '#FDE047';
+      if (bought) { fill = '#D97706'; stroke = '#FDE047'; iconCol = '#FFFFFF'; costCol = '#FEF08A'; }
+      if (sel) { stroke = '#60A5FA'; }
+
+      return `<g style="cursor:pointer" data-node="${n.id}">
+        <title>${esc(n.name)} (${n.cost} AP)</title>
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="${sel ? 2.8 : 1.5}"/>
+        <g transform="translate(${x + 2}, ${y})">${getTileIcon(n.icon, iconCol)}</g>
+        <text x="${x + w - 4}" y="${y + h - 4}" text-anchor="end" fill="${costCol}" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">${n.cost}</text>
+      </g>`;
+    }).join('');
+
+    const cx = padX + 4 * cellW + 5, cy = padY + 2 * cellH + 4;
+    const cw = cellW * 2 - 10, ch = cellH * 2 - 8;
+
+    $('skillBoardContainer').innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;max-height:480px">
+        ${lines}
+        ${tiles}
+        <rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" rx="10" fill="${meta.color}" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2"/>
+        <text x="${cx + cw / 2}" y="${cy + ch / 2 + 10}" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="30" font-weight="700">${meta.coreTxt}</text>
+      </svg>`;
+  };
+
+  window.toggleSkillNode = nid => {
+    S['n:' + nid] = !isOn('n:' + nid);
+    selectedNodeId = nid;
+    save();
+    refreshAll();
+    renderInspector(nid);
+  };
+
+  $('skillBoardContainer').addEventListener('click', e => {
+    const g = e.target.closest('g[data-node]');
+    if (!g) return;
+    toggleSkillNode(g.dataset.node);
+  });
+
+  $('treeSelector').addEventListener('click', e => {
+    const btn = e.target.closest('.tree-tab-btn');
+    if (!btn) return;
+    currentTree = btn.dataset.tree;
+    $('treeSelector').querySelectorAll('.tree-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+    renderActiveTreeBoard();
+  });
+
+  const CROSS_PRIORITIES = {
+    ca_field: ['Inicial', 'Todos os chefes do início'],
+    ca_burst: ['Alta', 'Limpeza de ondas e chefes múltiplos'],
+    ca_aura: ['Alta', 'Vulcanusmon, Titamon e ataques em área'],
+    ca_reverse: ['Situacional', 'Chefes com vantagem de atributo'],
+    ca_strike: ['Média', 'Quebra de guarda em alvo único'],
+    ca_break: ['Essencial', 'Chefes tanques e Olympos XII'],
+    ca_heal: ['Alta', 'Emergências sem gastar turno da Venusmon'],
+    ca_revive: ['Alta', 'Lutas longas (SkullSeadramon, Colosseum)'],
+    ca_highfield: ['Prioridade Máxima', '7 Demon Lords, Junomon e Chronomon']
+  };
+
+  const renderCrossAndFarm = () => {
+    const crossNodes = TREES.Loyalty.filter(n => n.isCross);
+    $('crossArtsGrid').innerHTML = crossNodes.map(n => {
+      const unlocked = isOn('n:' + n.id);
+      const [prio, use] = CROSS_PRIORITIES[n.id] || ['Média', 'Uso geral'];
+      return `<div class="cross-card${unlocked ? ' unlocked' : ''}">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="badge Loyalty">${esc(prio)}</span>
+          <span class="ap-badge">${n.cost} AP</span>
+        </div>
+        <h3 style="font-size:17px">${esc(n.name)}</h3>
+        <p style="margin:0;font-size:13px;color:var(--ink-sub)">${esc(n.desc)}</p>
+        <div style="font-size:12px;color:var(--cobalt);font-weight:600">Melhor uso: ${esc(use)}</div>
+        <button type="button" class="btn ${unlocked ? 'active' : ''}" style="margin-top:auto" onclick="toggleSkillNode('${n.id}')">
+          ${unlocked ? '✓ Desbloqueada' : 'Marcar Desbloqueio'}
+        </button>
+      </div>`;
+    }).join('');
+
+    let totalSqAP = 0, earnedSqAP = 0;
+    const sqRows = [];
+    MISSIONS.forEach(m => {
+      if (!m.s || !m.s.length) return;
+      m.s.forEach(q => {
+        totalSqAP += q[1] || 0;
+        const qk = 'q:' + q[0];
+        if (isOn(qk)) earnedSqAP += q[1] || 0;
+        sqRows.push(`<label class="ck-row${isOn(qk) ? ' done' : ''}">
+          <input type="checkbox" data-k="${qk}"${isOn(qk) ? ' checked' : ''}>
+          <span class="ck-text"><span class="m-num" style="padding:1px 6px;font-size:11px;margin-right:6px">M${m.n}</span><b>${esc(q[0])}</b><br><small style="color:var(--ink-sub)">${esc(q[2])}</small></span>
+          <span class="ap-badge">+${q[1]} AP</span>
+        </label>`);
+      });
+    });
+    $('masterSqSummary').textContent = `${earnedSqAP} / ${totalSqAP} AP Farmados`;
+    $('masterSqList').innerHTML = sqRows.join('');
+  };
+
+  const QAP = {};
+  const MAP_AP = {};
+  MISSIONS.forEach(m => {
+    if (m.n) MAP_AP[m.n] = m.mainAp || 0;
+    (m.s || []).forEach(q => { QAP[q[0]] = q[1] || 0; });
+  });
+
+  const updateStats = () => {
+    const initAP = +(S.initAP ?? 350);
+    $('initApMain').value = initAP;
+    $('initApTrees').value = initAP;
+
+    let gain = initAP, spent = 0, misDone = 0;
+    for (const k in S) {
+      if (!S[k]) continue;
+      if (k.startsWith('q:')) gain += QAP[k.slice(2)] || 0;
+      else if (k.startsWith('mp:')) gain += +S[k] || 0;
+      else if (k.startsWith('n:')) spent += ALL_NODES[k.slice(2)]?.cost || 0;
+      else if (k.startsWith('m:')) {
+        misDone++;
+        gain += MAP_AP[k.slice(2)] || 0;
+      }
+    }
+
+    const bal = gain - spent;
+    $('kMis').textContent = `${misDone}/30`;
+    $('kGain').textContent = gain;
+    $('kSpent').textContent = spent;
+    $('kBal').textContent = bal;
+    $('treeSaldo').textContent = `${bal} AP`;
+
+    const allList = Object.values(ALL_NODES);
+    const totalNodes = allList.length;
+    const totalNodesAP = allList.reduce((acc, n) => acc + n.cost, 0);
+    const boughtNodes = allList.filter(n => isOn('n:' + n.id)).length;
+    const pct = Math.round((boughtNodes / totalNodes) * 100);
+
+    $('kTreePct').textContent = `${pct}%`;
+    $('kTreeBar').style.width = `${pct}%`;
+    $('globalTreeStats').textContent = `${boughtNodes} / ${totalNodes} nós · ${spent} / ${totalNodesAP} AP`;
+    $('globalTreeBar').style.width = `${pct}%`;
+
+    $('discStrip').innerHTML = ['Wisdom', 'Philanthropy', 'Valor', 'Amicability'].map(tr => `
+      <span class="disc-pill"><span class="badge ${tr}">${tr}</span><b>-${getStairDiscount(tr)}% stats</b></span>
+    `).join('');
+  };
+
+  const refreshAll = () => {
+    renderMiniTeam();
+    renderRoadmap();
+    renderBuildsPage();
+    renderActiveTreeBoard();
+    renderCrossAndFarm();
+    updateStats();
+  };
+
+  const onInitApChange = e => {
+    S.initAP = +e.target.value || 0;
+    save();
+    updateStats();
+  };
+  $('initApMain').addEventListener('input', onInitApChange);
+  $('initApTrees').addEventListener('input', onInitApChange);
+
+  document.addEventListener('change', e => {
+    const t = e.target;
+    if (t.dataset.k) {
+      S[t.dataset.k] = t.checked;
+      save();
+      refreshAll();
+    }
+  });
+
+  document.addEventListener('click', e => {
+    const sc = e.target.closest('button[data-scan]');
+    if (sc) {
+      const k = sc.dataset.scan;
+      S[k] = !isOn(k);
+      sc.setAttribute('aria-pressed', isOn(k));
+      save();
+      return;
+    }
+    const own = e.target.closest('button[data-own]');
+    if (own) {
+      const k = own.dataset.own;
+      S[k] = !isOn(k);
+      save();
+      renderBuildsPage();
+    }
+  });
+
+  $('actPills').addEventListener('click', e => {
+    const btn = e.target.closest('.pill-btn');
+    if (!btn) return;
+    activeAct = btn.dataset.act;
+    $('actPills').querySelectorAll('.pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+    applyRoadmapFilters();
+  });
+  $('roadSearch').addEventListener('input', applyRoadmapFilters);
+  $('btnHideDone').addEventListener('click', e => {
+    hideDone = !hideDone;
+    e.target.classList.toggle('active', hideDone);
+    applyRoadmapFilters();
+  });
+
+  $('btnExportTrees').addEventListener('click', () => {
+    const lines = ['=== MEU ESTADO DAS 5 ÁRVORES (TIME STRANGER) ===', `AP Inicial: ${S.initAP ?? 350} | Saldo Atual: ${$('treeSaldo').textContent}`, ''];
+    Object.entries(TREES).forEach(([tr, nodes]) => {
+      const bought = nodes.filter(n => isOn('n:' + n.id));
+      lines.push(`[${tr}] (${bought.length}/${nodes.length} nós):`);
+      lines.push(bought.length ? bought.map(n => `  - ${n.name} (${n.cost} AP)`).join('\n') : '  (nenhum nó marcado)');
+    });
+    $('backupTitle').textContent = 'Resumo das suas Árvores (Pronto para colar no Chat)';
+    $('backupDesc').textContent = 'Copie este resumo e cole no chat para eu revisar sua rota e otimizar suas próximas compras de AP!';
+    $('backupArea').value = lines.join('\n');
+    $('btnRestoreJson').style.display = 'none';
+    $('backupModal').classList.add('open');
+  });
+
+  $('openBackup').addEventListener('click', () => {
+    $('backupTitle').textContent = 'Backup & Restauração (JSON)';
+    $('backupDesc').textContent = 'Copie para salvar seu progresso ou cole um JSON salvo para restaurar.';
+    $('backupArea').value = JSON.stringify(S);
+    $('btnRestoreJson').style.display = 'inline-flex';
+    $('backupModal').classList.add('open');
+  });
+
+  $('closeBackup').addEventListener('click', () => $('backupModal').classList.remove('open'));
+  $('btnCopyArea').addEventListener('click', () => {
+    $('backupArea').select();
+    document.execCommand('copy');
+    showToast('Copiado para a área de transferência!');
+  });
+  $('btnRestoreJson').addEventListener('click', () => {
+    try {
+      const obj = JSON.parse($('backupArea').value);
+      if (obj && typeof obj === 'object') {
+        S = obj;
+        save();
+        applyTheme();
+        refreshAll();
+        $('backupModal').classList.remove('open');
+        showToast('Backup restaurado com sucesso!');
+      }
+    } catch (err) {
+      showToast('JSON inválido.');
+    }
+  });
+
+  let armClearTrees = false;
+  $('btnClearTrees').addEventListener('click', e => {
+    if (!armClearTrees) {
+      armClearTrees = true;
+      e.target.textContent = 'Confirmar Zerar?';
+      setTimeout(() => { armClearTrees = false; e.target.textContent = 'Zerar Árvores'; }, 3500);
+      return;
+    }
+    Object.keys(S).forEach(k => { if (k.startsWith('n:')) delete S[k]; });
+    save();
+    refreshAll();
+    showToast('Todas as 5 árvores foram zeradas.');
+  });
+
+  let armReset = false;
+  $('btnResetAll').addEventListener('click', e => {
+    if (!armReset) {
+      armReset = true;
+      e.target.textContent = 'Clique de novo p/ confirmar';
+      setTimeout(() => { armReset = false; e.target.textContent = 'Resetar Tudo'; }, 3500);
+      return;
+    }
+    S = { initAP: 350, theme: S.theme };
+    save();
+    refreshAll();
+    showToast('Todo o progresso foi resetado.');
+  });
+
+  refreshAll();
+})();
+</script>
+</body>
+</html>
