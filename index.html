@@ -4669,15 +4669,18 @@
     const avail = isNodeAvailable(nid);
     const canRemove = bought && canUnbuyNode(nid);
     const bal = getCurrentBalance();
+    const canAfford = bal >= n.cost;
     const stateBadge = bought
       ? '<span class="badge ok-tag">✓ Desbloqueada</span>'
       : avail
-        ? (bal >= n.cost ? '<span class="badge cyan-tag">⚡ Liberada p/ Compra</span>' : '<span class="badge gold-tag">Liberada (AP insuficiente)</span>')
+        ? (canAfford ? '<span class="badge cyan-tag">⚡ Liberada p/ Compra</span>' : '<span class="badge gold-tag">🔒 AP insuficiente</span>')
         : '<span class="badge muted-tag">🔒 Bloqueada</span>';
-    const btnDisabled = (!bought && !avail) || (bought && !canRemove);
+    const btnDisabled = (!bought && (!avail || !canAfford)) || (bought && !canRemove);
     const btnText = bought
       ? (canRemove ? `✕ Desmarcar Nó (Devolver ${n.cost} AP)` : '⚠ Necessária para nós comprados à frente')
-      : (avail ? `✓ Comprar Habilidade (-${n.cost} AP)` : '🔒 Compre um nó conectado anterior primeiro');
+      : (!avail
+          ? '🔒 Compre um nó conectado anterior primeiro'
+          : (canAfford ? `✓ Comprar Habilidade (-${n.cost} AP)` : `⚠ AP insuficiente (faltam ${n.cost - bal} AP)`));
 
     $('nodeInspector').innerHTML = `
       <div class="panel-title" style="margin-bottom:10px">◈ Inspetor de Habilidade</div>
@@ -4689,7 +4692,7 @@
       <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);margin-bottom:4px">${getNodeKindLabel(n)}</div>
       <h3 style="font-size:18px;margin-bottom:6px">${esc(n.name)}</h3>
       <p style="font-size:13.5px;color:var(--ink-sub);margin:0 0 14px">${esc(n.desc)}</p>
-      <button type="button" class="btn ${bought ? 'danger' : (avail ? 'gold' : '')}" style="width:100%;${btnDisabled ? 'opacity:0.55;cursor:not-allowed' : ''}" ${btnDisabled ? 'disabled' : ''} onclick="toggleSkillNode('${nid}')">
+      <button type="button" class="btn ${bought ? 'danger' : (avail && canAfford ? 'gold' : '')}" style="width:100%;${btnDisabled ? 'opacity:0.55;cursor:not-allowed' : ''}" ${btnDisabled ? 'disabled' : ''} onclick="toggleSkillNode('${nid}')">
         ${btnText}
       </button>
     `;
@@ -4876,8 +4879,8 @@
         statusCls = 'can-buy';
         statusTxt = `⚡ Liberado p/ compra · Saldo após: ${diff} AP (clique p/ comprar)`;
       } else {
-        statusCls = 'can-buy';
-        statusTxt = `✦ Liberado na árvore · Faltam ${Math.abs(diff)} AP no saldo (clique p/ marcar)`;
+        statusCls = 'short';
+        statusTxt = `🔒 AP insuficiente · Faltam ${Math.abs(diff)} AP (saldo atual: ${bal} AP)`;
       }
     }
     tooltipEl.innerHTML = `
@@ -4922,12 +4925,20 @@
   });
 
   window.toggleSkillNode = nid => {
+    const n = ALL_NODES[nid];
+    if (!n) return;
     const bought = isOn('n:' + nid);
     selectedNodeId = nid;
     if (!bought) {
       if (!isNodeAvailable(nid)) {
         renderInspector(nid);
         showToast('🔒 Bloqueado! Desbloqueie um nó conectado anterior primeiro.');
+        return;
+      }
+      const bal = getCurrentBalance();
+      if (bal < n.cost) {
+        renderInspector(nid);
+        showToast(`⚠ AP insuficiente! Precisa de ${n.cost} AP (você tem ${bal} AP — faltam ${n.cost - bal} AP).`);
         return;
       }
       S['n:' + nid] = true;
@@ -5633,6 +5644,12 @@
   document.addEventListener('change', e => {
     const t = e.target;
     if (t.dataset.k) {
+      if (t.dataset.k.startsWith('n:')) {
+        const nid = t.dataset.k.slice(2);
+        toggleSkillNode(nid);
+        t.checked = isOn(t.dataset.k);
+        return;
+      }
       S[t.dataset.k] = t.checked;
       save();
       refreshAll();
