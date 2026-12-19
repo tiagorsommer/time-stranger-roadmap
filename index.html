@@ -2289,8 +2289,11 @@
           Cada nó "escada" na árvore reduz <b>-20% dos stats exigidos</b> (até -80%), <b>MAS só ativa se a personalidade atual do Digimon for exatamente igual à Base Personality da evolução desejada</b>. Ex.: <b>Devimon</b> é <code>Enlightened</code> → <b>DemiDevimon (Enlightened)</b> ganha desconto, mas <b>Impmon (Astute)</b> não (0% desc.).
         </div>
         <div class="primer-card violet-top">
-          <strong>2. Como Trocar Personalidade no DigiFarm</strong>
-          Use os <b>Training Sets</b> (fabricados no ferreiro <b>Zudomon</b> ou achados em baús) + respostas na <b>Digiline</b> (ícones coloridos puxam o ponto na grade):<br>• <b>Punching Bag (ATK)</b> → puxa p/ <i>Valor</i> (Daring/Brave)<br>• <b>Boombox (SP)</b> → puxa p/ <i>Philanthropy / Wisdom</i><br>• <b>Classroom (INT)</b> → puxa p/ <i>Wisdom</i> (Enlightened/Astute)
+          <strong>2. Como Trocar (ou NÃO Mudar!) a Personalidade</strong>
+          <b>Para TROCAR:</b> use <b>Training Sets</b> na DigiFarm (<i>Punching Bag</i> → Valor/ATK; <i>Boombox</i> → SP; <i>Classroom</i> → Wisdom/INT) + respostas com ícone colorido na Digiline.<br>
+          <b>Para TRAVAR (NÃO mudar):</b><br>
+          • <b>Conversas no campo/Digiline:</b> evite puxar conversa com o Digimon (ou escolha sempre a <b>resposta neutra — sem ícone colorido</b> — ou o ícone da mesma árvore).<br>
+          • <b>DigiFarm:</b> pode usar sim! Deixar parado na Farm ou upar em batalha <b>NUNCA</b> muda personalidade. Antes de treinar, aperte <b>"Check Personality"</b> e olhe as setas: só evite equipamentos cujas setas empurrem o ponto para fora da personalidade atual!
         </div>
         <div class="primer-card emerald-top">
           <strong>3. Bônus Azuis Cumulativos &amp; Bond</strong>
@@ -3400,7 +3403,7 @@
     const storyId = dv.getUint32(0x201c90, true);
     const currentMission = Math.max(1, Math.min(42, Math.floor(storyId / 10)));
     const agentRank = dv.getUint32(0x201c9c, true);
-    const yen = dv.getUint32(0x201d3c, true);
+    const yen = dv.getUint32(0xfded8, true);
 
     // Completed Main Missions table at 0x1ffbc0 (stride 8: [u32 missionId*10, u32 locked])
     const completedMainMissions = [];
@@ -3446,11 +3449,10 @@
       if (pct > 0) scans.push({ sp, pct });
     }
 
-    // Read Digimon struct helper
-    const readDigi = (p, loc) => {
+    // Read Digimon struct helper (true struct headers sit at base = p - 8 for Party/Box and base = p - 16 for Farm!)
+    const readDigi = (p, loc, slotIdx = 0) => {
       const sp = dv.getUint16(p + 4, true);
       if (!sp) return null;
-      if (loc === 'farm' && dv.getUint32(p + 0x148, true) !== 1) return null; // Ignore removed/stale DigiFarm slots
       const name = readStr(p + 8, 64);
       if (!name) return null;
       const lv = dv.getUint32(p + 0x68, true);
@@ -3461,27 +3463,35 @@
       const cumul = [0xb4,0xb8,0xbc,0xc0,0xc4,0xc8,0xcc].map(o => dv.getUint32(p + o, true));
       const persId = dv.getUint16(p + 0xf6, true);
       const pers = PERS_MAP[persId] || { name: `ID ${persId}`, tree: 'Loyalty' };
-      const bond = dv.getUint32(p + 0x140, true);
-      const inParty = loc === 'roster' && dv.getUint32(p + 0x148, true) === 1;
-      const slot = loc === 'roster' ? dv.getUint32(p + 0x14c, true) : 0;
+      const talent = Math.floor(dv.getUint32(p + 0x108, true) / 1000);
+      const bond = Math.min(100, Math.floor((dv.getFloat32(p + 0x144, true) || 0) / 100));
       return {
-        sp, name, lv, hp, spStat, growth, trained, cumul, bond,
+        sp, name, lv, hp, spStat, growth, trained, cumul, talent, bond,
         persId, persName: pers.name, persTree: pers.tree,
-        location: loc === 'roster' ? (inParty ? 'party' : 'box') : loc,
-        slot
+        location: loc,
+        slot: slotIdx
       };
     };
 
     const digimons = [];
-    for (let i = 0; i < 600; i++) {
-      const d = readDigi(0x12c0 + i * 0x150, 'roster');
+    // Party (slots 0..5) + Box (slots 6..1005) at 0x12b8 (stride 0x150): +0x00 = exists (1=active, 0=empty/deleted), +0x04 = slotIdx, +0x08 = Digimon payload
+    for (let i = 0; i < 1006; i++) {
+      const base = 0x12b8 + i * 0x150;
+      if (base + 0x150 > 0x539c8) break;
+      if (dv.getUint32(base, true) !== 1) continue;
+      const slotIdx = dv.getUint32(base + 4, true);
+      const d = readDigi(base + 8, i < 6 ? 'party' : 'box', slotIdx);
       if (d) digimons.push(d);
     }
+    // DigiFarm at 0x539c8 (stride 0x158): +0x00 = exists (1=active, 0=removed), +0x08 = farmSlotIdx, +0x10 = Digimon payload
     for (let i = 0; i < 60; i++) {
-      const d = readDigi(0x539d8 + i * 0x158, 'farm');
+      const base = 0x539c8 + i * 0x158;
+      if (dv.getUint32(base, true) !== 1) continue;
+      const slotIdx = dv.getUint32(base + 8, true);
+      const d = readDigi(base + 0x10, 'farm', slotIdx);
       if (d) digimons.push(d);
     }
-    const guest = readDigi(0x5c0c0, 'guest');
+    const guest = readDigi(0x5c0c0, 'guest', 99);
     if (guest) digimons.push(guest);
 
     // 208 Agent Skills at 0x1055e0 (stride 12 bytes)
@@ -3557,7 +3567,7 @@
     angewomon: { from: ['Gatomon'], to: 'Angewomon', rank: 5, tree: 'Philanthropy', basePers: 'Tolerant', pers: 'Tolerant', stats: [{ k: 'INT', v: 970 }, { k: 'SPI', v: 910 }], note: 'Sua Gatomon Lv 10 já é Tolerant ✓ (igual à Base Personality da Angewomon — ganha desconto completo!). NÃO altere até a DNA da Mastemon.' },
     ladydevimon: { from: ['Devimon'], to: 'LadyDevimon', rank: 5, tree: 'Wisdom', basePers: 'Enlightened', pers: 'Enlightened (#1) + Astute (#2)', stats: [{ k: 'HP', v: 1290 }, { k: 'INT', v: 770 }, { k: 'SPD', v: 830 }], note: 'Mantenha a #1 (DemiDevimon) como Enlightened para DNA da Mastemon (com desconto!) e suba a #2 (Impmon) como Astute direto para Lilithmon!' },
     taomon: { from: ['Kyubimon'], to: 'Taomon', rank: 5, tree: 'Wisdom', basePers: 'Enlightened', pers: 'Philanthropy → Overprotective', stats: [{ k: 'SP', v: 860 }, { k: 'INT', v: 1020 }], note: 'Como sua Renamon já é Adoring (Philanthropy), ajuste no DigiFarm para Overprotective para já garantir Great Embrace na Venusmon.' },
-    paildramon: { from: ['Veemon', 'Wormmon'], to: 'Paildramon', rank: 5, tree: 'Valor', basePers: 'Daring', pers: 'Daring', stats: [{ k: 'ATK', v: 980 }, { k: 'SPD', v: 920 }], note: 'Seu Wormmon Lv 1 na Box está Tolerant → troque para Daring (Valor) no DigiFarm e capture Veemon na M14!' },
+    paildramon: { from: ['Veemon', 'Wormmon'], to: 'Paildramon', rank: 5, tree: 'Valor', basePers: 'Daring', pers: 'Daring', stats: [{ k: 'ATK', v: 980 }, { k: 'SPD', v: 920 }], note: 'Capture Veemon e Wormmon na M14 e alinhe para Daring (Valor) no DigiFarm — sua linha física Anti-Reflect!' },
     lilymon: { from: ['Togemon'], to: 'Lilymon', rank: 5, tree: 'Wisdom', basePers: 'Astute', pers: 'Astute', stats: [{ k: 'INT', v: 940 }, { k: 'SPI', v: 900 }], note: 'Ajuste para Astute (Wisdom) preparando a evolução para Lotosmon no Rank 7.' },
     mastemon: { from: ['Angewomon', 'LadyDevimon'], to: 'Mastemon', rank: 7, tree: 'Wisdom', basePers: 'Tolerant', pers: 'Astute (pós-DNA)', stats: [{ k: 'DNA: Angewomon (Tolerant) + LadyDevimon (Enlightened)', v: null }], note: 'Após fundir, mude para Astute (Wisdom) com Combo Magic!' },
     venusmon: { from: ['Taomon'], to: 'Venusmon', rank: 7, tree: 'Philanthropy', basePers: 'Overprotective', pers: 'Overprotective', stats: [{ k: 'SP', v: 1170 }, { k: 'SPI', v: 2040 }], note: 'Com Overprotective + 80% de desconto em Philanthropy, SPI cai de 2040 para 408! Coloque Great Embrace.' },
@@ -3609,12 +3619,12 @@
       a: ['Central Town: Downtown', "Warrior's Watering Hole", 'Central Tower', 'Steel Maze', 'Steel Point'],
       b: [['Parrotmon', 'Vaccine', 'Fogo,Terra', 'Crista fraca a Água, Gelo e Luz']],
       s: [],
-      sc: ['Veemon*', 'Wormmon', 'Kudamon', 'ToyAgumon', 'Centaurmon'],
+      sc: ['Veemon*', 'Wormmon*', 'Kudamon', 'ToyAgumon', 'Centaurmon'],
       ev: [],
       skills: ['Wisdom_st1', 'Wisdom_book1'],
       od: ['od_ult_3'],
       pers: [
-        [['Wormmon'], 'Daring', 'Valor', 'Colocar no DigiFarm c/ Punching Bag A (ATK → puxa p/ Valor/Daring)', 'Seu Wormmon Lv 1 na Box está Tolerant → precisa ir p/ Daring para ganhar desconto de Valor na linha do Paildramon (Rank 5)!'],
+        [['Wormmon'], 'Daring', 'Valor', 'Capturar na M14 e colocar no DigiFarm c/ Punching Bag A (ATK → puxa p/ Valor/Daring)', 'Alinha para a Base Personality do Paildramon (Daring) para ganhar desconto de Valor no Rank 5!'],
         [['Veemon'], 'Daring', 'Valor', 'Capturar no Steel Maze/Downtown e alinhar p/ Daring com Punching Bag A', 'Parceiro DNA do Wormmon → Paildramon (Base Personality: Daring) e Imperialdramon: Paladin Mode (Rank 8).']
       ],
       items: [
@@ -4462,7 +4472,7 @@
             <strong>${esc(d.name)}</strong>
             <span class="roster-lv">Lv ${d.lv}</span>
           </div>
-          <div class="roster-nums">HP ${d.hp} · SP ${d.spStat} · Bond ${d.bond}%</div>
+          <div class="roster-nums">HP ${d.hp} · SP ${d.spStat} · Talent ${d.talent} · Bond ${d.bond}%</div>
           ${bonusTxt ? `<div class="roster-nums" style="color:var(--emerald)">Bônus: ${bonusTxt}</div>` : ''}
           <div class="roster-tags">
             ${locBadge}
@@ -4994,7 +5004,7 @@
       enemies: 'Encontros temáticos com alto drop de Yen e tesouros vendáveis.',
       bonus: 'Ideal para bancar treinos pagos e troca de personalidade no DigiFarm!',
       reward: 'Farm rápido de Yen (para DigiFarm & Equipamentos)', rewardDigi: 'CatchMamemon',
-      tips: 'Você já está com ~194k Yen, mas quando for comprar Training Sets e ajustar personalidades (Renamon → Overprotective, Wormmon → Daring), essa sala resolve em minutos.'
+      tips: 'Quando precisar comprar Training Sets no Zudomon ou pagar treinos e trocas de personalidade no DigiFarm (Renamon → Overprotective, Wormmon → Daring), essa sala resolve em minutos.'
     },
     {
       id: 'od_dlc_mat', cat: 'dlc', catLabel: 'DLC · Farm', name: 'The Hall of Materials (DLC)',
@@ -5336,13 +5346,15 @@
           : `Já está em Philanthropy (${renamon ? renamon.persName : '—'}) ✓! Troque só de ${renamon ? renamon.persName : 'Adoring'} → Overprotective no DigiFarm antes do Rank 7 p/ pegar Great Embrace na Venusmon.`
       },
       {
-        cls: wormmon?.persName === 'Daring' ? 'ok' : 'warn',
+        cls: wormmon ? (wormmon.persName === 'Daring' ? 'ok' : 'warn') : 'todo',
         ref: wormmon,
         digi: wormmon ? wormmon.name : 'Wormmon',
-        title: wormmon ? `${wormmon.name} (Lv ${wormmon.lv} · ${wormmon.persName} · ${wormmon.location === 'box' ? 'Box' : 'Time'})` : 'Wormmon (Box)',
-        body: wormmon?.persName === 'Daring'
-          ? 'Já está Daring (Valor) ✓! Pronto para fundir com Veemon (M14) em Paildramon.'
-          : `AÇÃO NO DIGIFARM: Troque de ${wormmon ? wormmon.persName : 'Tolerant'} → Daring (Valor)! E capture Veemon na M14 para fazer Paildramon (Anti-Reflect).`
+        title: wormmon ? `${wormmon.name} (Lv ${wormmon.lv} · ${wormmon.persName} · ${wormmon.location === 'box' ? 'Box' : (wormmon.location === 'farm' ? 'DigiFarm' : 'Time')})` : 'Wormmon & Veemon (Faltam)',
+        body: !wormmon
+          ? 'Capture Wormmon + Veemon na M14 e ajuste para Daring (Valor) no DigiFarm para fazer Paildramon (Anti-Reflect) com desconto!'
+          : wormmon.persName === 'Daring'
+            ? 'Já está Daring (Valor) ✓! Pronto para fundir com Veemon (M14) em Paildramon.'
+            : `AÇÃO NO DIGIFARM: Troque de ${wormmon.persName} → Daring (Valor) para fazer Paildramon (Anti-Reflect) com desconto.`
       },
       {
         cls: (palmon && veemon) ? 'ok' : 'todo',
