@@ -1093,6 +1093,167 @@
   }
   .route-sep { color: var(--gold); font-weight: 800; }
 
+  /* ================= MISSION STEP-BY-STEP TIMELINE ================= */
+  .mission-timeline {
+    position: relative;
+    z-index: 3;
+    margin-top: 16px;
+    padding-left: 36px;
+    display: grid;
+    gap: 14px;
+  }
+  .mission-timeline::before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 14px;
+    bottom: 14px;
+    width: 2px;
+    background: linear-gradient(180deg,
+      color-mix(in srgb, var(--cyan) 65%, transparent) 0%,
+      color-mix(in srgb, var(--gold) 65%, transparent) 55%,
+      color-mix(in srgb, var(--rose) 65%, transparent) 82%,
+      color-mix(in srgb, var(--emerald) 65%, transparent) 100%);
+    border-radius: 2px;
+  }
+  .tl-step {
+    position: relative;
+    background: color-mix(in srgb, var(--surface-sub) 92%, transparent);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 12px 15px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .tl-step:hover {
+    border-color: color-mix(in srgb, var(--cyan) 42%, var(--border));
+  }
+  .tl-step.tl-side {
+    border-left: 3px solid var(--gold);
+  }
+  .tl-step.tl-explore {
+    border-left: 3px solid var(--cyan);
+  }
+  .tl-step.tl-boss {
+    border-left: 3px solid var(--rose);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--rose-soft) 52%, var(--surface-sub)) 0%, var(--surface-sub) 44%);
+    border-color: color-mix(in srgb, var(--rose) 36%, var(--border));
+  }
+  .tl-step.tl-theater {
+    border-left: 3px solid var(--emerald);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--emerald-soft) 40%, var(--surface-sub)) 0%, var(--surface-sub) 46%);
+  }
+  .tl-dot {
+    position: absolute;
+    left: -36px;
+    top: 12px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--surface);
+    border: 2px solid var(--cyan);
+    color: var(--cyan);
+    box-shadow: 0 0 0 3px var(--surface), 0 0 12px color-mix(in srgb, var(--cyan) 38%, transparent);
+    z-index: 2;
+  }
+  .tl-step.tl-side .tl-dot {
+    border-color: var(--gold);
+    color: var(--gold);
+    box-shadow: 0 0 0 3px var(--surface), 0 0 12px color-mix(in srgb, var(--gold) 38%, transparent);
+  }
+  .tl-step.tl-boss .tl-dot {
+    border-color: var(--rose);
+    color: var(--rose);
+    background: color-mix(in srgb, var(--rose-soft) 75%, var(--surface));
+    box-shadow: 0 0 0 3px var(--surface), 0 0 14px color-mix(in srgb, var(--rose) 48%, transparent);
+  }
+  .tl-step.tl-theater .tl-dot {
+    border-color: var(--emerald);
+    color: var(--emerald);
+    box-shadow: 0 0 0 3px var(--surface), 0 0 12px color-mix(in srgb, var(--emerald) 38%, transparent);
+  }
+  .tl-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .tl-tag {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--cyan-soft);
+    color: var(--cyan);
+    border: 1px solid color-mix(in srgb, var(--cyan) 34%, transparent);
+  }
+  .tl-step.tl-side .tl-tag {
+    background: var(--gold-soft);
+    color: var(--gold);
+    border-color: color-mix(in srgb, var(--gold) 36%, transparent);
+  }
+  .tl-step.tl-boss .tl-tag {
+    background: var(--rose-soft);
+    color: var(--rose);
+    border-color: color-mix(in srgb, var(--rose) 38%, transparent);
+  }
+  .tl-step.tl-theater .tl-tag {
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    border-color: color-mix(in srgb, var(--emerald) 36%, transparent);
+  }
+  .tl-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .tl-hint {
+    font-size: 12.5px;
+    color: var(--ink-sub);
+    margin: 2px 0 6px;
+  }
+  .tl-body {
+    display: grid;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .tl-sub {
+    padding-top: 8px;
+    border-top: 1px dashed color-mix(in srgb, var(--border) 85%, transparent);
+  }
+  .tl-sub:first-child {
+    padding-top: 0;
+    border-top: none;
+  }
+  .tl-sub-lbl {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+  .tl-body .sub-panel {
+    margin-top: 0;
+    padding: 10px 13px;
+  }
+  @media (max-width: 640px) {
+    .mission-timeline { padding-left: 30px; }
+    .mission-timeline::before { left: 10px; }
+    .tl-dot { left: -30px; width: 22px; height: 22px; font-size: 10px; }
+  }
+
   .boss-list { display: grid; gap: 8px; }
   .boss-item {
     display: flex;
@@ -2300,12 +2461,13 @@
           Ao evoluir ou de-evoluir, <b>10% dos stats ganhos por nível/treino</b> viram bônus azul permanente (herdável), limitado pelo seu <b>Bond%</b>. Por isso o guia marca <b>Personalidade + Treino</b> cedo — cada evolução acumula stats grátis pro Endgame!
         </div>
         <div class="primer-card">
-          <strong>4. Regra da DNA (Jogress) — Mastemon &amp; Paildramon</strong>
-          Para fundir <b>Mastemon (Rank 7)</b>, <b>Angewomon precisa estar Tolerant</b> e <b>LadyDevimon #1 precisa estar Enlightened</b>. Só <i>depois</i> de fundir você muda a Mastemon para <b>Astute</b> para pegar <i>Combo Magic</i>! Já <b>LadyDevimon #2</b> (do Impmon) fica <b>Astute</b> direto p/ <b>Lilithmon</b>.
+          <strong>4. Regra da DNA (Jogress) &amp; Personality Skills</strong>
+          • <b>DNA:</b> <b>Mastemon (Rank 7)</b> exige <b>Angewomon (Tolerant) + LadyDevimon #1 (Enlightened)</b>. <b>Paildramon (Rank 5)</b> exige <b>ExVeemon (Zealous) + Stingmon (Tolerant)</b>!<br>
+          • <b>Personality Skills ficam p/ sempre:</b> você sempre escolhe se quer <b>manter ou trocar</b> a skill ao mudar de personalidade! Role <i>Combo Magic</i> em <b>Sly</b>, <i>Great Embrace</i> em <b>Overprotective</b> e <i>Planning Ahead</i> em <b>Opportunistic</b> — depois pode ir p/ <b>Astute</b> mantendo a skill!
         </div>
         <div class="primer-card rose-top">
-          <strong>5. Outer Dungeons (0 Perdíveis!)</strong>
-          Procure <b>cristais vermelhos flutuantes</b> — vários ficam atrás de caixas, barris ou pedras que você quebra com <b>Digi-Attack</b>. Mesmo que o desafio seja alto demais agora, <b>toque no cristal 1x</b> para registrá-lo para sempre no <b>In-Between Theater</b>!
+          <strong>5. Outer Dungeons &amp; Side Quests (ZERO Perdíveis!)</strong>
+          <b>Nenhuma side quest nem Outer Dungeon é perdível de forma permanente!</b> Mesmo que a história tranque uma região temporariamente, no arco final você libera viagem livre no tempo para tudo. Ainda assim, fazer cedo evita atrasar seu Agent Rank — e tocar nos cristais vermelhos já registra a Outer Dungeon no Teatro!
         </div>
         <div class="primer-card gold-top">
           <strong>6. Leitura ao Vivo do seu Save (0000.bin)</strong>
@@ -2648,75 +2810,78 @@
   const DIGI_DB = {
     'Mastemon': {
       api: 'Mastemon', slug: 'mastemon', attr: 'Vaccine', role: 'Magic Nuke DPS · Obrigatória', core: true,
-      pers: 'Astute (Wisdom)', pSkill: 'Combo Magic (dispara a magia 2x com HP alto)',
-      sigs: 'Holy Desire (reduz res. a Luz + bônus vs Evil) · Chaos Degradation (dano % HP)',
+      pers: 'Sly (p/ rolar Combo Magic) → Astute (Wisdom)', pSkill: 'Combo Magic (rolado em Sly! Dispara magia 2× com HP alto)',
+      sigs: 'Holy Desire (reduz res. a Luz + bônus vs Evil) · Chaos Degradation (dano mágico em área neutro)',
       attach: 'Magma Fall III, Thunder Fall III, Gale Storm III, Full Metal Pile III',
       equip: "Blue Steel Data Fragment · The Sky God's Thunderbolt",
       chain: ['DemiDevimon', 'Devimon', 'LadyDevimon', 'Gatomon', 'Angewomon', 'Mastemon'],
-      note: 'Fusão DNA exige Angewomon (Tolerant) + LadyDevimon (Enlightened) no Rank 7. Após fundir, troque a Mastemon para Astute (Wisdom) para ativar Combo Magic!'
+      note: 'Fusão DNA exige Angewomon (Tolerant) + LadyDevimon (Enlightened) no Rank 7. Após fundir, passe por Sly (Wisdom) p/ aprender Combo Magic e depois pode ir p/ Astute mantendo a skill!'
     },
     'Venusmon': {
       api: 'Venusmon', slug: 'venusmon', attr: 'Vaccine', role: 'Healer Suprema & Overheal · Obrigatória', core: true,
-      pers: 'Overprotective (Philanthropy)', pSkill: 'Great Embrace (dobra o HP máximo via Overheal)',
+      pers: 'Tolerant (p/ desconto) → Overprotective (Philanthropy)', pSkill: 'Great Embrace (rolado em Overprotective! Dobra HP máx via Overheal)',
       sigs: 'LOVE YOU (cura massiva + overheal + limpa debuffs) · Healing Therapy',
       attach: 'Safety Guard, Restore, X-Revive, X-Aura',
       equip: "Multiwall · Hiroko's Hot Perm Rods",
       chain: ['Renamon', 'Kyubimon', 'Taomon', 'Venusmon'],
-      note: 'Abre toda luta com LOVE YOU dobrando o HP da equipe e garantindo o gatilho de Combo Magic da Mastemon.'
+      note: 'Evolua em Tolerant (ganha -80% de desconto em Philanthropy!) e só depois mude p/ Overprotective p/ pegar Great Embrace e abrir toda luta dobrando o HP da equipe.'
     },
     'Lilithmon': {
       api: 'Lilithmon', slug: 'lilithmon', attr: 'Virus', role: 'Debuffer Mágico & Veneno · Titular', core: true,
-      pers: 'Astute (Wisdom)', pSkill: 'Planning Ahead (reduz DEF/SPI dos chefes por 3 turnos)',
-      sigs: 'Phantom Pain (dano Trevas + Deadly Poison / Injury que bloqueia cura)',
+      pers: 'Enlightened (desconto) · Opportunistic (p/ Planning Ahead) → Astute', pSkill: 'Planning Ahead (rolado em Opportunistic! Reduz DEF/SPI de todos os inimigos pelo Bond)',
+      sigs: 'Phantom Pain / Nazar Nail (dano Trevas + Deadly Poison / Injury que bloqueia cura)',
       attach: 'Spell Boost, Acceleration Boost, Character Reversal, Reset Body',
       equip: 'Darkness Guard DX · INT Augment Chip',
       chain: ['DemiDevimon', 'Devimon', 'LadyDevimon', 'Lilithmon'],
-      note: 'Crie 2 LadyDevimon (via DemiDevimon ou Impmon): uma vai para a DNA da Mastemon e a segunda evolui para Lilithmon!'
+      note: 'Evolua ambas as LadyDevimon em Enlightened (-80% de desconto!). Na Lilithmon, passe rapidamente por Opportunistic (Amicability) p/ rolar Planning Ahead, mantenha a skill e volte p/ Astute (Wisdom)!'
     },
     'Imperialdramon: Paladin Mode': {
       api: 'Imperialdramon_Paladin_Mode', slug: 'imperialdramonpaladinmode', attr: 'Vaccine', role: 'Physical DPS Anti-Reflect · Reserva', core: false,
-      pers: 'Daring (Valor)', pSkill: 'Valor Boost / Crit Focus',
+      pers: 'Zealous (Valor · Base) / Daring (Perfection)', pSkill: 'Valor Boost / Crit Focus',
       sigs: 'Omni Sword (dano físico massivo de Luz que ignora barreiras mágicas)',
       attach: 'Attack Charge Field, Acceleration Boost, Cross Counter',
       equip: 'Omni Blade (requisito) · ATK Augment Chip III',
-      chain: ['Veemon', 'Wormmon', 'Paildramon', 'Imperialdramon_FM', 'Imperialdramon: Paladin Mode'],
-      note: 'Substitui a Mastemon em chefes com Reflect Mágico (SkullSeadramon, UltimateBrachiomon). Libera no Rank 8 com a Omni Blade.'
+      chain: ['Veemon', 'ExVeemon', 'Wormmon', 'Stingmon', 'Paildramon', 'Imperialdramon_FM', 'Imperialdramon: Paladin Mode'],
+      note: 'Substitui a Mastemon em chefes com Reflect Mágico (SkullSeadramon, UltimateBrachiomon). Base Personality: Zealous (Valor). Libera no Rank 8 com a Omni Blade.'
     },
     'Lotosmon': {
       api: 'Lotosmon', slug: 'lotusmon', attr: 'Data', role: 'Debuffer Luz & Anti-Apollomon · Reserva', core: false,
-      pers: 'Astute (Wisdom) / Sociable', pSkill: 'Magic Break / Support Aura',
+      pers: 'Enlightened (Wisdom · Base) → Astute (Perfection)', pSkill: 'Magic Break / Support Aura',
       sigs: "Seven's Fantasia (AoE Luz + debuff -30% DEF/SPI que empilha com Lilithmon)",
       attach: 'Holy Light III, X-Aura, Mental Charge Field, Dispel',
       equip: 'SPI Augment Chip III · Status Barrier',
-      chain: ['Palmon', 'Togemon', 'Lilymon', 'Lotosmon'],
-      note: 'Essencial contra Apollomon (Missão 39) e sinergia absurda com Mastemon amplificando dano de Luz.'
+      chain: ['Palmon', 'Togemon', 'Pumpkinmon', 'Lotosmon'],
+      note: 'ATENÇÃO: evolua Togemon → Pumpkinmon → Lotosmon (Lillymon NÃO vira Lotosmon em Time Stranger!). Base Personality: Enlightened (Wisdom).'
     },
     'Apocalymon': {
       api: 'Apocalymon', slug: 'apocalymon', attr: 'Unknown', role: 'Shredder de HP% (20% fixo) · Reserva', core: false,
-      pers: 'Zealous / Daring (Valor)', pSkill: 'HP Shred / Tanky Core',
+      pers: 'Strategic (Wisdom · Base)', pSkill: 'HP Shred / Magic Core',
       sigs: 'Darkness Zone (dano fixo de 20% do HP atual — derrete chefes esponja do NG+)',
       attach: 'Safety Guard, Character Reversal, Guard Charge Field, X-Revive',
       equip: 'HP Augment Chip III · Multiwall',
-      chain: ['Piedmon', 'Machinedramon', 'Apocalymon'],
-      note: 'Meta absoluto contra os 7 Demon Lords e Chronomon no Endgame/Mega+.'
+      chain: ['Piedmon', 'Apocalymon'],
+      note: 'Evolui direto de Piedmon (Rank 8 · Base Personality: Strategic em Wisdom → aproveita Wisdom -80%!). Meta absoluto contra os 7 Demon Lords e Chronomon.'
     },
     'Angewomon': { api: 'Angewomon', slug: 'angewomon', attr: 'Vaccine', role: 'Base DNA Mastemon', pers: 'Tolerant (Philanthropy)' },
     'LadyDevimon': { api: 'LadyDevimon', slug: 'ladydevimon', attr: 'Virus', role: 'Base DNA Mastemon & Lilithmon', pers: 'Enlightened (Wisdom)' },
     'Gatomon': { api: 'Gatomon', slug: 'tailmon', attr: 'Vaccine', role: 'Champion (Linha Mastemon)', pers: 'Tolerant (Philanthropy)' },
     'DemiDevimon': { api: 'DemiDevimon', slug: 'picodevimon', attr: 'Virus', role: 'Rookie (Linha Mastemon/Lilithmon)', pers: 'Enlightened (Wisdom)' },
     'Devimon': { api: 'Devimon', slug: 'devimon', attr: 'Virus', role: 'Champion (Linha Mastemon/Lilithmon)', pers: 'Enlightened (Wisdom)' },
-    'Renamon': { api: 'Renamon', slug: 'renamon', attr: 'Data', role: 'Rookie (Linha Venusmon)', pers: 'Enlightened (Wisdom)' },
+    'Renamon': { api: 'Renamon', slug: 'renamon', attr: 'Data', role: 'Rookie (Linha Venusmon)', pers: 'Tolerant (Philanthropy)' },
     'Kyubimon': { api: 'Kyubimon', slug: 'kyubimon', attr: 'Data', role: 'Champion (Linha Venusmon)', pers: 'Enlightened (Wisdom)' },
-    'Taomon': { api: 'Taomon', slug: 'taomon', attr: 'Data', role: 'Ultimate (Linha Venusmon)', pers: 'Enlightened → Philanthropy' },
-    'Veemon': { api: 'Veemon', slug: 'v-mon', attr: 'Free', role: 'Rookie (Linha Paladin Mode)', pers: 'Daring (Valor)' },
-    'Wormmon': { api: 'Wormmon', slug: 'wormmon', attr: 'Free', role: 'Rookie (Linha Paladin Mode)', pers: 'Friendly (Amicability)' },
-    'Paildramon': { api: 'Paildramon', slug: 'paildramon', attr: 'Free', role: 'Ultimate DNA (Linha Paladin Mode)', pers: 'Daring (Valor)' },
-    'Imperialdramon_FM': { api: 'Imperialdramon_Fighter_Mode', slug: 'imperialdramonfightermode', attr: 'Free', role: 'Mega (Base Paladin Mode)', pers: 'Daring (Valor)' },
-    'Palmon': { api: 'Palmon', slug: 'palmon', attr: 'Data', role: 'Rookie (Linha Lotosmon)', pers: 'Sociable (Amicability)' },
-    'Togemon': { api: 'Togemon', slug: 'togemon', attr: 'Data', role: 'Champion (Linha Lotosmon)', pers: 'Sociable (Amicability)' },
-    'Lilymon': { api: 'Lilymon', slug: 'lilimon', attr: 'Data', role: 'Ultimate (Linha Lotosmon)', pers: 'Astute (Wisdom)' },
-    'Impmon': { api: 'Impmon', slug: 'impmon', attr: 'Virus', role: 'Rookie Alternativo p/ 2ª LadyDevimon', pers: 'Sly (Wisdom)' },
-    'Piedmon': { api: 'Piedmon', slug: 'piemon', attr: 'Virus', role: 'Base Apocalymon', pers: 'Sly (Wisdom)' },
+    'Taomon': { api: 'Taomon', slug: 'taomon', attr: 'Data', role: 'Ultimate (Linha Venusmon)', pers: 'Tolerant (desconto Venusmon) → Overprotective' },
+    'Veemon': { api: 'Veemon', slug: 'v-mon', attr: 'Free', role: 'Rookie (Linha Paladin Mode)', pers: 'Zealous (Valor)' },
+    'ExVeemon': { api: 'XV-mon', slug: 'xv-mon', attr: 'Free', role: 'Champion DNA (Zealous p/ Paildramon)', pers: 'Zealous (Valor)' },
+    'Wormmon': { api: 'Wormmon', slug: 'wormmon', attr: 'Free', role: 'Rookie (Linha Paladin Mode)', pers: 'Tolerant (Philanthropy)' },
+    'Stingmon': { api: 'Stingmon', slug: 'stingmon', attr: 'Free', role: 'Champion DNA (Tolerant p/ Paildramon)', pers: 'Tolerant (Philanthropy)' },
+    'Paildramon': { api: 'Paildramon', slug: 'paildramon', attr: 'Free', role: 'Ultimate DNA (Linha Paladin Mode)', pers: 'Zealous (Valor)' },
+    'Imperialdramon_FM': { api: 'Imperialdramon_Fighter_Mode', slug: 'imperialdramonfightermode', attr: 'Free', role: 'Mega (Base Paladin Mode)', pers: 'Zealous (Valor)' },
+    'Palmon': { api: 'Palmon', slug: 'palmon', attr: 'Data', role: 'Rookie (Linha Lotosmon)', pers: 'Sociable (Togemon) / Sly (Pumpkinmon)' },
+    'Togemon': { api: 'Togemon', slug: 'togemon', attr: 'Data', role: 'Champion (Linha Lotosmon)', pers: 'Sly (Wisdom — Base Pumpkinmon!)' },
+    'Pumpkinmon': { api: 'Pumpkinmon', slug: 'pumpmon', attr: 'Data', role: 'Ultimate (Rota real p/ Lotosmon!)', pers: 'Enlightened (Wisdom — Base Lotosmon!)' },
+    'Lilymon': { api: 'Lilymon', slug: 'lilimon', attr: 'Data', role: 'Ultimate (Rota Rosemon/Ceresmon)', pers: 'Sociable (Amicability)' },
+    'Impmon': { api: 'Impmon', slug: 'impmon', attr: 'Virus', role: 'Rookie Alternativo p/ 2ª LadyDevimon', pers: 'Enlightened (Wisdom)' },
+    'Piedmon': { api: 'Piedmon', slug: 'piemon', attr: 'Virus', role: 'Base Apocalymon', pers: 'Strategic (Wisdom)' },
     'Machinedramon': { api: 'Machinedramon', slug: 'mugendramon', attr: 'Virus', role: 'Base Apocalymon', pers: 'Zealous (Valor)' },
     'Fugamon': { api: 'Fugamon', slug: 'fugamon', attr: 'Virus', role: 'Chefe (M13 / M19)' },
     'Ogremon': { api: 'Ogremon', slug: 'orgemon', attr: 'Virus', role: 'Chefe (M13 / M19)' },
@@ -2785,6 +2950,14 @@
     'CatchMamemon': { api: 'CatchMamemon', slug: 'catchmamemon', attr: 'Data', role: 'Recompensa Outer Dungeon' },
     'Pabumon': { api: 'Bubbmon', slug: 'bubbmon', attr: 'Free', role: 'Recompensa Outer Dungeon (Lv 50)' },
     'MetalTyranomon': { api: 'MetalTyranomon', slug: 'metaltyrannomon', attr: 'Virus', role: 'Chefe Outer Dungeon (Time Attack)' },
+    'Tsumemon': { api: 'Tsumemon', slug: 'tsumemon', attr: 'Unknown', role: 'In-Training (Box)' },
+    'Tanemon': { api: 'Tanemon', slug: 'tanemon', attr: 'Free', role: 'In-Training (Linha Palmon)' },
+    'Motimon': { api: 'Motimon', slug: 'motimon', attr: 'Free', role: 'In-Training (Linha Wormmon)' },
+    'Punimon': { api: 'Punimon', slug: 'punimon', attr: 'Free', role: 'In-Training (Linha Veemon)' },
+    'Tentomon': { api: 'Tentomon', slug: 'tentomon', attr: 'Vaccine', role: 'Rookie (De-evolui p/ Motimon)' },
+    'Pagumon': { api: 'Pagumon', slug: 'pagumon', attr: 'Free', role: 'In-Training (Linha DemiDevimon)' },
+    'Kuramon': { api: 'Kuramon', slug: 'kuramon', attr: 'Free', role: 'In-Training (Linha Keramon)' },
+    'Dinohyumon': { api: 'Dinohyumon', slug: 'dinohumon', attr: 'Data', role: 'Recompensa Outer Dungeon' },
     'PlatinumNumemon': { api: 'PlatinumNumemon', slug: 'platinumnumemon', attr: 'Virus', role: 'Alvo EXP (Hall of EXP DLC)' }
   };
 
@@ -2974,32 +3147,32 @@
   }));
 
   const TREES = {
-    // 23 nodes + 1 Core = 24 (exact 1:1 from Screenshot 1)
+    // 23 nodes + 1 Core (Cross Art: Field, 0 AP) = 24 (exact 1:1 from in-game screenshot)
     Loyalty: [
       { id: 'l_edu5', col: 3, row: 1, icon: 'up_arrow', cost: 50, name: 'Education: Mega & Mega+', desc: '+EXP passivo escalável com Agent Rank para Megas e Mega+.' },
       { id: 'l_edu1', col: 1, row: 2, icon: 'up_arrow', cost: 50, name: 'Education: In-Training & Rookie', desc: '+EXP passivo escalável com Agent Rank para In-Training e Rookies.' },
-      { id: 'l_cp_d', col: 2, row: 2, icon: 'cp_c', cost: 15, name: 'CP Charge Mastery II', desc: 'Aumenta significativamente a carga de CP ao agir com o time.' },
-      { id: 'l_cp_b', col: 3, row: 2, icon: 'cp_c', cost: 10, name: 'Strategic CP Application', desc: 'Inicia batalhas com a barra de CP parcialmente carregada.' },
-      { id: 'l_edu2', col: 1, row: 3, icon: 'up_arrow', cost: 50, name: 'Education: Champion', desc: '+EXP passivo escalável com Agent Rank para Champions.' },
+      { id: 'l_cp_d', col: 2, row: 2, icon: 'cp_c', cost: 10, name: 'CP Charge Mastery II', desc: 'Aumenta significativamente a carga de CP ao agir com o time.' },
+      { id: 'l_cp_b', col: 3, row: 2, icon: 'cp_c', cost: 5, name: 'Lesson in Rearing', desc: 'EXP +1% por Agent Rank para todos os Digimons (Time e Box).' },
+      { id: 'l_edu2', col: 1, row: 3, icon: 'up_arrow', cost: 50, name: 'Education: Champion', desc: '+EXP passivo escalável com Agent Rank para Champions e Armor.' },
       { id: 'l_cp_c', col: 2, row: 3, icon: 'cp_c', cost: 10, name: 'CP Charge Mastery I', desc: 'Gera CP extra ao explorar fraquezas elementais.' },
-      { id: 'l_cp_a', col: 3, row: 3, icon: 'cp_c', cost: 5, name: 'Agent CP Link', desc: 'Nó inicial da ala de suporte do Agente: amplia ganho base de CP.' },
-      { id: 'l_edu3', col: 1, row: 4, icon: 'up_arrow', cost: 50, name: 'Education: Ultimate & Armor', desc: '+EXP passivo escalável com Agent Rank para Ultimates e Armor/Hybrid.' },
-      { id: 'l_cp_30', col: 3, row: 4, icon: 'cp_c', cost: 30, name: 'CP Overcharge', desc: 'Maximiza o acúmulo de CP durante cadeias de combo e fraquezas.' },
+      { id: 'l_cp_a', col: 3, row: 3, icon: 'cp_c', cost: 5, name: 'Agent CP Link', desc: 'Nó inicial da ala esquerda do Agente: amplia ganho base de CP e conecta aos ramos de EXP.' },
+      { id: 'l_edu3', col: 1, row: 4, icon: 'up_arrow', cost: 50, name: 'Education: Ultimate & Hybrid', desc: '+EXP passivo escalável com Agent Rank para Ultimates e Hybrids.' },
+      { id: 'l_cp_30', col: 2, row: 4, icon: 'cp_c', cost: 30, name: 'CP Overcharge', desc: 'Maximiza o acúmulo de CP durante cadeias de combo e libera Education: Ultimate.' },
 
-      { id: 'ca_extra1', col: 7, row: 0, icon: 'cross_plus', cost: 50, isCross: true, name: 'Cross Art: Enhance', desc: 'Amplifica poder ofensivo e duração dos efeitos das Cross Arts.' },
-      { id: 'ca_highfield', col: 9, row: 0, icon: 'cross_double', cost: 100, isCross: true, isApex: true, name: 'Cross Art: High Field', desc: 'Versão suprema de Field: buff massivo em todos os stats do time para chefes finais!' },
-      { id: 'ca_reverse', col: 6, row: 1, icon: 'cross_sword', cost: 40, isCross: true, name: 'Cross Art: Reverse', desc: 'Inverte afinidades de atributo (Vaccine/Data/Virus) do chefe temporariamente.' },
-      { id: 'ca_strike', col: 7, row: 1, icon: 'cross_sword', cost: 40, isCross: true, name: 'Cross Art: Strike', desc: 'Golpe focado de alvo único com alta taxa de crítico e quebra de guarda.' },
-      { id: 'ca_break', col: 8, row: 1, icon: 'cross_plus', cost: 70, isCross: true, name: 'Cross Art: Break', desc: 'Quebra escudos/barreiras de chefes e reduz DEF/SPI massivamente.' },
-      { id: 'l_ring10', col: 6, row: 2, icon: 'cp_ring', cost: 10, name: 'CP Gauge Boost I', desc: 'Acelera o preenchimento do medidor de Cross Arts em batalha.' },
-      { id: 'l_ring30', col: 7, row: 2, icon: 'cp_ring', cost: 30, name: 'CP Gauge Boost II', desc: 'Reduz o tempo necessário para disparar Cross Arts consecutivas.' },
-      { id: 'ca_heal', col: 8, row: 2, icon: 'cross_heart', cost: 50, isCross: true, name: 'Cross Art: Heal', desc: 'Cura HP e remove status negativos de toda a equipe sem gastar turno do Digimon.' },
-      { id: 'ca_field', col: 6, row: 3, icon: 'cross_sword', cost: 0, isCross: true, name: 'Cross Art: Field (Inicial)', desc: 'Aumenta muito todos os atributos da equipe por 2 turnos. (Custo 0 AP — inicial).' },
-      { id: 'ca_burst', col: 7, row: 3, icon: 'cross_sword', cost: 40, isCross: true, name: 'Cross Art: Burst', desc: 'Ataque combinado em área de alto dano que escala com o time ativo.' },
-      { id: 'ca_revive', col: 8, row: 3, icon: 'cross_heart', cost: 50, isCross: true, name: 'Cross Art: Revive', desc: 'Ressuscita aliados caídos com HP restaurado instantaneamente.' },
-      { id: 'ca_aura', col: 7, row: 4, icon: 'cross_double', cost: 50, isCross: true, name: 'Cross Art: Aura', desc: 'Buff defensivo + redução de dano recebido para sobreviver a ultimates de chefes.' },
+      { id: 'ca_break', col: 7, row: 0, icon: 'cross_plus', cost: 50, isCross: true, name: 'Cross Art: Break', desc: 'Dano em área + reduz ATK, DEF, INT e SPI dos inimigos por 4 turnos.' },
+      { id: 'ca_highfield', col: 9, row: 0, icon: 'cross_double', cost: 100, isCross: true, isApex: true, name: 'Cross Art: High Field', desc: 'Aumenta muito todos os stats do time por 3 turnos e anula dano físico/mágico por 1 turno!' },
+      { id: 'ca_reverse', col: 6, row: 1, icon: 'cross_sword', cost: 40, isCross: true, name: 'Cross Art: Reverse', desc: 'Dano moderado em área e aplica Reverse (inverte vantagens de atributo dos inimigos).' },
+      { id: 'ca_strike', col: 7, row: 1, icon: 'cross_sword', cost: 40, isCross: true, name: 'Cross Art: Strike', desc: 'Dano extremo em alvo único (mais forte que Burst) — ideal para chefes!' },
+      { id: 'ca_enhance', col: 8, row: 1, icon: 'cross_plus', cost: 70, isCross: true, name: 'Cross Art: Amplification', desc: 'Amplifica poder e duração das Cross Arts e conecta à High Field.' },
+      { id: 'l_ring10', col: 6, row: 2, icon: 'cp_ring', cost: 10, name: 'Strategic CP Application', desc: 'Inicia batalhas com CP +10 por Agent Rank na barra de Cross Arts.' },
+      { id: 'l_ring30', col: 7, row: 2, icon: 'cp_ring', cost: 30, name: 'CP Gauge Boost II', desc: 'Acelera o preenchimento do medidor de CP durante a batalha.' },
+      { id: 'ca_heal', col: 8, row: 2, icon: 'cross_heart', cost: 50, isCross: true, name: 'Cross Art: Heal', desc: 'Cura massiva de HP e remove status negativos de toda a equipe sem gastar turno.' },
+      { id: 'ca_burst', col: 6, row: 3, icon: 'cross_sword', cost: 10, isCross: true, name: 'Cross Art: Burst', desc: 'Primeira Cross Art ofensiva: causa dano alto em todos os inimigos ignorando atributos/resistências.' },
+      { id: 'ca_aura', col: 7, row: 3, icon: 'cross_heart', cost: 40, isCross: true, name: 'Cross Art: Aura', desc: 'Recupera HP moderado de toda a equipe e concede imunidade a status negativos e debuffs!' },
+      { id: 'ca_revive', col: 8, row: 3, icon: 'cross_heart', cost: 50, isCross: true, name: 'Cross Art: Revive', desc: 'Ressuscita aliados caídos e concede efeito Guts (sobrevive ao próximo golpe fatal com 1 HP).' },
+      { id: 'ca_fieldplus', col: 7, row: 4, icon: 'cross_double', cost: 50, isCross: true, name: 'Cross Art: Field Boost', desc: 'Fortalece o efeito de Cross Art: Field e abre o ramo inferior de CP.' },
       { id: 'l_ring50', col: 8, row: 4, icon: 'cp_ring', cost: 50, name: 'CP Gauge Boost III', desc: 'Gera bônus massivo de CP ao disparar ataques em cadeia.' },
-      { id: 'ca_extra2', col: 9, row: 4, icon: 'cross_plus', cost: 50, isCross: true, name: 'Cross Art: Resonance', desc: 'Fortalece o efeito combinado das Cross Arts e conecta à Cross Art: High Field.' }
+      { id: 'ca_extra2', col: 9, row: 4, icon: 'cross_plus', cost: 50, isCross: true, name: 'Cross Art: Resonance', desc: 'Fortalece o efeito combinado das Cross Arts e sobe direto para Cross Art: High Field.' }
     ],
 
     // 45 nodes + 1 Core = 46 (exact 1:1 from Screenshot 2)
@@ -3227,14 +3400,13 @@
   const TREE_EDGES = {
     Loyalty: [
       ['CENTER', 'l_cp_a'], ['l_cp_a', 'l_cp_b'], ['l_cp_a', 'l_cp_c'], ['l_cp_a', 'l_cp_d'], ['l_cp_a', 'l_cp_30'],
-      ['l_cp_b', 'l_edu5'], ['l_cp_b', 'l_cp_d'], ['l_cp_b', 'l_cp_c'],
-      ['l_cp_d', 'l_edu1'], ['l_cp_c', 'l_edu2'], ['l_edu2', 'l_edu3'],
-      ['CENTER', 'ca_field'], ['ca_field', 'l_ring10'], ['ca_field', 'ca_burst'], ['ca_field', 'ca_aura'],
-      ['l_ring10', 'ca_reverse'], ['l_ring10', 'ca_strike'], ['l_ring10', 'l_ring30'],
-      ['ca_reverse', 'ca_extra1'], ['ca_extra1', 'ca_highfield'],
-      ['ca_strike', 'ca_break'], ['ca_break', 'ca_highfield'],
-      ['l_ring30', 'ca_heal'], ['ca_burst', 'ca_revive'], ['ca_revive', 'ca_heal'], ['ca_revive', 'ca_extra2'],
-      ['ca_aura', 'l_ring50'], ['l_ring50', 'ca_extra2'], ['ca_extra2', 'ca_highfield']
+      ['l_cp_b', 'l_edu5'], ['l_cp_d', 'l_edu1'], ['l_cp_c', 'l_edu2'], ['l_cp_30', 'l_edu3'],
+      ['CENTER', 'ca_burst'], ['ca_burst', 'l_ring10'], ['ca_burst', 'ca_aura'], ['ca_burst', 'ca_fieldplus'],
+      ['l_ring10', 'ca_reverse'], ['l_ring10', 'ca_strike'],
+      ['ca_reverse', 'ca_break'], ['ca_strike', 'ca_break'], ['ca_break', 'ca_highfield'],
+      ['ca_aura', 'l_ring30'], ['ca_aura', 'ca_heal'], ['ca_aura', 'ca_revive'],
+      ['ca_heal', 'ca_enhance'], ['ca_enhance', 'ca_highfield'],
+      ['ca_fieldplus', 'l_ring50'], ['l_ring50', 'ca_extra2'], ['ca_extra2', 'ca_highfield']
     ],
     Valor: [
       ['CENTER', 'Valor_sr_15'], ['CENTER', 'Valor_bk_20'], ['CENTER', 'Valor_sw_10'], ['CENTER', 'Valor_hp_10'], ['CENTER', 'Valor_run1'], ['CENTER', 'Valor_sh1'],
@@ -3248,7 +3420,7 @@
       ['Valor_hp_10', 'Valor_st4'], ['Valor_st4', 'Valor_cp_bl'],
       ['Valor_hp_10', 'Valor_dg_50'], ['Valor_dg_50', 'Valor_dg_70'], ['Valor_dg_70', 'Valor_dg_80b'],
       ['Valor_hp_10', 'Valor_hp_20'], ['Valor_hp_20', 'Valor_cr_20'], ['Valor_cr_20', 'Valor_dg_80'], ['Valor_dg_80', 'Valor_perf3'],
-      ['Valor_hp_20', 'Valor_hp_30'], ['Valor_dg_70', 'Valor_hp_30'], ['Valor_hp_30', 'Valor_perf3'], ['Valor_hp_30', 'Valor_perf4'],
+      ['Valor_dg_70', 'Valor_hp_30'], ['Valor_hp_30', 'Valor_perf3'], ['Valor_hp_30', 'Valor_perf4'],
       ['Valor_run1', 'Valor_cp_r1'], ['Valor_run1', 'Valor_rn_30'], ['Valor_rn_30', 'Valor_rn_45'], ['Valor_rn_45', 'Valor_bd_tr'], ['Valor_bd_tr', 'Valor_perf1'],
       ['Valor_rn_30', 'Valor_dg_30'], ['Valor_dg_30', 'Valor_bd_tr'],
       ['Valor_sh1', 'Valor_st1'], ['Valor_st1', 'Valor_sh_30'], ['Valor_sh_30', 'Valor_dg_30'],
@@ -3260,7 +3432,7 @@
       ['Philanthropy_sr_15', 'Philanthropy_sr_45'], ['Philanthropy_sr_45', 'Philanthropy_bd_t'], ['Philanthropy_bd_t', 'Philanthropy_perf1'], ['Philanthropy_perf1', 'Philanthropy_cr_30'], ['Philanthropy_cr_30', 'Philanthropy_perf3'],
       ['Philanthropy_sr_15', 'Philanthropy_sp_30'], ['Philanthropy_sp_30', 'Philanthropy_rn_60'], ['Philanthropy_rn_60', 'Philanthropy_st2'], ['Philanthropy_st2', 'Philanthropy_hp_50'],
       ['Philanthropy_sr_45', 'Philanthropy_perf2'], ['Philanthropy_perf2', 'Philanthropy_sw_45'], ['Philanthropy_sw_45', 'Philanthropy_st2'], ['Philanthropy_rn_60', 'Philanthropy_perf2'],
-      ['Philanthropy_cr1', 'Philanthropy_cr2'], ['Philanthropy_cr1', 'Philanthropy_cp_r1'], ['Philanthropy_cr2', 'Philanthropy_st1'], ['Philanthropy_cp_r1', 'Philanthropy_st1'],
+      ['Philanthropy_cr1', 'Philanthropy_cr2'], ['Philanthropy_cr1', 'Philanthropy_cp_r1'], ['Philanthropy_cr2', 'Philanthropy_st1'],
       ['Philanthropy_st1', 'Philanthropy_bd_r1'], ['Philanthropy_bd_r1', 'Philanthropy_cr_30'], ['Philanthropy_cr2', 'Philanthropy_dg_30'],
       ['Philanthropy_sw_15', 'Philanthropy_dg_50'], ['Philanthropy_dg_50', 'Philanthropy_sw_30'], ['Philanthropy_sw_30', 'Philanthropy_cp_20l'], ['Philanthropy_cp_20l', 'Philanthropy_hp_50'],
       ['Philanthropy_bk_15', 'Philanthropy_bk_30'], ['Philanthropy_bk_30', 'Philanthropy_st3'], ['Philanthropy_st3', 'Philanthropy_dg_70'], ['Philanthropy_dg_70', 'Philanthropy_bk_45'], ['Philanthropy_bk_45', 'Philanthropy_perf4'],
@@ -3281,7 +3453,7 @@
       ['Amicability_sr_20', 'Amicability_sr_40'], ['Amicability_sr_40', 'Amicability_sr_60'], ['Amicability_sr_60', 'Amicability_bd_bl'], ['Amicability_bd_bl', 'Amicability_dg_70'], ['Amicability_dg_70', 'Amicability_perf4'],
       ['Amicability_sr_40', 'Amicability_st4'], ['Amicability_st4', 'Amicability_perf4'],
       ['Amicability_hp_15', 'Amicability_hp_30'], ['Amicability_hp_30', 'Amicability_hp_45'], ['Amicability_hp_45', 'Amicability_perf4'],
-      ['Amicability_dg_30', 'Amicability_bk_60'], ['Amicability_bk_60', 'Amicability_dg_90'], ['Amicability_dg_90', 'Amicability_hp_45'], ['Amicability_bk_60', 'Amicability_st1'],
+      ['Amicability_dg_30', 'Amicability_bk_60'], ['Amicability_bk_60', 'Amicability_dg_90'], ['Amicability_dg_90', 'Amicability_hp_45'],
       ['Amicability_sh_10', 'Amicability_sh_20'], ['Amicability_sh_20', 'Amicability_bd_r1'], ['Amicability_bd_r1', 'Amicability_sh_30'], ['Amicability_sh_30', 'Amicability_perf1'],
       ['Amicability_run1', 'Amicability_run2'], ['Amicability_run1', 'Amicability_dg_80r'], ['Amicability_dg_80r', 'Amicability_bk_40'], ['Amicability_bk_40', 'Amicability_sh_30'],
       ['Amicability_run2', 'Amicability_rn_30'], ['Amicability_rn_30', 'Amicability_bd_br'], ['Amicability_bd_br', 'Amicability_perf3'], ['Amicability_perf3', 'Amicability_sh_30'],
@@ -3293,10 +3465,10 @@
       ['Wisdom_sh_20', 'Wisdom_st3'], ['Wisdom_st3', 'Wisdom_cp_t'], ['Wisdom_cp_t', 'Wisdom_bd_t'],
       ['Wisdom_sh_20', 'Wisdom_sw_40'], ['Wisdom_sw_40', 'Wisdom_cp_tl'], ['Wisdom_cp_tl', 'Wisdom_bd_ml'], ['Wisdom_sp_10', 'Wisdom_dg_80l'], ['Wisdom_dg_80l', 'Wisdom_bd_ml'],
       ['Wisdom_star1', 'Wisdom_sr_20'], ['Wisdom_sr_20', 'Wisdom_sr_30'], ['Wisdom_sr_30', 'Wisdom_perf3'],
-      ['Wisdom_star1', 'Wisdom_cr_15'], ['Wisdom_book1', 'Wisdom_cr_15'], ['Wisdom_cr_15', 'Wisdom_cr_30'], ['Wisdom_cr_30', 'Wisdom_cp_bl'], ['Wisdom_cp_bl', 'Wisdom_cr_45'], ['Wisdom_cr_45', 'Wisdom_perf3'], ['Wisdom_cr_45', 'Wisdom_perf4'],
+      ['Wisdom_book1', 'Wisdom_cr_15'], ['Wisdom_cr_15', 'Wisdom_cr_30'], ['Wisdom_cr_30', 'Wisdom_cp_bl'], ['Wisdom_cp_bl', 'Wisdom_cr_45'], ['Wisdom_cr_45', 'Wisdom_perf3'], ['Wisdom_cr_45', 'Wisdom_perf4'],
       ['Wisdom_cr_30', 'Wisdom_st4'], ['Wisdom_cr_15', 'Wisdom_sw_20'], ['Wisdom_sw_20', 'Wisdom_st4'], ['Wisdom_st4', 'Wisdom_bd_bl'], ['Wisdom_cp_bl', 'Wisdom_bd_bl'], ['Wisdom_bd_bl', 'Wisdom_perf4'],
       ['Wisdom_book1', 'Wisdom_bk_20'], ['Wisdom_bk_20', 'Wisdom_bk_30'], ['Wisdom_bk_30', 'Wisdom_perf4'], ['Wisdom_bk_30', 'Wisdom_perf2'],
-      ['Wisdom_book1', 'Wisdom_dg_30'], ['Wisdom_dg_30', 'Wisdom_dg_90'], ['Wisdom_dg_90', 'Wisdom_dg_50'], ['Wisdom_dg_50', 'Wisdom_perf2'],
+      ['Wisdom_dg_30', 'Wisdom_dg_90'], ['Wisdom_dg_90', 'Wisdom_dg_50'], ['Wisdom_dg_50', 'Wisdom_perf2'],
       ['Wisdom_run1', 'Wisdom_rn_30'], ['Wisdom_rn_30', 'Wisdom_rn_45'], ['Wisdom_rn_45', 'Wisdom_dg_70'], ['Wisdom_dg_70', 'Wisdom_perf1'], ['Wisdom_rn_30', 'Wisdom_st2'], ['Wisdom_st2', 'Wisdom_dg_70'],
       ['Wisdom_hp1', 'Wisdom_cp_r1'], ['Wisdom_hp1', 'Wisdom_st1'],
       ['Wisdom_cp_r1', 'Wisdom_sp_30'], ['Wisdom_sp_30', 'Wisdom_dg_80r'], ['Wisdom_dg_80r', 'Wisdom_sw_60'], ['Wisdom_sw_60', 'Wisdom_hp_30'],
@@ -3307,7 +3479,7 @@
 
   // User's exact 21 unlocked nodes transcribed from the 5 screenshots (6/24, 5/46, 5/46, 3/46, 7/46 · 270 AP spent, 0 AP held)
   const USER_SCREENSHOT_PRESET = [
-    'l_cp_a', 'l_cp_b', 'l_cp_c', 'l_cp_d', 'ca_field',
+    'l_cp_a', 'l_cp_b', 'l_cp_c', 'l_cp_d', 'ca_burst',
     'Valor_run1', 'Valor_cp_r1', 'Valor_sh1', 'Valor_st1',
     'Philanthropy_cr1', 'Philanthropy_cr2', 'Philanthropy_cp_r1', 'Philanthropy_st1',
     'Amicability_run1', 'Amicability_run2',
@@ -3368,12 +3540,12 @@
       [[102,'Amicability_cr_15'],[109,'Amicability_sw_15'],[112,'Amicability_sr_20'],[113,'Amicability_hp_15'],[118,'Amicability_dg_30'],[124,'Amicability_sh_10'],[127,'Amicability_dg_80r'],[130,'Amicability_rn_30'],[140,'Amicability_st1']]
     );
     bindTree('Wisdom', 151,
-      [[153,'Wisdom_star1'],[154,'Wisdom_book1'],[157,'Wisdom_run1'],[162,'Wisdom_hp1'],[168,'Wisdom_cp_r1'],[181,'Wisdom_st1']],
-      [[152,'Wisdom_sp_10'],[155,'Wisdom_dg_30'],[158,'Wisdom_sr_20'],[163,'Wisdom_cr_15'],[164,'Wisdom_bk_20'],[169,'Wisdom_rn_30'],[170,'Wisdom_sp_30'],[173,'Wisdom_hp_30'],[182,'Wisdom_dg_50'],[189,'Wisdom_cp_bl']]
+      [[153,'Wisdom_star1'],[154,'Wisdom_book1'],[157,'Wisdom_run1'],[158,'Wisdom_rn_30'],[162,'Wisdom_hp1'],[168,'Wisdom_cp_r1'],[181,'Wisdom_st1']],
+      [[152,'Wisdom_sp_10'],[155,'Wisdom_dg_30'],[159,'Wisdom_rn_45'],[160,'Wisdom_st2'],[163,'Wisdom_sr_20'],[164,'Wisdom_bk_20'],[169,'Wisdom_cr_15'],[170,'Wisdom_sp_30'],[173,'Wisdom_hp_30'],[182,'Wisdom_dg_50'],[189,'Wisdom_cp_bl']]
     );
     bindTree('Loyalty', 201,
-      [[202,'ca_field'],[204,'l_cp_a'],[205,'l_cp_b'],[206,'l_cp_c'],[207,'l_cp_d']],
-      [[203,'l_ring10'],[208,'ca_burst'],[212,'ca_aura'],[214,'l_edu5'],[215,'l_edu1'],[216,'l_edu2'],[217,'l_cp_30']]
+      [[202,'ca_burst'],[204,'l_cp_a'],[205,'l_cp_b'],[206,'l_cp_c'],[207,'l_cp_d']],
+      [[203,'l_ring10'],[208,'ca_aura'],[212,'ca_fieldplus'],[214,'l_edu5'],[215,'l_edu1'],[216,'l_edu2'],[217,'l_cp_30']]
     );
     return map;
   })();
@@ -3404,6 +3576,7 @@
     const currentMission = Math.max(1, Math.min(42, Math.floor(storyId / 10)));
     const agentRank = dv.getUint32(0x201c9c, true);
     const yen = dv.getUint32(0xfded8, true);
+    const apHeld = dv.getUint32(0xfdedc, true);
 
     // Completed Main Missions table at 0x1ffbc0 (stride 8: [u32 missionId*10, u32 locked])
     const completedMainMissions = [];
@@ -3513,10 +3686,36 @@
     }
 
     return {
-      playerName, playtimeSec, saveDate, storyId, currentMission, agentRank, yen,
+      playerName, playtimeSec, saveDate, storyId, currentMission, agentRank, yen, apHeld,
       fieldGuideCount, scans, digimons, unlockedSkillIds, unlockedNodeIds, treeCounts,
       completedMainMissions, completedQuestIds, allSideMissionsDone, discoveredSeries, outerRegisteredInTheater
     };
+  };
+
+  const EVO_DONE_BY = {
+    devimon: ['Devimon', 'LadyDevimon', 'Mastemon', 'Lilithmon'],
+    kyubimon: ['Kyubimon', 'Taomon', 'Venusmon'],
+    togemon: ['Togemon', 'Pumpkinmon', 'Lotosmon'],
+    angewomon: ['Angewomon', 'Mastemon'],
+    ladydevimon: ['LadyDevimon', 'Mastemon', 'Lilithmon'],
+    taomon: ['Taomon', 'Venusmon'],
+    paildramon: ['Paildramon', 'Imperialdramon_FM', 'Imperialdramon: Paladin Mode'],
+    pumpkinmon: ['Pumpkinmon', 'Lotosmon'],
+    mastemon: ['Mastemon'],
+    venusmon: ['Venusmon'],
+    lilithmon: ['Lilithmon'],
+    lotosmon: ['Lotosmon'],
+    paladin: ['Imperialdramon: Paladin Mode'],
+    apocalymon: ['Apocalymon']
+  };
+  const SCAN_LINEAGE = {
+    demidevimon: ['DemiDevimon', 'Devimon', 'LadyDevimon', 'Mastemon'],
+    impmon: ['Impmon', 'Devimon', 'LadyDevimon', 'Lilithmon'],
+    palmon: ['Palmon', 'Togemon', 'Pumpkinmon', 'Lotosmon'],
+    veemon: ['Veemon', 'ExVeemon', 'Paildramon', 'Imperialdramon_FM', 'Imperialdramon: Paladin Mode'],
+    wormmon: ['Wormmon', 'Stingmon', 'Paildramon', 'Imperialdramon_FM', 'Imperialdramon: Paladin Mode'],
+    piedmon: ['Piedmon', 'Apocalymon'],
+    machinedramon: ['Machinedramon', 'Apocalymon']
   };
 
   const applyParsedSave = (parsed, sourceLabel = '0000.bin') => {
@@ -3529,18 +3728,38 @@
       S['n:' + nid] = true;
       spentAP += ALL_NODES[nid]?.cost || 0;
     });
-    S.initAP = spentAP; // Balances to 0 AP free (matching save); user can add free AP anytime
     const doneMainSet = new Set(parsed.completedMainMissions || []);
     const doneQuestSet = new Set(parsed.completedQuestIds || []);
-    // Mark missions prior to currentMission (or confirmed in 0x1ffbc0) as completed
+    const ownedNames = new Set(parsed.digimons.map(d => d.name.toLowerCase()));
+    let countedPostM12Ap = 0;
+    // Mark missions prior to currentMission (or confirmed in 0x1ffbc0) + completed side quests & owned scans
     MISSIONS.forEach(m => {
-      if (m.n && (m.n < parsed.currentMission || doneMainSet.has(m.n))) S['m:' + m.n] = true;
+      if (m.n && (m.n < parsed.currentMission || doneMainSet.has(m.n))) {
+        S['m:' + m.n] = true;
+        countedPostM12Ap += m.mainAp || 0;
+      }
       (m.s || []).forEach(q => {
-        if (q[3] && doneQuestSet.has(q[3])) S['q:' + q[0]] = true;
+        if (q[3] && doneQuestSet.has(q[3])) {
+          S['q:' + q[0]] = true;
+          if (!q[4]) countedPostM12Ap += q[1] || 0;
+        }
+      });
+      (m.sc || []).forEach(raw => {
+        const clean = raw.replace('*', '');
+        const lineage = SCAN_LINEAGE[clean.toLowerCase()] || [clean];
+        if (lineage.some(nm => ownedNames.has(nm.toLowerCase()))) {
+          S['s:' + clean] = true;
+        }
       });
     });
+    // Exact live AP balance from 0xfdedc (apHeld) without double-counting completed M13+ mission/side AP!
+    S.initAP = Math.max(0, spentAP + (parsed.apHeld || 0) - countedPostM12Ap);
+    // Auto-mark completed Roadmap Evolutions when your save already has the evolved form (or higher!)
+    Object.entries(EVO_DONE_BY).forEach(([evoId, evolvedNames]) => {
+      const hasEvolved = evolvedNames.some(nm => ownedNames.has(nm.toLowerCase()));
+      if (hasEvolved) S['e:' + evoId] = true;
+    });
     // Auto-mark owned Endgame evolution chain steps found in Party/Box/Farm
-    const ownedNames = new Set(parsed.digimons.map(d => d.name.toLowerCase()));
     TARGET_TEAM.forEach(tName => {
       (DIGI_DB[tName]?.chain || []).forEach(step => {
         if (ownedNames.has(step.replace('_FM', '').toLowerCase())) {
@@ -3561,20 +3780,20 @@
   };
 
   const EVOS = {
-    devimon: { from: ['DemiDevimon'], to: 'Devimon', rank: 3, tree: 'Wisdom', basePers: 'Enlightened', pers: 'Enlightened', stats: [{ k: 'SP', v: 640 }, { k: 'SPD', v: 430 }], note: 'Base Personality: Enlightened (ganha desconto de Wisdom!). Impmon em Astute evolui sem desconto ou trocando p/ Enlightened.' },
-    kyubimon: { from: ['Renamon'], to: 'Kyubimon', rank: 3, tree: 'Wisdom', basePers: 'Enlightened', pers: 'Adoring / Philanthropy (seu save)', stats: [{ k: 'INT', v: 730 }], note: 'Base Personality da Kyubimon é Enlightened (sua Renamon está Adoring → sem desconto de Wisdom, mas já está pronta em Philanthropy p/ Venusmon!).' },
-    togemon: { from: ['Palmon'], to: 'Togemon', rank: 3, tree: 'Amicability', basePers: 'Sociable', pers: 'Sociable → Astute', stats: [{ k: 'HP', v: 680 }, { k: 'DEF', v: 390 }], note: 'Capture Palmon aqui na M13! Base da Lotosmon (Anti-Apollomon & Debuffer de Luz).' },
-    angewomon: { from: ['Gatomon'], to: 'Angewomon', rank: 5, tree: 'Philanthropy', basePers: 'Tolerant', pers: 'Tolerant', stats: [{ k: 'INT', v: 970 }, { k: 'SPI', v: 910 }], note: 'Sua Gatomon Lv 10 já é Tolerant ✓ (igual à Base Personality da Angewomon — ganha desconto completo!). NÃO altere até a DNA da Mastemon.' },
-    ladydevimon: { from: ['Devimon'], to: 'LadyDevimon', rank: 5, tree: 'Wisdom', basePers: 'Enlightened', pers: 'Enlightened (#1) + Astute (#2)', stats: [{ k: 'HP', v: 1290 }, { k: 'INT', v: 770 }, { k: 'SPD', v: 830 }], note: 'Mantenha a #1 (DemiDevimon) como Enlightened para DNA da Mastemon (com desconto!) e suba a #2 (Impmon) como Astute direto para Lilithmon!' },
-    taomon: { from: ['Kyubimon'], to: 'Taomon', rank: 5, tree: 'Wisdom', basePers: 'Enlightened', pers: 'Philanthropy → Overprotective', stats: [{ k: 'SP', v: 860 }, { k: 'INT', v: 1020 }], note: 'Como sua Renamon já é Adoring (Philanthropy), ajuste no DigiFarm para Overprotective para já garantir Great Embrace na Venusmon.' },
-    paildramon: { from: ['Veemon', 'Wormmon'], to: 'Paildramon', rank: 5, tree: 'Valor', basePers: 'Daring', pers: 'Daring', stats: [{ k: 'ATK', v: 980 }, { k: 'SPD', v: 920 }], note: 'Capture Veemon e Wormmon na M14 e alinhe para Daring (Valor) no DigiFarm — sua linha física Anti-Reflect!' },
-    lilymon: { from: ['Togemon'], to: 'Lilymon', rank: 5, tree: 'Wisdom', basePers: 'Astute', pers: 'Astute', stats: [{ k: 'INT', v: 940 }, { k: 'SPI', v: 900 }], note: 'Ajuste para Astute (Wisdom) preparando a evolução para Lotosmon no Rank 7.' },
-    mastemon: { from: ['Angewomon', 'LadyDevimon'], to: 'Mastemon', rank: 7, tree: 'Wisdom', basePers: 'Tolerant', pers: 'Astute (pós-DNA)', stats: [{ k: 'DNA: Angewomon (Tolerant) + LadyDevimon (Enlightened)', v: null }], note: 'Após fundir, mude para Astute (Wisdom) com Combo Magic!' },
-    venusmon: { from: ['Taomon'], to: 'Venusmon', rank: 7, tree: 'Philanthropy', basePers: 'Overprotective', pers: 'Overprotective', stats: [{ k: 'SP', v: 1170 }, { k: 'SPI', v: 2040 }], note: 'Com Overprotective + 80% de desconto em Philanthropy, SPI cai de 2040 para 408! Coloque Great Embrace.' },
-    lilithmon: { from: ['LadyDevimon'], to: 'Lilithmon', rank: 7, tree: 'Wisdom', basePers: 'Astute', pers: 'Astute', stats: [{ k: 'SP', v: 1320 }, { k: 'INT', v: 2150 }], note: 'Usando seu Impmon (já Astute ✓ — igual à Base Personality da Lilithmon!), ganha o desconto inteiro no Rank 7 sem troca de personalidade!' },
-    lotosmon: { from: ['Lilymon'], to: 'Lotosmon', rank: 7, tree: 'Wisdom', basePers: 'Astute', pers: 'Astute', stats: [{ k: 'INT', v: 1850 }, { k: 'SPI', v: 1780 }], note: 'Pronta para destruir Apollomon na Missão 39 e empilhar debuff de Luz com Mastemon.' },
-    paladin: { from: ['Paildramon'], to: 'Imperialdramon: Paladin Mode', rank: 8, tree: 'Valor', basePers: 'Daring', pers: 'Daring', stats: [{ k: 'ATK', v: 2450 }, { k: 'SPD', v: 1850 }], note: 'Requer Omni Blade no Rank 8. Substituto físico perfeito contra Reflect Mágico.' },
-    apocalymon: { from: ['Piedmon', 'Machinedramon'], to: 'Apocalymon', rank: 8, tree: 'Valor', basePers: 'Zealous', pers: 'Zealous', stats: [{ k: 'HP', v: 2900 }, { k: 'DEF', v: 2100 }], note: 'Shredder de 20% HP fixo para os 7 Demon Lords e Chronomon.' }
+    devimon: { from: ['DemiDevimon'], to: 'Devimon', rank: 3, tree: 'Wisdom', basePers: 'Enlightened', pers: 'Enlightened', stats: [{ k: 'SP', v: 640 }, { k: 'SPD', v: 430 }], note: 'Base Personality: Enlightened (ganha desconto de Wisdom!).' },
+    kyubimon: { from: ['Renamon'], to: 'Kyubimon', rank: 3, tree: 'Wisdom', basePers: 'Enlightened', pers: 'Enlightened (p/ desconto) ou Tolerant (p/ Venusmon)', stats: [{ k: 'INT', v: 730 }], note: 'Base Personality da Kyubimon é Enlightened (se sua Renamon estiver em Tolerant/Philanthropy, evolui sem desconto de Wisdom mas já fica pronta p/ Venusmon!).' },
+    togemon: { from: ['Palmon'], to: 'Togemon', rank: 3, tree: 'Amicability', basePers: 'Sociable', pers: 'Sociable (desconto) ou Sly (já pronta p/ Pumpkinmon!)', stats: [{ k: 'HP', v: 840 }, { k: 'DEF', v: 410 }], note: 'Requisitos reais verificados: HP 840 e DEF 410 (Base Personality: Sociable). Dica: se sua Palmon já estiver em Sly (Wisdom), pode evoluir sem desconto e manter Sly para ganhar -60%/-80% direto no Pumpkinmon!' },
+    angewomon: { from: ['Gatomon'], to: 'Angewomon', rank: 5, tree: 'Philanthropy', basePers: 'Tolerant', pers: 'Tolerant', stats: [{ k: 'INT', v: 970 }, { k: 'SPI', v: 910 }], note: 'Mantenha/ajuste Gatomon para Tolerant (igual à Base Personality da Angewomon — ganha desconto completo de Philanthropy e é obrigatório p/ DNA da Mastemon!).' },
+    ladydevimon: { from: ['Devimon'], to: 'LadyDevimon', rank: 5, tree: 'Wisdom', basePers: 'Enlightened', pers: 'Enlightened (ambas ganham desconto!)', stats: [{ k: 'HP', v: 1290 }, { k: 'INT', v: 770 }, { k: 'SPD', v: 830 }], note: 'Base Personality: Enlightened (Wisdom)! Mantenha #1 em Enlightened para DNA da Mastemon e #2 também em Enlightened para ganhar desconto na Lilithmon (Rank 7)!' },
+    taomon: { from: ['Kyubimon'], to: 'Taomon', rank: 5, tree: 'Wisdom', basePers: 'Enlightened', pers: 'Tolerant (p/ desconto Venusmon) ou Enlightened', stats: [{ k: 'SP', v: 860 }, { k: 'INT', v: 1020 }], note: 'Base Personality da Taomon é Enlightened. Se mantiver em Tolerant (Philanthropy), ganha desconto total de Philanthropy (-80%) na Venusmon no Rank 7!' },
+    paildramon: { from: ['ExVeemon', 'Stingmon'], to: 'Paildramon', rank: 5, tree: 'Valor', basePers: 'Zealous', pers: 'ExVeemon (Zealous) + Stingmon (Tolerant)', stats: [{ k: 'DNA: ExVeemon (Zealous) + Stingmon (Tolerant)', v: null }], note: 'Fusão DNA real! Evolua Veemon → ExVeemon (alinhar p/ Zealous) e Wormmon → Stingmon (alinhar p/ Tolerant). Sem barreira de stats — só Rank 5 e as duas personalidades!' },
+    pumpkinmon: { from: ['Togemon'], to: 'Pumpkinmon', rank: 5, tree: 'Wisdom', basePers: 'Sly', pers: 'Sly (Wisdom · desconto!) → Enlightened p/ Lotosmon', stats: [{ k: 'HP', v: 1610 }, { k: 'INT', v: 1060 }], note: 'ATENÇÃO: em Time Stranger, Lillymon NÃO evolui p/ Lotosmon (só Rosemon/Ceresmon/BanchoLillymon)! A rota real é Togemon → Pumpkinmon (Base: Sly, aproveita Wisdom -60%/-80%!) → Lotosmon!' },
+    mastemon: { from: ['Angewomon', 'LadyDevimon'], to: 'Mastemon', rank: 7, tree: 'Philanthropy', basePers: 'Tolerant', pers: 'Astute (pós-DNA)', stats: [{ k: 'DNA: Angewomon (Tolerant) + LadyDevimon (Enlightened)', v: null }], note: 'Base Personality: Tolerant. Após fundir, mude para Astute (Wisdom) com Combo Magic!' },
+    venusmon: { from: ['Taomon'], to: 'Venusmon', rank: 7, tree: 'Philanthropy', basePers: 'Tolerant', pers: 'Tolerant (p/ desconto!) → Overprotective (pós-evo)', stats: [{ k: 'SP', v: 1170 }, { k: 'SPI', v: 2040 }], note: 'Base Personality real: Tolerant (Philanthropy)! Com Tolerant + 80% de desconto em Philanthropy, SPI cai de 2040 → 408! Só DEPOIS de evoluir mude para Overprotective p/ Great Embrace.' },
+    lilithmon: { from: ['LadyDevimon'], to: 'Lilithmon', rank: 7, tree: 'Wisdom', basePers: 'Enlightened', pers: 'Enlightened (p/ desconto!) → Astute (pós-evo)', stats: [{ k: 'SP', v: 1300 }, { k: 'INT', v: 2180 }, { k: 'SPD', v: 1860 }], note: 'Base Personality real: Enlightened (Wisdom)! Com Enlightened + 80% de desconto em Wisdom, cai de 1300/2180/1860 → 260 SP / 436 INT / 372 SPD! Depois pode mudar p/ Astute (Perfection).' },
+    lotosmon: { from: ['Pumpkinmon'], to: 'Lotosmon', rank: 7, tree: 'Wisdom', basePers: 'Enlightened', pers: 'Enlightened (p/ desconto!) → Astute (pós-evo)', stats: [{ k: 'HP', v: 2380 }, { k: 'SP', v: 1100 }, { k: 'INT', v: 1980 }], note: 'Evolui de Pumpkinmon (ou Arukenimon)! Base Personality: Enlightened (Wisdom) — em -80%, cai para 476 HP / 220 SP / 396 INT! Destrói Apollomon na M39.' },
+    paladin: { from: ['Imperialdramon_FM'], to: 'Imperialdramon: Paladin Mode', rank: 8, tree: 'Valor', basePers: 'Zealous', pers: 'Zealous (p/ desconto!) / Daring (Perfection)', stats: [{ k: 'HP', v: 4680 }, { k: 'SPD', v: 2740 }, { k: 'Item: Omni Blade', v: null }], note: 'Evolui de Imperialdramon DM/FM com Omni Blade no Rank 8. Base Personality: Zealous (Valor) — em -80% cai para 936 HP / 548 SPD!' },
+    apocalymon: { from: ['Piedmon'], to: 'Apocalymon', rank: 8, tree: 'Wisdom', basePers: 'Strategic', pers: 'Strategic (Wisdom)', stats: [{ k: 'SP', v: 2660 }, { k: 'INT', v: 3100 }], note: 'Evolui direto de Piedmon! Base Personality: Strategic (Wisdom) — com Wisdom -80%, cai de 2660 SP / 3100 INT → apenas 532 SP / 620 INT!' }
   };
 
   const MISSIONS = [
@@ -3594,58 +3813,56 @@
 
     // ================= ATO I EM DIANTE (SEU PONTO ATUAL NO SAVE: M13!) =================
     {
-      n: 13, act: 'act1', t: 'Rumble in the Underground', mainAp: 0,
+      n: 13, act: 'act1', t: 'Rumble in the Underground', mainAp: 30,
       a: ['Central Town', 'Duto (Lunamon)', 'Spiral Waterway', 'Odd Underground Passage', 'In-Between Theater'],
       b: [['Fugamon', 'Virus', 'Água,Gelo'], ['Ogremon', 'Virus', 'Fogo,Terra'], ['Hyogamon', 'Virus', 'Fogo,Aço']],
       s: [],
-      sc: ['Palmon*', 'DemiDevimon', 'Impmon', 'Parrotmon', 'Gekomon'],
-      ev: ['devimon', 'kyubimon', 'togemon'],
-      skills: ['l_edu1', 'l_edu2', 'ca_burst'],
+      sc: ['DemiDevimon', 'Impmon', 'Parrotmon', 'Gekomon'],
+      ev: ['devimon', 'kyubimon'],
+      skills: ['l_ring10', 'ca_aura', 'l_edu1'],
       od: ['od_ult_1', 'od_meat_2'],
       pers: [
-        [['Devimon', 'DemiDevimon'], 'Enlightened', 'Wisdom', 'Manter assim (não mexer!)', 'Base Personality da LadyDevimon #1 → ganha desconto de Wisdom (-20% → -80%) e cumpre requisito da DNA da Mastemon.'],
-        [['Impmon'], 'Enlightened', 'Wisdom', 'Opcional: Classroom / Digiline → Enlightened (ou subir +45 SP / +6 SPD sem desconto mantendo Astute)', 'Devimon é Enlightened (0% desc. em Astute). Se subir sem trocar, já economiza trabalho lá na frente para Lilithmon (Astute)!'],
-        [['Gatomon'], 'Tolerant', 'Philanthropy', 'Manter assim (não mexer!)', 'Base Personality exata da Angewomon → desconto completo de Philanthropy + obrigatório p/ DNA da Mastemon.'],
-        [['Palmon'], 'Sociable', 'Amicability', 'Capturar aqui na M13 · usar Digiline/Farm p/ Sociable (ou já ir direto p/ Astute p/ Lilymon)', 'Base Personality do Togemon é Sociable (desconto se for evoluir com Amicability).']
+        [['Devimon', 'DemiDevimon'], 'Enlightened', 'Wisdom', 'Manter 1 Devimon em Enlightened (se mudou p/ Astute, ajuste no DigiFarm)', 'Base Personality da LadyDevimon #1 → ganha desconto de Wisdom (-20% → -80%) e cumpre requisito da DNA da Mastemon.'],
+        [['Gatomon'], 'Tolerant', 'Philanthropy', 'Manter/ajustar para Tolerant no DigiFarm', 'Base Personality exata da Angewomon → desconto completo de Philanthropy + obrigatório p/ DNA da Mastemon.']
       ],
       items: [
         ['Wendigomon (Ferreiro / Materiais)', 'Central Town: Spiral Waterway (Presente) — dentro dos esgotos', 'Vende/troca materiais como Iron / Rusty Iron Texture quando precisar para o Zudomon.'],
-        ['Sala DLC: Hall of EXP (se quiser acelerar)', 'Elevador no fundo do In-Between Theater (já liberado no seu save ✓)', 'Ótimo para dar +1–2 níveis no Impmon (faltam só 45 SP e 6 SPD p/ Devimon sem trocar personalidade!).']
+        ['Palmon (NÃO spawna nos esgotos!)', 'Prêmio Lv 50 Pabumon da Outer Dungeon Ultimate Battle 1 (ou Gear Forest na M18)', 'Evolua Pabumon → Tanemon → Palmon! Não precisa procurar Palmon solto no esgoto.']
       ],
-      tip: 'SEU PONTO ATUAL (270/300 AP → faltam 30 AP p/ Rank 4): você JÁ evoluiu Devimon (Enlightened ✓)! Capture Palmon aqui, passe nos 2 cristais vermelhos nos esgotos/passagem subterrânea e decida se sobe Impmon +1 nível (para evoluir sem perder Astute) ou ajusta no DigiFarm.'
+      tip: 'Concluir a M13 rende +30 AP (levando você a 300 AP acumulados = Agent Rank 4!). Passe nos 2 cristais vermelhos nos esgotos/passagem subterrânea — vencer Ultimate Battle 1 dá o Pabumon Lv 50 p/ linha da Palmon/Lotosmon.'
     },
     {
       n: 14, act: 'act1', t: 'Gathering Storm Clouds', mainAp: 0,
       a: ['Central Town: Downtown', "Warrior's Watering Hole", 'Central Tower', 'Steel Maze', 'Steel Point'],
       b: [['Parrotmon', 'Vaccine', 'Fogo,Terra', 'Crista fraca a Água, Gelo e Luz']],
       s: [],
-      sc: ['Veemon*', 'Wormmon*', 'Kudamon', 'ToyAgumon', 'Centaurmon'],
+      sc: ['Kudamon', 'ToyAgumon', 'Centaurmon'],
       ev: [],
-      skills: ['Wisdom_st1', 'Wisdom_book1'],
-      od: ['od_ult_3'],
+      skills: ['Wisdom_rn_30', 'l_ring10'],
+      od: [],
       pers: [
-        [['Wormmon'], 'Daring', 'Valor', 'Capturar na M14 e colocar no DigiFarm c/ Punching Bag A (ATK → puxa p/ Valor/Daring)', 'Alinha para a Base Personality do Paildramon (Daring) para ganhar desconto de Valor no Rank 5!'],
-        [['Veemon'], 'Daring', 'Valor', 'Capturar no Steel Maze/Downtown e alinhar p/ Daring com Punching Bag A', 'Parceiro DNA do Wormmon → Paildramon (Base Personality: Daring) e Imperialdramon: Paladin Mode (Rank 8).']
+        [['Veemon', 'ExVeemon', 'Gabumon (Black)'], 'Zealous', 'Valor', 'Atalho: de-evolua seu Gabumon (Black) da Box → Tsunomon → Veemon → ExVeemon e alinhe p/ Zealous (Valor)!', 'ExVeemon (Zealous) é obrigatório para a fusão DNA do Paildramon no Rank 5!'],
+        [['Wormmon', 'Stingmon'], 'Tolerant', 'Philanthropy', 'Evolua via Motimon → Wormmon → Stingmon (Pabumon → Motimon ou Tentomon) e alinhe p/ Tolerant (Philanthropy)', 'Stingmon (Tolerant) é o parceiro obrigatório da fusão DNA do Paildramon no Rank 5!']
       ],
       items: [
         ['Training Set: Boombox A', 'Steel Maze / rotas perto da Central Tower — em baú de exploração', 'Sobe SP no DigiFarm e ajuda a mover a personalidade na grade (Understanding).'],
         ['Training Set: Punching Bag A', 'Steel Maze — em baú de exploração (e craftável no Zudomon)', 'Sobe ATK e puxa personalidade para Valor (ideal p/ Wormmon e Veemon → Daring!).'],
         ['Rusty Iron Texture', 'Steel Maze / caminho à direita da entrada de Factorial Area (ou Wendigomon nos esgotos)', 'Item obrigatório da side quest "The Blacksmith\'s Request" na M15 (+50 AP!).']
       ],
-      tip: 'Quebre a caixa na passarela superior de Downtown com Digi-Attack para tocar no cristal da Ultimate Battle 3 (NÃO tente vencer agora — apenas registre no Teatro!). E guarde o Rusty Iron Texture para a M15.'
+      tip: 'ONDE GASTAR OS +30 AP DA M13: Opção #1 (Recomendada) → compre "Quick Step II (Wisdom)" (30 AP, col 7 row 2): dá +SPD nos seus 2 Devimons e JÁ DESTRAVA a 2ª Escada de Wisdom (-40%, 40 AP) para comprar logo nos primeiros APs da M15! Alternativa → pegue Strategic CP Application (10 AP, +40 CP inicial no Rank 4!) e guarde 20 AP p/ Cross Art: Aura (40 AP) contra o Vulcanusmon. (Nota: Fight the Ultimate Digimon 3 em Downtown só aparece no PRESENTE na M29!)'
     },
     {
       n: 15, act: 'act1', t: 'Incoming Conflict', mainAp: 0,
       a: ['Central Town', 'Factorial Area', 'Factorial Town', 'Câmara do Vulcanusmon', 'Central Town: Station'],
-      b: [['UltimateBrachiomon', 'Data', 'Planta,Vento', 'Alterna resistência física e mágica'], ['Vulcanusmon', 'Data', 'Planta,Água', 'Braços e corpo fracos a Virus']],
+      b: [['UltimateBrachiomon', 'Data', 'Planta,Vento', 'Alterna resistência física e mágica'], ['Vulcanusmon', 'Data', 'Planta,Água', 'Divine Arms Ω: Braço Esq. = Virus, Braço Dir. = Vaccine (alta DEF física → use Magia em área + Character Reversal!)']],
       s: [["The Blacksmith's Request", 50, 'Zudomon, forja na entrada de Central Town (entregue Rusty Iron Texture).'], ['A Delayed Return', 40, 'Hagurumon, oeste de Downtown.'], ['From Pegasusmon to the World', 45, 'Pegasusmon, oeste de Downtown.']],
       sc: ['Hagurumon', 'Guardromon', 'Clockmon'],
       ev: [],
       skills: ['Wisdom_st2', 'ca_aura'],
       od: ['od_speed_1', 'od_speed_2'],
       pers: [
-        [['Renamon', 'Kyubimon'], 'Enlightened', 'Wisdom', 'Se quiser desconto (-40% na M15!) p/ Kyubimon/Taomon: Classroom A → Enlightened. OU mantenha em Philanthropy se preferir focar só na Venusmon.', 'Kyubimon e Taomon têm Base Personality Enlightened (Wisdom). Como você fecha Wisdom -40% aqui, em Enlightened o INT cai de 730 → 438!'],
-        [['Wormmon', 'Veemon'], 'Daring', 'Valor', 'Manter no DigiFarm com Punching Bag A até atingir Daring', 'Garante desconto de Valor (-20% → -80%) para Paildramon no Rank 5.']
+        [['Renamon', 'Kyubimon'], 'Enlightened', 'Wisdom', 'Se quiser desconto (-40% na M15!) p/ Kyubimon/Taomon: Classroom A → Enlightened. OU mantenha em Tolerant (Philanthropy) para já ter o desconto total da Venusmon!', 'Kyubimon e Taomon têm Base Personality Enlightened (Wisdom); Venusmon tem Base Personality Tolerant (Philanthropy)!'],
+        [['Veemon', 'ExVeemon'], 'Zealous', 'Valor', 'Manter ExVeemon no DigiFarm até atingir Zealous (Valor)', 'Personalidade obrigatória do ExVeemon para a DNA do Paildramon (Rank 5)!']
       ],
       items: [
         ['Forja do Zudomon (Training Sets A/B)', 'Entrada de Central Town (próximo ao dirigível/entrada dos esgotos)', 'Após completar "The Blacksmith\'s Request" (+50 AP), use o Zudomon para craftar Training Sets melhores!'],
@@ -3663,7 +3880,7 @@
       skills: ['Philanthropy_st2'],
       pers: [
         [['Gatomon'], 'Tolerant', 'Philanthropy', 'Conferir que segue Tolerant · treinar INT/SPI no DigiFarm', 'Com a 2ª escada de Philanthropy (-40%) comprada aqui, Angewomon (Rank 5) já cai de 970/910 → 582 INT / 546 SPI!'],
-        [['Palmon', 'Togemon'], 'Astute', 'Wisdom', 'Começar a puxar Palmon/Togemon para Astute com Classroom', 'Base Personality da Lilymon (Rank 5) e da Lotosmon (Rank 7) é Astute (Wisdom) — você aproveita o desconto de Wisdom!']
+        [['Palmon', 'Togemon'], 'Sly', 'Wisdom', 'Manter Palmon/Togemon em Sly (Wisdom)!', 'ATENÇÃO: Base Personality do Pumpkinmon (Rank 5, rota real p/ Lotosmon!) é Sly (Wisdom) — você ganha desconto de Wisdom direto!']
       ],
       items: [
         ['Pena do Parrotmon (Quest Item)', 'Drop da luta contra Parrotmon (M14)', 'Entregue ao Solarmon no Guardian Terminal para concluir "The Trial" (+35 AP).']
@@ -3678,29 +3895,28 @@
       sc: ['Gomamon', 'Seadramon', 'Dragomon'],
       ev: [],
       skills: ['l_edu3', 'ca_heal'],
-      od: ['od_speed_3', 'od_time_2'],
+      od: ['od_speed_3'],
       pers: [
-        [['Devimon'], 'Enlightened', 'Wisdom', 'Colocar no Classroom A (INT + Wisdom) para preparar LadyDevimon #1', 'Com Wisdom -40% e Enlightened, LadyDevimon (Rank 5) pede só 774 HP / 462 INT / 498 SPD!'],
-        [['Impmon', 'Devimon'], 'Astute', 'Wisdom', 'Se já evoluiu o 2º Devimon, manter Astute (ou Enlightened se quiser desconto na LadyDevimon #2 e trocar p/ Astute depois)', 'LadyDevimon tem Base Personality Enlightened; Lilithmon tem Base Personality Astute.']
+        [['Devimon'], 'Enlightened', 'Wisdom', 'Colocar ambos os Devimons em Enlightened (Classroom A) para preparar LadyDevimon #1 e #2', 'Com Wisdom -40% e Enlightened, LadyDevimon (Rank 5) pede só 774 HP / 462 INT / 498 SPD — e Lilithmon (Rank 7) TAMBÉM tem Base Personality Enlightened!']
       ],
       items: [
         ['Training Set: Classroom A', 'Abyss Surface (área da superfície antes do fundo do mar) — em baú', 'ESSENCIAL! Acelera muito o INT da Gatomon (→ Angewomon), Devimon (→ LadyDevimon) e Kyubimon (→ Taomon), além de puxar para Wisdom!'],
         ['Concha do Whamon (p/ M18)', 'Abyss Beach / Abyss Depths', 'Guarde para chamar Whamon na side quest "Divermon\'s Woes" na M18 (+55 AP).']
       ],
-      tip: 'Pegue Classroom A em Abyss Surface antes de descer para o Sharkmon! Em Abyss Beach, vença Speed is Victory 3 (Wingdramon Lv 30 grátis!) e apenas registre Time Attack 2 no Teatro.'
+      tip: 'Pegue Classroom A em Abyss Surface antes de descer para o Sharkmon! Em Abyss Beach (Passado), vença Speed is Victory 3 (Wingdramon Lv 30 grátis!). Obs.: Time Attack 2 só aparece quando você voltar a Abyss Beach no PRESENTE (M27).'
     },
     {
       n: 18, act: 'act1', t: "The World Tree's Cry", mainAp: 0,
       a: ['Gear Forest: Station', 'Gear Forest Village', 'Shade Tree Pier', 'Floating Island Plains'],
       b: [['Cherrymon', 'Virus', 'Fogo,Aço'], ['Okuwamon', 'Virus', 'Elétrico,Terra']],
       s: [['A Missing Friend', 40, 'Motimon, estação de Central Town.'], ["Divermon's Woes", 55, 'Abyss Depths (chame Whamon com a concha).'], ['Secret of the Hidden Honey Base', 50, 'Muchomon, Shade Tree Pier (8 anos atrás).'], ['The Color the Water Speaks Of', 40, 'Kamemon, sul da Abyss Beach.'], ['Impatience and Determination', 55, 'Lunamon, sul de Central Town.']],
-      sc: ['Kabuterimon', 'Sunflowmon', 'Woodmon'],
-      ev: [],
+      sc: ['Pabumon*', 'Kabuterimon', 'Sunflowmon', 'Woodmon'],
+      ev: ['togemon'],
       skills: ['Wisdom_st3'],
       od: ['od_meat_1', 'od_ult_2', 'od_time_4'],
       pers: [
-        [['Devimon'], 'Enlightened', 'Wisdom', 'Confirmar Enlightened — com a 3ª escada de Wisdom (-60%) aqui, LadyDevimon #1 fica quase de graça!', 'Em -60%, os requisitos de LadyDevimon caem para 516 HP / 308 INT / 332 SPD!'],
-        [['Togemon'], 'Astute', 'Wisdom', 'Manter no Classroom A até Astute (Wisdom)', 'Com Wisdom -60%, Lilymon (Base Personality: Astute) cai para 376 INT / 360 SPI no Rank 5!']
+        [['Devimon'], 'Enlightened', 'Wisdom', 'Confirmar Enlightened — com a 3ª escada de Wisdom (-60%) aqui, LadyDevimon #1 e #2 ficam quase de graça!', 'Em -60%, os requisitos de LadyDevimon caem para 516 HP / 308 INT / 332 SPD!'],
+        [['Togemon', 'Palmon'], 'Sly', 'Wisdom', 'Manter em Sly (Wisdom)!', 'Com Wisdom -60%, Pumpkinmon (Base Personality: Sly — rota real p/ Lotosmon!) cai de 1610 HP / 1060 INT → apenas 644 HP / 424 INT no Rank 5!']
       ],
       items: [
         ['Mysterious Device / Drops de Gear Forest', 'Gear Forest Village & Shade Tree Pier (baús e Protect DigiMeat 1)', 'Vencer Protect DigiMeat 1 atrás do pilar da vila dá Wizardmon Lv 15 + 5.000 Yen + Friendship S!']
@@ -3717,32 +3933,32 @@
       skills: ['Philanthropy_st3', 'ca_break'],
       pers: [
         [['Gatomon'], 'Tolerant', 'Philanthropy', 'Confirmar Tolerant antes do Portão Rank 5!', 'Com a 3ª escada de Philanthropy (-60%) aqui, Angewomon cai para 388 INT / 364 SPI — evolução instantânea ao bater Rank 5!'],
-        [['Wormmon', 'Veemon'], 'Daring', 'Valor', 'Finalizar troca p/ Daring antes de cruzar o Rank 5', 'Prontos para fundir Paildramon no Portão Rank 5 logo abaixo.']
+        [['ExVeemon', 'Veemon'], 'Zealous', 'Valor', 'Finalizar ExVeemon em Zealous + Stingmon em Tolerant antes do Rank 5', 'Requisitos exatos da DNA do Paildramon no Portão Rank 5 logo abaixo.']
       ],
       items: [
-        ['Pré-requisito de Cadeia: The Mighty Bearmon Brothers', 'Perto da Locomon Station (antes do confronto final do Ato I)', 'NÃO PULE! Além dos +65 AP, destrava "Message from Beyond Time" (+60 AP) na M32.']
+        ['Pré-requisito de Cadeia: The Mighty Bearmon Brothers', 'Perto da Locomon Station (antes do confronto final do Ato I)', 'Faça cedo (+65 AP e destrava "Message from Beyond Time" +60 AP na M32). Se passar reto, ainda dá pra voltar no arco final via viagem no tempo!']
       ],
       tip: 'Compre Philanthropy -60% e Cross Art: Break (reduz DEF/SPI dos chefes). Logo após esta missão você atravessa o Portão do Rank 5 e libera todos os seus Ultimates!'
     },
-    { g: 'Agent Rank 5 — Desbloqueio dos Ultimates', act: 'act2', id: 'gate-r5', gt: 'Evolua seu núcleo para Ultimate: Gatomon (Tolerant ✓) → Angewomon, Devimon #1 (Enlightened ✓) → LadyDevimon #1 (DNA Mastemon), Devimon #2 → LadyDevimon #2 (Lilithmon) e Kyubimon → Taomon!', ev: ['angewomon', 'ladydevimon', 'taomon', 'paildramon', 'lilymon'] },
+    { g: 'Agent Rank 5 — Desbloqueio dos Ultimates', act: 'act2', id: 'gate-r5', gt: 'Evolua seu núcleo para Ultimate: Gatomon (Tolerant ✓) → Angewomon, 2× Devimon (Enlightened ✓) → 2× LadyDevimon, Kyubimon → Taomon, ExVeemon+Stingmon → Paildramon e Togemon (Sly ✓) → Pumpkinmon (rota da Lotosmon!).', ev: ['angewomon', 'ladydevimon', 'taomon', 'paildramon', 'pumpkinmon'] },
     {
       n: 20, act: 'act2', t: 'The Beginning of the End', mainAp: 0,
       a: ['In-Between Theater', 'Shinjuku em Colapso'],
       b: [], s: [], sc: [], ev: [], skills: [],
       pers: [
         [['Angewomon'], 'Tolerant', 'Philanthropy', 'Checklist obrigatório: confirmar Tolerant (NÃO mexer até a DNA no Rank 7!)', 'Se trocar antes da DNA da Mastemon, bloqueia a fusão.'],
-        [['LadyDevimon'], 'Enlightened', 'Wisdom', 'LadyDevimon #1 fica Enlightened (DNA Mastemon) · LadyDevimon #2 vai p/ Astute (Lilithmon)', 'Em Astute, LadyDevimon #2 ganha até -80% de desconto na Lilithmon no Rank 7!']
+        [['LadyDevimon'], 'Enlightened', 'Wisdom', 'Manter AMBAS as LadyDevimon em Enlightened!', '#1 exige Enlightened p/ DNA da Mastemon e #2 ganha até -80% de desconto na Lilithmon (Base Personality: Enlightened)!']
       ],
-      tip: 'Momento de revisão no In-Between Theater: equipe seus novos Ultimates (Angewomon, LadyDevimon, Taomon, Paildramon, Lilymon) e confira as personalidades antes da batalha de Shinjuku.'
+      tip: 'Momento de revisão no In-Between Theater: equipe seus novos Ultimates (Angewomon, LadyDevimon, Taomon, Paildramon, Pumpkinmon) e confira as personalidades antes da batalha de Shinjuku.'
     },
     {
       n: 21, act: 'act2', t: 'The Defense of Nishi-Shinjuku', mainAp: 0,
       a: ['Shinjuku Underground Waterway', 'Shinjuku Station', 'Waterfall Plaza', 'Prédio do Governo'],
-      b: [['Titamon', 'Virus', 'Luz,Vento', 'Duas batalhas seguidas (Normal + Berserk)']],
+      b: [['Titamon', 'Virus', 'Fogo,Luz', 'Duas batalhas seguidas (Normal + Berserk; resiste Terra/Trevas — cuidado com Konpaku Shingeki!)']],
       s: [], sc: ['Coredramon'], ev: [], skills: ['Wisdom_st4'],
       pers: [
-        [['LadyDevimon'], 'Astute', 'Wisdom', 'Ajustar LadyDevimon #2 para Astute (Classroom + Digiline)', 'Com a 4ª escada de Wisdom comprada aqui (-80%!), Lilithmon (Base: Astute) cai de 2150 INT → apenas 430 INT!'],
-        [['Lilymon'], 'Astute', 'Wisdom', 'Manter Lilymon em Astute (Wisdom)', 'Com Wisdom -80%, Lotosmon (Base: Astute) cai de 1850 INT / 1780 SPI → 370 INT / 356 SPI!']
+        [['LadyDevimon'], 'Enlightened', 'Wisdom', 'Manter LadyDevimon #2 em Enlightened (Wisdom)!', 'Com a 4ª escada de Wisdom comprada aqui (-80%!), Lilithmon (Base: Enlightened) cai de 1300 SP / 2180 INT / 1860 SPD → apenas 260 SP / 436 INT / 372 SPD!'],
+        [['Pumpkinmon'], 'Enlightened', 'Wisdom', 'Ajustar Pumpkinmon de Sly → Enlightened (Wisdom)', 'Com Wisdom -80%, Lotosmon (Base: Enlightened) cai de 2380 HP / 1100 SP / 1980 INT → apenas 476 HP / 220 SP / 396 INT!']
       ],
       items: [
         ['Reacesso a Shinjuku (Outer Dungeons do Ato 0)', 'Shinjuku Back Alleys / Marunonaka Line / East Shopping District', 'Aproveite o retorno a Shinjuku para visitar os cristais vermelhos que ficaram pendentes no Ato 0 (Survive 2, Time Attack 1 e 3)!']
@@ -3754,16 +3970,16 @@
       a: ['In-Between Theater', 'Vision Square'],
       b: [], s: [], sc: [], ev: [], skills: [],
       pers: [
-        [['Taomon'], 'Overprotective', 'Philanthropy', 'Comece a mover Taomon no DigiFarm para Overprotective (Philanthropy) já agora!', 'Base Personality da Venusmon é Overprotective — preparando cedo você já pega o desconto de -60%/-80% + Personality Skill Great Embrace!']
+        [['Taomon'], 'Tolerant', 'Philanthropy', 'Garanta que Taomon esteja em Tolerant (Philanthropy) para o desconto da Venusmon!', 'Base Personality real da Venusmon é Tolerant — você pega -80% de desconto no Rank 7 e só DEPOIS de virar Venusmon troca para Overprotective (Great Embrace)!']
       ],
-      tip: 'Trecho narrativo curto — aproveite a passagem pelo In-Between Theater para rodar um ciclo de treino na Taomon rumo a Overprotective.'
+      tip: 'Trecho narrativo curto — aproveite a passagem pelo In-Between Theater para confirmar Taomon em Tolerant.'
     },
     {
       n: 23, act: 'act2', t: 'Re: The Time Stranger', mainAp: 0,
       a: ['In-Between Theater', 'Fenda Temporal'],
       b: [], s: [], sc: [], ev: [], skills: ['Valor_st2', 'Valor_st3'],
       pers: [
-        [['Paildramon'], 'Daring', 'Valor', 'Manter Paildramon em Daring (Valor)', 'Com as escadas 2 e 3 de Valor (-60%) compradas aqui, Imperialdramon (Fighter → Paladin Mode) fica muito mais barato no Rank 7–8!']
+        [['Paildramon'], 'Zealous', 'Valor', 'Manter Paildramon em Zealous (Valor)', 'Base Personality de Paildramon e Imperialdramon Paladin Mode é Zealous! Com Valor -60%, a linha física fica muito mais barata no Rank 7–8!']
       ],
       tip: 'Avance as escadas de Valor preparando Paildramon → Imperialdramon Fighter Mode (sua linha física Anti-Reflect).'
     },
@@ -3781,9 +3997,9 @@
       a: ['In-Between Theater', 'DigiFarm'],
       b: [], s: [], sc: [], ev: [], skills: ['Philanthropy_st4'],
       pers: [
-        [['Taomon'], 'Overprotective', 'Philanthropy', 'META OBRIGATÓRIA AQUI: concluir troca para Overprotective no DigiFarm!', 'Com a 4ª escada de Philanthropy (-80%!) comprada aqui + Overprotective, Venusmon cai de 2040 SPI → apenas 408 SPI e já entra com Great Embrace (Overheal 200% HP)!']
+        [['Taomon'], 'Tolerant', 'Philanthropy', 'Confirmar Taomon em Tolerant (Philanthropy) para o desconto máximo!', 'Com a 4ª escada de Philanthropy (-80%!) + Tolerant (Base da Venusmon), Venusmon cai de 1170 SP / 2040 SPI → apenas 234 SP / 408 SPI! Depois que virar Venusmon, troque p/ Overprotective (Great Embrace).']
       ],
-      tip: 'Fecha o teto de -80% em Philanthropy! Garanta Taomon em Overprotective agora para evoluir para Venusmon no instante em que bater Rank 7.'
+      tip: 'Fecha o teto de -80% em Philanthropy! Garanta Taomon em Tolerant agora para evoluir para Venusmon no instante em que bater Rank 7.'
     },
     {
       n: 26, act: 'act2', t: 'Metamorphosis', mainAp: 0,
@@ -3805,7 +4021,7 @@
       ],
       tip: 'Paildramon (físico na cauda) + Angewomon (Luz mágica no corpo) + Cross Art: Revive resolvem as duas fases do SkullSeadramon. Logo após, você libera o Rank 7!'
     },
-    { g: 'Agent Rank 7 — Desbloqueio dos Megas (Núcleo Titular Online!)', act: 'act3', id: 'gate-r7', gt: 'Hora de formar o trio invencível: Mastemon (fundir e mudar p/ Astute + Combo Magic), Venusmon (Overprotective + Great Embrace) e Lilithmon (Astute + Planning Ahead)!', ev: ['mastemon', 'venusmon', 'lilithmon', 'lotosmon'] },
+    { g: 'Agent Rank 7 — Desbloqueio dos Megas (Núcleo Titular Online!)', act: 'act3', id: 'gate-r7', gt: 'Hora de formar o trio invencível: Mastemon (fundir, passar por Sly p/ rolar Combo Magic e depois Astute!), Venusmon (evoluir em Tolerant -80% → mudar p/ Overprotective p/ Great Embrace!) e Lilithmon (evoluir em Enlightened -80% → passar por Opportunistic p/ Planning Ahead → Astute!).', ev: ['mastemon', 'venusmon', 'lilithmon', 'lotosmon'] },
     {
       n: 28, act: 'act3', t: 'A Promise on a Scarf', mainAp: 0,
       a: ['Abyss Beach', 'MasterBlimpmon', 'Abyss Sanctuary'],
@@ -3813,7 +4029,8 @@
       s: [], sc: ['Plesiomon', 'Zudomon'], ev: [], skills: [],
       od: ['od_survive_3'],
       pers: [
-        [['Mastemon'], 'Astute', 'Wisdom', 'TROCA PÓS-DNA: colocar Mastemon no Classroom/Digiline → Astute (Wisdom)', 'Após a fusão DNA, Astute desbloqueia a Personality Skill "Combo Magic" (chance de conjurar Chaos Degradation / Holy Desire 2x seguidas!).']
+        [['Mastemon'], 'Sly', 'Wisdom', 'TROCA PÓS-DNA: mover Mastemon para Sly (Wisdom) até rolar "Combo Magic" (depois pode ir p/ Astute mantendo a skill!)', 'Combo Magic vem da personalidade Sly (Wisdom)! Como manter a Personality Skill é sempre opcional ao mudar de personalidade, você pode levar Combo Magic pra Astute depois.'],
+        [['Venusmon'], 'Overprotective', 'Philanthropy', 'TROCA PÓS-EVOLUÇÃO: mover Venusmon de Tolerant → Overprotective (Philanthropy) para pegar "Great Embrace"!', 'Great Embrace dobra o HP máximo do time inteiro via Overheal (200% HP) — base do combo Endgame!']
       ],
       items: [
         ['SPI Augment Chip II', 'Abyss Sanctuary — baú de exploração nas câmaras internas', 'Equipe na Venusmon (amplia cura/Overheal) ou na Lotosmon.'],
@@ -3825,10 +4042,11 @@
       n: 29, act: 'act3', t: 'Class-S Anomalies', mainAp: 0,
       a: ['Abyss Beach', 'Central Town', 'Rebellion Town'],
       b: [], s: [], sc: [], ev: [], skills: [],
+      od: ['od_ult_3'],
       items: [
         ['Base do Zudomon & Lojas em Rebellion Town', 'Rebellion Town (hub central liberado nesta missão)', 'Zudomon fica disponível aqui para fabricar Training Sets de tier superior e equipamentos de Endgame!']
       ],
-      tip: 'Libera Rebellion Town — ótimo momento para visitar a Aba 4 (Outer Dungeons) e limpar todas as Ultimate Battles 1–3 e Time Attacks 1–3 com seu trio Mega!'
+      tip: 'Libera Rebellion Town e o acesso a Central Town no PRESENTE! Quebre a caixa na passarela superior de Central Town: Downtown para desbloquear Fight the Ultimate Digimon 3 (só existe no Presente!).'
     },
     {
       n: 30, act: 'act3', t: 'Too Late', mainAp: 0,
@@ -3836,8 +4054,8 @@
       b: [['CannonBeemon', 'Virus', 'Terra,Vento', 'Trio'], ['Cherrymon', 'Virus', 'Fogo,Aço']],
       s: [['Listen to the Voice', 75, 'JumboGamemon, cela no nordeste do Abyss Sanctuary.']],
       sc: [], ev: [], skills: ['Amicability_st1', 'Amicability_st2'],
-      od: ['od_time_4'],
-      tip: '75 AP fáceis no Abyss Sanctuary! Com o trio Mega pronto, também já dá para encarar Time Attack 4 em Gear Forest.'
+      od: [],
+      tip: '75 AP fáceis no Abyss Sanctuary! Com o trio Mega pronto, já dá para encarar Time Attack 4 (registrada na M18 em Gear Forest) direto no Teatro.'
     },
     {
       n: 31, act: 'act3', t: "The Titans' Grudge", mainAp: 0,
@@ -3853,7 +4071,7 @@
       s: [['Hidden Honey Base Strikes Back', 55, 'Peckmon, sul de Gear Forest Village.'], ['Message from Beyond Time', 60, 'Irmãos Drimogemon, Floating Rock Islands (requer Bearmon Brothers da M19).']],
       sc: [], ev: [], skills: ['Valor_st4'],
       pers: [
-        [['Paildramon', 'Imperialdramon_FM'], 'Daring', 'Valor', 'Manter Daring — aqui você fecha 80% de desconto em Valor!', 'Com Valor -80% + Daring, Imperialdramon: Paladin Mode cai de 2450 ATK / 1850 SPD → apenas 490 ATK / 370 SPD!']
+        [['Paildramon', 'Imperialdramon_FM'], 'Zealous', 'Valor', 'Manter Zealous — aqui você fecha 80% de desconto em Valor!', 'Com Valor -80% + Zealous (Base Personality real do Paladin Mode!), Imperialdramon: Paladin Mode cai de 4680 HP / 2740 SPD → apenas 936 HP / 548 SPD!']
       ],
       tip: '+115 AP em side quests; fecha o desconto máximo (-80%) em Valor para o Rank 8.'
     },
@@ -3920,15 +4138,15 @@
       n: 39, act: 'act4', t: 'Fire and Ice at War', mainAp: 0,
       a: ['Cosmic Terminal', 'Heat Cosmic', 'Chill Cosmic'],
       b: [['Apollomon', 'Vaccine', 'Trevas,Gelo,Água', 'Traga Lotosmon (Data) + Lilithmon!'], ['Dianamon', 'Data', 'Fogo,Vento', 'Lilithmon (Virus) + Mastemon']],
-      s: [], sc: ['Piedmon*', 'Machinedramon*'], ev: [], skills: [],
+      s: [], sc: ['Piedmon*'], ev: [], skills: [],
       od: ['od_survive_4', 'od_meat_4', 'od_ult_4'],
       pers: [
-        [['Piedmon', 'Machinedramon'], 'Zealous', 'Valor', 'Capture Piedmon & Machinedramon aqui e alinhe para Zealous (Valor)', 'Base Personality do Apocalymon é Zealous — com Valor -80%, cai de 2900 HP / 2100 DEF → 580 HP / 420 DEF!']
+        [['Piedmon'], 'Strategic', 'Wisdom', 'Capture Piedmon aqui e alinhe para Strategic (Wisdom)', 'Base Personality real do Apocalymon é Strategic (Wisdom) — com Wisdom -80%, cai de 2660 SP / 3100 INT → apenas 532 SP / 620 INT!']
       ],
       items: [
         ['3 Cristais Finais de Outer Dungeon', 'Heat Cosmic (oeste, quebre pedras) + Chill Cosmic (atrás do trono e passarela nordeste)', 'Fecham as séries Survive, Protect DigiMeat (Mysterious Device White) e Ultimate Battle (Mysterious Device Black)!']
       ],
-      tip: 'Lotosmon brilha contra Apollomon! Escaneie Piedmon e Machinedramon aqui para montar o Apocalymon antes dos 7 Demon Lords.'
+      tip: 'Lotosmon brilha contra Apollomon! Escaneie Piedmon aqui para evoluir direto em Apocalymon (Strategic + Wisdom -80%) antes dos 7 Demon Lords.'
     },
     {
       n: 40, act: 'act4', t: 'The Mad Oracle', mainAp: 0,
@@ -3996,10 +4214,12 @@
   const SPECIES_LV1_BASE = {
     demidevimon: [260, 125, 430, 225, 310],
     impmon: [245, 115, 454, 230, 315],
-    renamon: [260, 210, 395, 310, 290],
-    palmon: [250, 235, 240, 255, 215],
+    renamon: [220, 140, 305, 357, 220],
+    palmon: [275, 205, 258, 170, 282],
     veemon: [310, 250, 185, 190, 265],
+    exveemon: [460, 350, 280, 290, 410],
     wormmon: [230, 240, 225, 245, 235],
+    stingmon: [430, 320, 310, 315, 450],
     gatomon: [365, 310, 445, 465, 395],
     devimon: [410, 330, 460, 385, 420],
     kyubimon: [370, 325, 560, 490, 455],
@@ -4007,25 +4227,27 @@
     angewomon: [560, 510, 820, 860, 680],
     ladydevimon: [590, 480, 890, 710, 740],
     taomon: [540, 520, 870, 850, 670],
-    lilymon: [550, 510, 840, 810, 690],
+    pumpkinmon: [530, 470, 820, 680, 560],
+    lilymon: [625, 400, 500, 830, 500],
     paildramon: [820, 640, 510, 520, 740],
+    imperialdramon_fm: [1150, 880, 820, 840, 960],
     piedmon: [890, 710, 1280, 960, 1020],
     machinedramon: [1220, 1180, 760, 720, 790]
   };
 
   const getDigimonStats = d => {
     const g = d.growth || [0,0,0,0,0,0,0];
-    const t = d.trained || [0,0,0,0,0,0,0];
     const c = d.cumul || [0,0,0,0,0,0,0];
     const base = SPECIES_LV1_BASE[d.name.toLowerCase()] || [250, 220, 250, 240, 240];
+    // DigiFarm training gains are already reflected inside cumul[i] (blue stats); do NOT double-add +0x98..+0xB0!
     return {
       HP: d.hp || 0,
       SP: d.spStat || 0,
-      ATK: base[0] + g[2] + t[2] + c[2],
-      DEF: base[1] + g[3] + t[3] + c[3],
-      INT: base[2] + g[4] + t[4] + c[4],
-      SPI: base[3] + g[5] + t[5] + c[5],
-      SPD: base[4] + g[6] + t[6] + c[6]
+      ATK: base[0] + g[2] + c[2],
+      DEF: base[1] + g[3] + c[3],
+      INT: base[2] + g[4] + c[4],
+      SPI: base[3] + g[5] + c[5],
+      SPD: base[4] + g[6] + c[6]
     };
   };
 
@@ -4041,16 +4263,15 @@
       gatomon: 'angewomon',
       devimon: 'ladydevimon',
       kyubimon: 'taomon',
-      togemon: 'lilymon',
-      veemon: 'paildramon',
-      wormmon: 'paildramon',
+      togemon: 'pumpkinmon',
+      exveemon: 'paildramon',
+      stingmon: 'paildramon',
       angewomon: 'mastemon',
       ladydevimon: d.persName === 'Enlightened' ? 'mastemon' : 'lilithmon',
       taomon: 'venusmon',
-      lilymon: 'lotosmon',
-      paildramon: 'paladin',
-      piedmon: 'apocalymon',
-      machinedramon: 'apocalymon'
+      pumpkinmon: 'lotosmon',
+      imperialdramon_fm: 'paladin',
+      piedmon: 'apocalymon'
     };
     const evoId = mapToEvo[nm];
     if (!evoId || !EVOS[evoId]) return null;
@@ -4072,9 +4293,11 @@
       if (!hasPartner) missing.push(`parceiro ${otherNames.join(' + ')}`);
     }
 
-    // Strict DNA personality check for Mastemon
+    // Strict DNA personality checks for Mastemon & Paildramon
     if (evoId === 'mastemon' && nm === 'angewomon' && d.persName !== 'Tolerant') missing.push('pers. Tolerant');
     if (evoId === 'mastemon' && nm === 'ladydevimon' && d.persName !== 'Enlightened') missing.push('pers. Enlightened');
+    if (evoId === 'paildramon' && nm === 'exveemon' && d.persName !== 'Zealous') missing.push('pers. Zealous');
+    if (evoId === 'paildramon' && nm === 'stingmon' && d.persName !== 'Tolerant') missing.push('pers. Tolerant');
 
     (e.stats || []).forEach(st => {
       if (st.v === null) return;
@@ -4121,10 +4344,13 @@
       const st = checkDigimonEvoReady(d);
       return st && st.evoId === id && st.ready;
     });
+    const evolvedMatches = findSaveMatches(EVO_DONE_BY[id] || [e.to]);
     const isRowReady = !isOn(k) && readyMatches.length > 0;
-    const matchHtml = matches.length
-      ? `<div class="evo-save-match">✓ No seu save: ${matches.slice(0, 2).map(d => `${esc(d.name)} Lv ${d.lv} (${esc(d.persName)})`).join(' · ')}</div>`
-      : '';
+    const matchHtml = isOn(k) && evolvedMatches.length
+      ? `<div class="evo-save-match">✓ Evoluído no seu save: ${evolvedMatches.slice(0, 3).map(d => `${esc(d.name)} Lv ${d.lv} (${esc(d.persName)})`).join(' · ')}</div>`
+      : (matches.length
+          ? `<div class="evo-save-match">✓ No seu save: ${matches.slice(0, 2).map(d => `${esc(d.name)} Lv ${d.lv} (${esc(d.persName)})`).join(' · ')}</div>`
+          : '');
     const readyBadge = isRowReady
       ? `<div class="evo-ready-pill">✦ PRONTO P/ EVOLUIR AGORA! (${readyMatches.map(d => esc(d.name)).join(' &amp; ')})</div>`
       : '';
@@ -4158,6 +4384,310 @@
     const firstOpenMission = MISSIONS.find(m => m.n && !isOn('m:' + m.n));
     const nextMissionNum = firstOpenMission ? firstOpenMission.n : null;
 
+    // Chronological room-by-room walkthrough steps for gameplay missions (keeps bosses near climax & puts items/ODs/scans right where you find them!)
+    const MISSION_FLOWS = {
+      13: [
+        { type: 'explore', area: 'Central Town → Duto (Lunamon) → Spiral Waterway', hint: 'Logo perto da entrada dos esgotos está o cristal de Ultimate Battle 1 (dá Pabumon Lv 50 / Talent 100 p/ Palmon!).', items: [0, 1], od: ['od_ult_1'], sc: ['DemiDevimon', 'Impmon', 'Gekomon'] },
+        { type: 'explore', area: 'Odd Underground Passage', hint: 'Na passagem subterrânea sob Central Town, registre e vença Protect the Giant Digimeat 2.', od: ['od_meat_2'], sc: ['Parrotmon'] },
+        { type: 'boss', area: 'Fundo dos Esgotos — Combate contra o Trio', b: [0, 1, 2] },
+        { type: 'theater', area: 'In-Between Theater & DigiFarm (+30 AP → Rank 4!)', pers: true, ev: true, skills: true }
+      ],
+      14: [
+        { type: 'explore', area: 'Central Town: Downtown → Central Tower → Steel Maze', hint: 'Abra os baús de Boombox A e Punching Bag A em Steel Maze e pegue a Rusty Iron Texture à direita da entrada de Factorial Area! (Obs.: a Outer Dungeon de Downtown só existe no Presente, na M29.)', items: [0, 1, 2], sc: true },
+        { type: 'boss', area: 'Steel Point — Chefe da Missão', b: [0] },
+        { type: 'theater', area: 'In-Between Theater & DigiFarm — Pós-M14', pers: true, skills: true }
+      ],
+      15: [
+        { type: 'side', area: 'Central Town — Side Quests & Forja (Antes de ir p/ Factorial)', hint: 'Entregue a Rusty Iron Texture ao Zudomon (+50 AP) e pegue as outras 2 sides no oeste de Downtown (+135 AP totais!).', s: [0, 1, 2], items: [0, 1] },
+        { type: 'explore', area: 'Factorial Area & Factorial Town', hint: 'Vença as 2 corridas Speed is Victory 1 e 2 agora (não dependem de nível — a 2ª fica atrás de barris perto do Locomon e dá Witchmon Lv 25!).', od: ['od_speed_1', 'od_speed_2'], sc: true },
+        { type: 'boss', area: 'Meio da Dungeon — Subchefe', b: [0] },
+        { type: 'boss', area: 'Câmara do Vulcanusmon — Chefe Final da Missão', b: [1] },
+        { type: 'theater', area: 'Central Town: Station & In-Between Theater', pers: true, skills: true }
+      ],
+      16: [
+        { type: 'side', area: 'Guardian Terminal — Side Quests (+170 AP sem chefes!)', hint: 'Limpe todas as 4 side quests no Guardian Terminal antes de seguir para o palácio.', s: [0, 1, 2, 3], items: [0] },
+        { type: 'explore', area: 'Guardian Palace → Sala de Junomon', hint: 'Avance a história falando com Junomon para liberar a rota de Abyss Beach.' },
+        { type: 'theater', area: 'DigiFarm & Agent Skills — Fechar Philanthropy -40%', pers: true, skills: true }
+      ],
+      17: [
+        { type: 'side', area: 'Central Town (Downtown) — Side Quests Pré-Abyss', s: [0, 1] },
+        { type: 'explore', area: 'Abyss Beach (Passado) & Casa do Shellmon', hint: 'PEGUE Classroom A no baú de Abyss Surface antes de descer! Nade a oeste do Blimpmon p/ vencer Speed is Victory 3 (Wingdramon Lv 30 grátis!). (Obs.: Time Attack 2 só aparece no Presente, na M27!)', items: [0, 1], od: ['od_speed_3'], sc: true },
+        { type: 'boss', area: 'Fundo do Mar → Corrente do Sharkmon (Chefe)', b: [0] },
+        { type: 'theater', area: 'Vila em Ruínas & In-Between Theater', pers: true, skills: true }
+      ],
+      18: [
+        { type: 'side', area: 'Central Town, Abyss & Gear Forest — 5 Side Quests (+240 AP!)', hint: 'Limpe todas as 5 side quests (a da Muchomon fica em Shade Tree Pier) antes de avançar para a guerra na M19.', s: [0, 1, 2, 3, 4] },
+        { type: 'explore', area: 'Gear Forest: Station → Gear Forest Village', hint: 'Atrás do pilar a noroeste da vila está Protect the Giant Digimeat 1 (fácil de vencer agora → Wizardmon Lv 15!).', od: ['od_meat_1'], items: [0] },
+        { type: 'explore', area: 'Shade Tree Pier → Floating Island Plains', hint: 'Toque nos cristais de Ultimate Battle 2 (plataforma leste) e Time Attack 4 (entrada sul) p/ registrar no Teatro.', od: ['od_ult_2', 'od_time_4'], sc: true },
+        { type: 'boss', area: 'Coração de Gear Forest — Chefes da Missão', b: [0, 1] },
+        { type: 'theater', area: 'In-Between Theater — Wisdom -60% & Evolução', pers: true, ev: true, skills: true }
+      ],
+      19: [
+        { type: 'side', area: 'Guardian Terminal & Locomon Station — Side Quest (+65 AP)', s: [0], items: [0] },
+        { type: 'explore', area: 'Trem Locomon → Grand Terminal', hint: 'Prepare cura e itens antes de entrar na sequência de combates do final do Ato I.' },
+        { type: 'boss', area: 'Sala do Trono — Sequência Final do Ato I', b: [0, 1, 2, 3] },
+        { type: 'theater', area: 'In-Between Theater — Pré-Portão Rank 5!', pers: true, skills: true }
+      ],
+      21: [
+        { type: 'explore', area: 'Shinjuku Underground Waterway → Station → Waterfall Plaza', hint: 'Aproveite o retorno a Shinjuku para registrar/limpar os cristais pendentes do Ato 0 (Survive 2, Time Attack 1 e 3)!', items: [0], sc: true },
+        { type: 'boss', area: 'Prédio do Governo — Chefe (2 Fases)', b: [0] },
+        { type: 'theater', area: 'In-Between Theater — Wisdom -80% Fechado!', pers: true, skills: true }
+      ],
+      27: [
+        { type: 'explore', area: 'Abyss Beach (Presente!) → Rota Submarina → Domínio do Neptunemon', hint: 'AGORA NO PRESENTE aparece o cristal de Time Attack Boss Battle 2! Suba as escadas de Abyss Beach e atravesse a caverna.', items: [0], od: ['od_time_2'] },
+        { type: 'boss', area: 'Santuário da Venusmon — Chefe do Ato II', b: [0] },
+        { type: 'theater', area: 'Pós-Chefe — Desbloqueio do Agent Rank 7!', skills: true }
+      ],
+      28: [
+        { type: 'explore', area: 'Abyss Beach → MasterBlimpmon → Abyss Sanctuary (Presente)', hint: 'Pegue os 2 Augment Chips II nos baús internos e vença Survive Until the End 3 (lado leste — só existe no Presente!) com o Overheal da Venusmon!', items: [0, 1], od: ['od_survive_3'], sc: true },
+        { type: 'boss', area: 'Câmara do Santuário — Chefes', b: [0, 1] },
+        { type: 'theater', area: 'In-Between Theater & DigiFarm — Personality Skills do Trio Mega!', pers: true }
+      ],
+      29: [
+        { type: 'explore', area: 'Central Town: Downtown (Presente!) & Rebellion Town', hint: 'AGORA NO PRESENTE aparece a caixa quebrável na passarela superior de Central Town: Downtown para Fight the Ultimate Digimon 3! Aproveite a forja do Zudomon em Rebellion Town.', items: [0], od: ['od_ult_3'] }
+      ],
+      30: [
+        { type: 'side', area: 'Abyss Sanctuary (Nordeste) — Side Quest (+75 AP)', s: [0] },
+        { type: 'explore', area: 'Gear Forest Village → Forest Sanctuary', hint: 'Com seu trio Mega pronto, já dá para encarar Time Attack 4 (registrada na M18) direto no In-Between Theater!' },
+        { type: 'boss', area: 'Forest Sanctuary — Chefes', b: [0, 1] },
+        { type: 'theater', area: 'In-Between Theater — Escadas de Amicability', skills: true }
+      ],
+      31: [
+        { type: 'explore', area: 'Gear Forest Village → World of Dreams', sc: true },
+        { type: 'boss', area: 'Forest Sanctuary — Chefes', b: [0, 1] }
+      ],
+      32: [
+        { type: 'side', area: 'Gear Forest & Floating Rock Islands — Side Quests (+115 AP)', s: [0, 1] },
+        { type: 'explore', area: 'Rebellion Village → Factorial Town → Shinjuku: Kabukicho', hint: 'Siga pelos hubs até chegar à Underground Arena e Vision Square.' },
+        { type: 'boss', area: 'Underground Arena & Vision Square — Chefes', b: [0, 1, 2] },
+        { type: 'theater', area: 'In-Between Theater — Valor -80% Fechado!', pers: true, skills: true }
+      ],
+      33: [
+        { type: 'explore', area: 'Underground Arena → Factorial Town → Paradise Colosseum', hint: 'Vença Speed is Victory 4 no Colosseum p/ pegar MagnaGarurumon Lv 40 grátis e fechar a série de corridas!', items: [0], od: ['od_speed_4'] },
+        { type: 'boss', area: 'Arena Paradise Colosseum — Chave do Torneio', b: [0, 1] },
+        { type: 'theater', area: 'In-Between Theater — Cross Art: High Field (100 AP)', skills: true }
+      ],
+      34: [
+        { type: 'side', area: 'Rebellion Village & Paradise Colosseum — Side Quests (+315 AP + Omni Blade!)', hint: 'Vença "The Greatest OMNI Carnival" para ganhar +200 AP e a Omni Blade obrigatória do Paladin Mode!', s: [0, 1, 2], items: [0] },
+        { type: 'theater', area: 'In-Between Theater — Perfection Skills (100 AP)', pers: true, skills: true }
+      ],
+      37: [
+        { type: 'side', area: 'Central Town & Shinjuku — Side Quests (+145 AP)', s: [0, 1] },
+        { type: 'explore', area: 'Dark Castle → Portão do Submundo', hint: 'No lado leste do Dark Castle, registre/faça Protect the Giant Digimeat 3!', od: ['od_meat_3'] },
+        { type: 'boss', area: 'Salão do Trono Infernal — Chefe', b: [0] },
+        { type: 'theater', area: 'In-Between Theater — Valor Perfection', pers: true, skills: true }
+      ],
+      39: [
+        { type: 'explore', area: 'Cosmic Terminal → Heat Cosmic & Chill Cosmic', hint: 'Quebre pedras em Heat Cosmic (oeste) e explore atrás do trono / passarela nordeste em Chill Cosmic p/ fechar os 3 cristais finais de Outer Dungeons! Escaneie Piedmon aqui!', items: [0], od: ['od_survive_4', 'od_meat_4', 'od_ult_4'], sc: true },
+        { type: 'boss', area: 'Santuários Cósmicos — Apollomon & Dianamon', b: [0, 1] },
+        { type: 'theater', area: 'In-Between Theater & DigiFarm — Preparar Apocalymon', pers: true }
+      ],
+      40: [
+        { type: 'explore', area: 'Terminal Otherside — Labirinto Gamma/Alpha/Beta', hint: 'Pegue os dois Augment Chips III (SPI e HP) nos baús do labirinto antes da sala do trono.', items: [0, 1], sc: true },
+        { type: 'boss', area: 'Sala do Trono — ClavisAngemon & Junomon', b: [0, 1] },
+        { type: 'theater', area: 'In-Between Theater — Escadas Finais de Amicability', skills: true }
+      ],
+      42: [
+        { type: 'boss', area: 'Maratona dos 7 Great Demon Lords', hint: 'Todos são Virus e fracos a Luz — Mastemon (Combo Magic) + Venusmon (Great Embrace) + Lilithmon (Planning Ahead) + Apocalymon dominam!', b: [0, 1, 2, 3, 4, 5, 6] },
+        { type: 'boss', area: 'Chefe Final — Chronomon', b: [7] },
+        { type: 'side', area: 'Pós-Jogo — Side Quests Finais (+300 AP & Farm Infinito)', s: [0, 1, 2] },
+        { type: 'theater', area: 'In-Between Theater — Fechamento 100% das Árvores', skills: true }
+      ]
+    };
+
+    const renderSideQuestsHtml = (m, qs) => qs.map(q => {
+      const qk = 'q:' + q[0];
+      return `<label class="ck-row${isOn(qk) ? ' done' : ''}">
+        <input type="checkbox" data-k="${qk}"${isOn(qk) ? ' checked' : ''}>
+        <span class="ck-text"><b>${esc(q[0])}</b><br><small style="color:var(--ink-sub)">${esc(q[2])}</small></span>
+        <span class="ap-badge">${q[4] ? (q[1] ? `+${q[1]} AP ✓` : 'DLC ✓') : '+' + q[1] + ' AP'}</span>
+      </label>`;
+    }).join('');
+
+    const renderBossesHtml = bs => `<div class="boss-list">${bs.map(b => `
+      <div class="boss-item">
+        ${renderDigiPortrait(b[0], 'sm')}
+        <strong>${esc(b[0].replace('_Boss', ''))}</strong>
+        <span class="badge ${b[1]}">${b[1]}</span>
+        ${b[2] ? b[2].split(',').map(el => `<span class="el ${el.trim()}">${el.trim()}</span>`).join('') : ''}
+        ${b[3] ? `<span style="font-size:12.5px;color:var(--ink-sub)">— ${esc(b[3])}</span>` : ''}
+      </div>
+    `).join('')}</div>`;
+
+    const renderItemsHtml = its => `<div class="key-items-list">${its.map(([itemName, loc, purpose]) => `
+      <div class="key-item-row">
+        <div style="flex:1;min-width:240px">
+          <b>✦ ${esc(itemName)}</b> — <span class="key-item-loc">📍 ${esc(loc)}</span>
+          <div style="color:var(--ink-sub);font-size:12px;margin-top:2px">${esc(purpose)}</div>
+        </div>
+      </div>
+    `).join('')}</div>`;
+
+    const renderOdInlineHtml = ods => `<div class="od-inline-list">${ods.map(od => {
+      const doneOd = LIVE_SAVE && od.saveQuestId && (LIVE_SAVE.completedQuestIds || []).includes(od.saveQuestId);
+      const eraBadge = od.eraType === 'present'
+        ? '<span class="badge Wisdom" style="margin-left:4px">✦ Somente Presente</span>'
+        : od.eraType === 'both'
+          ? '<span class="badge cyan-tag" style="margin-left:4px">⏳ Passado &amp; Presente</span>'
+          : '';
+      return `<div class="od-inline-row${od.cat === 'dlc' ? ' dlc' : ''}">
+        <div class="od-inline-meta">
+          <strong>🌀 ${esc(od.name)}</strong> <span class="ap-badge" style="font-size:10.5px;padding:1px 7px;margin-left:5px">${esc(od.recLvLabel)}</span>${eraBadge}${doneOd ? ' <span class="badge ok-tag" style="margin-left:4px">✓ Registrada no Save</span>' : ''}
+          <div class="od-inline-loc"><b>📍 Onde encontrar:</b> ${esc(od.location)}</div>
+          <div class="od-inline-loc"><b>🔁 Dica:</b> ${esc(od.revisit)}</div>
+        </div>
+        <button type="button" class="od-jump-btn${od.cat === 'dlc' ? ' dlc' : ''}" onclick="openOuterDungeon('${od.id}')">Guia &amp; Time ↗</button>
+      </div>`;
+    }).join('')}</div>`;
+
+    const renderScansHtml = scs => `<div class="scan-chips">${scs.map(s => {
+      const clean = s.replace('*', '');
+      const sk = 's:' + clean;
+      return `<button type="button" class="scan-btn${s.endsWith('*') ? ' key' : ''}" data-scan="${sk}" aria-pressed="${isOn(sk)}">${esc(clean)}</button>`;
+    }).join('')}</div>`;
+
+    const renderPersHtml = prs => `<div class="pers-focus-list">${prs.map(([names, targetPers, tree, trainingHint, reason]) => {
+      const found = findSaveMatches(names);
+      const matched = found.find(d => d.persName === targetPers);
+      const other = !matched && found.length ? found[0] : null;
+      const stateCls = matched ? ' is-done' : (other ? ' needs-swap' : '');
+      const statusPill = matched
+        ? `<span class="badge ok-tag">Já pronto no save (${esc(matched.name)} · ${esc(matched.persName)})</span>`
+        : other
+          ? `<span class="badge gold-tag">Trocar: ${esc(other.name)} (${esc(other.persName)} → ${esc(targetPers)})</span>`
+          : `<span class="badge cyan-tag">Alvo: ${esc(targetPers)} (${esc(tree)})</span>`;
+      return `<div class="pers-focus-item${stateCls}">
+        <div class="pers-focus-main">
+          <strong>${esc(names.join(' / '))} → <span class="badge ${tree}" style="margin-left:3px">${esc(targetPers)}</span></strong>
+          <div class="pers-focus-sub"><b>Como ajustar:</b> ${esc(trainingHint)}</div>
+          <div class="pers-focus-sub"><b>Por quê:</b> ${esc(reason)}</div>
+        </div>
+        <div>${statusPill}</div>
+      </div>`;
+    }).join('')}</div>`;
+
+    const renderSkillsHtml = sks => sks.map(nid => {
+      const nd = ALL_NODES[nid];
+      if (!nd) return '';
+      const nk = 'n:' + nid;
+      return `<label class="ck-row${isOn(nk) ? ' done' : ''}">
+        <input type="checkbox" data-k="${nk}"${isOn(nk) ? ' checked' : ''}>
+        <span class="ck-text"><span class="badge ${nd.tree}">${nd.tree}</span> <b>${esc(nd.name)}</b><br><small style="color:var(--ink-sub)">${esc(nd.desc)}</small></span>
+        <span class="ap-badge">${nd.cost} AP</span>
+      </label>`;
+    }).join('');
+
+    const buildMissionTimelineHtml = m => {
+      const custom = MISSION_FLOWS[m.n];
+      const used = { s: new Set(), b: new Set(), items: new Set(), od: new Set(), sc: new Set(), pers: false, ev: false, skills: false };
+      const steps = [];
+
+      const pushStep = (type, area, hint, parts) => {
+        steps.push({ type, area, hint, parts });
+      };
+
+      const resolveParts = def => {
+        const parts = [];
+        const qs = def.s === true ? (m.s || []) : Array.isArray(def.s) ? def.s.map(i => (used.s.add(i), (m.s || [])[i])).filter(Boolean) : [];
+        if (def.s === true) (m.s || []).forEach((_, i) => used.s.add(i));
+        if (qs.length) parts.push({ lbl: `★ Side Quests ${m.preM13 ? '(Verificadas no seu 0000.bin ✓)' : '(Farm 100% AP)'}`, html: renderSideQuestsHtml(m, qs) });
+
+        const its = def.items === true ? (m.items || []) : Array.isArray(def.items) ? def.items.map(i => (used.items.add(i), (m.items || [])[i])).filter(Boolean) : [];
+        if (def.items === true) (m.items || []).forEach((_, i) => used.items.add(i));
+        if (its.length) parts.push({ lbl: '🎒 Itens Importantes & Localizações Exatas', html: renderItemsHtml(its) });
+
+        const ods = def.od === true
+          ? (m.od || []).map(id => (used.od.add(id), OUTER_BY_ID[id])).filter(Boolean)
+          : Array.isArray(def.od) ? def.od.map(id => (used.od.add(id), OUTER_BY_ID[id])).filter(Boolean) : [];
+        if (ods.length) parts.push({ lbl: '🌀 Outer Dungeons nesta área (Link Direto)', html: renderOdInlineHtml(ods) });
+
+        let scs = [];
+        if (def.sc === true) {
+          scs = m.sc || [];
+          scs.forEach(x => used.sc.add(x));
+        } else if (Array.isArray(def.sc)) {
+          scs = (m.sc || []).filter(raw => def.sc.includes(raw) || def.sc.includes(raw.replace('*', '')));
+          scs.forEach(x => used.sc.add(x));
+        }
+        if (scs.length) parts.push({ lbl: '◎ Digimons para Escanear aqui (toque para marcar)', html: renderScansHtml(scs) });
+
+        const bs = def.b === true ? (m.b || []) : Array.isArray(def.b) ? def.b.map(i => (used.b.add(i), (m.b || [])[i])).filter(Boolean) : [];
+        if (def.b === true) (m.b || []).forEach((_, i) => used.b.add(i));
+        if (bs.length) parts.push({ lbl: '⚔ Chefe(s) & Fraquezas (clique na arte p/ detalhes)', html: renderBossesHtml(bs) });
+
+        if (def.pers && m.pers && m.pers.length) {
+          used.pers = true;
+          parts.push({ lbl: '🎭 Foco de Personalidade (DigiFarm p/ Desconto & DNA · lido do Save)', html: renderPersHtml(m.pers) });
+        }
+        if (def.ev && m.ev && m.ev.length) {
+          used.ev = true;
+          parts.push({ raw: `<div class="sub-panel evo"><div class="block-lbl">✦ Digivoluir nesta etapa</div>${m.ev.map(renderEvoRow).join('')}</div>` });
+        }
+        if (def.skills && m.skills && m.skills.length) {
+          used.skills = true;
+          parts.push({ raw: `<div class="sub-panel an"><div class="block-lbl">⬡ Metas de Agent Skills (sincronizado com as 5 Árvores)</div>${renderSkillsHtml(m.skills)}</div>` });
+        }
+        return parts;
+      };
+
+      if (custom) {
+        custom.forEach(def => {
+          const parts = resolveParts(def);
+          if (parts.length || def.hint) pushStep(def.type, def.area, def.hint, parts);
+        });
+      } else {
+        // Automatic chronological layout: 1. Exploration/Sides/Items/ODs/Scans -> 2. Bosses -> 3. Theater/DigiFarm/Evos/Skills
+        const expParts = resolveParts({ s: true, items: true, od: true, sc: true });
+        if (expParts.length || (m.a && m.a.length)) {
+          const areaStr = (m.a && m.a.length) ? m.a.join(' → ') : 'Exploração da Missão';
+          pushStep((m.s && m.s.length && !m.b.length) ? 'side' : 'explore', areaStr, '', expParts);
+        }
+        if (m.b && m.b.length) {
+          pushStep('boss', 'Combate — Chefe(s) da Missão', '', resolveParts({ b: true }));
+        }
+        const postParts = resolveParts({ pers: true, ev: true, skills: true });
+        if (postParts.length) {
+          pushStep('theater', 'In-Between Theater & DigiFarm — Pós-Missão', '', postParts);
+        }
+      }
+
+      // Safety net: guarantee ZERO mission fields are ever silently omitted!
+      const remS = (m.s || []).filter((_, i) => !used.s.has(i));
+      const remItems = (m.items || []).filter((_, i) => !used.items.has(i));
+      const remOds = (m.od || []).filter(id => !used.od.has(id)).map(id => OUTER_BY_ID[id]).filter(Boolean);
+      const remSc = (m.sc || []).filter(x => !used.sc.has(x));
+      const remB = (m.b || []).filter((_, i) => !used.b.has(i));
+      const remPost = [];
+      if (remS.length) remPost.push({ lbl: '★ Side Quests adicionais', html: renderSideQuestsHtml(m, remS) });
+      if (remItems.length) remPost.push({ lbl: '🎒 Itens Importantes', html: renderItemsHtml(remItems) });
+      if (remOds.length) remPost.push({ lbl: '🌀 Outer Dungeons', html: renderOdInlineHtml(remOds) });
+      if (remSc.length) remPost.push({ lbl: '◎ Scans', html: renderScansHtml(remSc) });
+      if (remB.length) remPost.push({ lbl: '⚔ Chefe(s)', html: renderBossesHtml(remB) });
+      if (!used.pers && m.pers && m.pers.length) remPost.push({ lbl: '🎭 Foco de Personalidade', html: renderPersHtml(m.pers) });
+      if (!used.ev && m.ev && m.ev.length) remPost.push({ raw: `<div class="sub-panel evo"><div class="block-lbl">✦ Digivoluir nesta etapa</div>${m.ev.map(renderEvoRow).join('')}</div>` });
+      if (!used.skills && m.skills && m.skills.length) remPost.push({ raw: `<div class="sub-panel an"><div class="block-lbl">⬡ Metas de Agent Skills</div>${renderSkillsHtml(m.skills)}</div>` });
+      if (remPost.length) pushStep('theater', 'Extras & Fechamento da Missão', '', remPost);
+
+      const tagLabel = {
+        explore: 'EXPLORAÇÃO',
+        side: 'HUB & SIDES',
+        boss: '⚔ CHEFE',
+        theater: '✦ TEATRO & EVOLUÇÕES'
+      };
+
+      return `<div class="mission-timeline">
+        ${steps.map((st, idx) => `<div class="tl-step tl-${st.type}">
+          <span class="tl-dot">${String(idx + 1).padStart(2, '0')}</span>
+          <div class="tl-head">
+            <span class="tl-tag">${tagLabel[st.type] || 'ETAPA'}</span>
+            <span class="tl-title">${esc(st.area)}</span>
+          </div>
+          ${st.hint ? `<div class="tl-hint">${esc(st.hint)}</div>` : ''}
+          ${st.parts.length ? `<div class="tl-body">${st.parts.map(p => p.raw ? p.raw : `<div class="tl-sub"><div class="tl-sub-lbl">${p.lbl}</div>${p.html}</div>`).join('')}</div>` : ''}
+        </div>`).join('')}
+      </div>`;
+    };
+
     const renderMissionCard = m => {
       if (m.g) {
         const rankBadgeTxt = m.id === 'gate-r5' ? 'AGENT RANK 5' : m.id === 'gate-r7' ? 'AGENT RANK 7' : 'AGENT RANK 8+';
@@ -4187,7 +4717,6 @@
       const sqSum = m.s.reduce((acc, q) => acc + (q[1] || 0), 0);
       const noteKey = 'note:m' + m.n;
       const savedNote = typeof S[noteKey] === 'string' ? S[noteKey] : '';
-      const odLinks = (m.od || []).map(id => OUTER_BY_ID[id]).filter(Boolean);
       return `<article class="mission-card${done ? ' done' : ''}${isNext ? ' is-next' : ''}" id="m${m.n}">
         <div class="m-top">
           <div class="m-title-grp">
@@ -4196,97 +4725,10 @@
             <h3>${esc(m.t)}</h3>
             ${done ? '<span class="badge ok-tag">✓ Concluída</span>' : (isNext ? '<span class="badge cyan-tag">▸ Atual</span>' : '')}
           </div>
-          <span class="ap-badge${sqSum ? '' : ' zero'}">${m.preM13 ? (sqSum ? 'Incluído nos 270 AP' : 'Prólogo ✓') : (sqSum ? '+' + sqSum + ' AP em Side Quests' : 'Sem Side Quest AP')}</span>
+          <span class="ap-badge${(sqSum || m.mainAp) ? '' : ' zero'}">${m.preM13 ? (sqSum ? 'Incluído nos 270 AP' : 'Prólogo ✓') : (m.mainAp && sqSum ? `+${m.mainAp} AP Missão · +${sqSum} AP Sides` : (m.mainAp ? `+${m.mainAp} AP (Missão)` : (sqSum ? '+' + sqSum + ' AP em Side Quests' : 'Sem Side Quest AP')))}</span>
         </div>
 
-        ${m.a.length ? `<div class="m-block"><div class="block-lbl">▸ Rota &amp; Áreas</div><div class="route-chain">${m.a.map(x => `<span class="route-node">${esc(x)}</span>`).join('<span class="route-sep">›</span>')}</div></div>` : ''}
-
-        ${m.b.length ? `<div class="m-block"><div class="block-lbl">⚔ Chefes &amp; Fraquezas (clique na arte p/ detalhes)</div><div class="boss-list">${m.b.map(b => `
-          <div class="boss-item">
-            ${renderDigiPortrait(b[0], 'sm')}
-            <strong>${esc(b[0].replace('_Boss', ''))}</strong>
-            <span class="badge ${b[1]}">${b[1]}</span>
-            ${b[2] ? b[2].split(',').map(el => `<span class="el ${el.trim()}">${el.trim()}</span>`).join('') : ''}
-            ${b[3] ? `<span style="font-size:12.5px;color:var(--ink-sub)">— ${esc(b[3])}</span>` : ''}
-          </div>
-        `).join('')}</div></div>` : ''}
-
-        ${m.s.length ? `<div class="m-block"><div class="block-lbl">★ Side Quests ${m.preM13 ? '(Verificadas no seu 0000.bin ✓)' : '(Farm 100% AP)'}</div>${m.s.map(q => {
-          const qk = 'q:' + q[0];
-          return `<label class="ck-row${isOn(qk) ? ' done' : ''}">
-            <input type="checkbox" data-k="${qk}"${isOn(qk) ? ' checked' : ''}>
-            <span class="ck-text"><b>${esc(q[0])}</b><br><small style="color:var(--ink-sub)">${esc(q[2])}</small></span>
-            <span class="ap-badge">${q[4] ? (q[1] ? `+${q[1]} AP ✓` : 'DLC ✓') : '+' + q[1] + ' AP'}</span>
-          </label>`;
-        }).join('')}</div>` : ''}
-
-        ${m.pers && m.pers.length ? `<div class="m-block">
-          <div class="block-lbl">🎭 Foco de Personalidade nesta etapa (DigiFarm p/ Desconto &amp; DNA · lido do seu Save)</div>
-          <div class="pers-focus-list">${m.pers.map(([names, targetPers, tree, trainingHint, reason]) => {
-            const found = findSaveMatches(names);
-            const matched = found.find(d => d.persName === targetPers);
-            const other = !matched && found.length ? found[0] : null;
-            const stateCls = matched ? ' is-done' : (other ? ' needs-swap' : '');
-            const statusPill = matched
-              ? `<span class="badge ok-tag">Já pronto no save (${esc(matched.name)} · ${esc(matched.persName)})</span>`
-              : other
-                ? `<span class="badge gold-tag">Trocar: ${esc(other.name)} (${esc(other.persName)} → ${esc(targetPers)})</span>`
-                : `<span class="badge cyan-tag">Alvo: ${esc(targetPers)} (${esc(tree)})</span>`;
-            return `<div class="pers-focus-item${stateCls}">
-              <div class="pers-focus-main">
-                <strong>${esc(names.join(' / '))} → <span class="badge ${tree}" style="margin-left:3px">${esc(targetPers)}</span></strong>
-                <div class="pers-focus-sub"><b>Como ajustar:</b> ${esc(trainingHint)}</div>
-                <div class="pers-focus-sub"><b>Por quê:</b> ${esc(reason)}</div>
-              </div>
-              <div>${statusPill}</div>
-            </div>`;
-          }).join('')}</div>
-        </div>` : ''}
-
-        ${m.items && m.items.length ? `<div class="m-block">
-          <div class="block-lbl">🎒 Itens Importantes &amp; Localizações Exatas</div>
-          <div class="key-items-list">${m.items.map(([itemName, loc, purpose]) => `
-            <div class="key-item-row">
-              <div style="flex:1;min-width:240px">
-                <b>✦ ${esc(itemName)}</b> — <span class="key-item-loc">📍 ${esc(loc)}</span>
-                <div style="color:var(--ink-sub);font-size:12px;margin-top:2px">${esc(purpose)}</div>
-              </div>
-            </div>
-          `).join('')}</div>
-        </div>` : ''}
-
-        ${odLinks.length ? `<div class="m-block">
-          <div class="block-lbl">🌀 Outer Dungeons nesta área — Localizações Exatas &amp; Link Direto</div>
-          <div class="od-inline-list">
-            ${odLinks.map(od => `<div class="od-inline-row${od.cat === 'dlc' ? ' dlc' : ''}">
-              <div class="od-inline-meta">
-                <strong>🌀 ${esc(od.name)}</strong> <span class="ap-badge" style="font-size:10.5px;padding:1px 7px;margin-left:5px">${esc(od.recLvLabel)}</span>
-                <div class="od-inline-loc"><b>📍 Onde encontrar:</b> ${esc(od.location)}</div>
-                <div class="od-inline-loc"><b>🔁 Dica:</b> ${esc(od.revisit)}</div>
-              </div>
-              <button type="button" class="od-jump-btn${od.cat === 'dlc' ? ' dlc' : ''}" onclick="openOuterDungeon('${od.id}')">Guia &amp; Time ↗</button>
-            </div>`).join('')}
-          </div>
-        </div>` : ''}
-
-        ${m.sc.length ? `<div class="m-block"><div class="block-lbl">◎ Escanear (toque para marcar)</div><div class="scan-chips">${m.sc.map(s => {
-          const clean = s.replace('*', '');
-          const sk = 's:' + clean;
-          return `<button type="button" class="scan-btn${s.endsWith('*') ? ' key' : ''}" data-scan="${sk}" aria-pressed="${isOn(sk)}">${esc(clean)}</button>`;
-        }).join('')}</div></div>` : ''}
-
-        ${m.ev && m.ev.length ? `<div class="sub-panel evo"><div class="block-lbl">✦ Digivoluir nesta etapa</div>${m.ev.map(renderEvoRow).join('')}</div>` : ''}
-
-        ${m.skills && m.skills.length ? `<div class="sub-panel an"><div class="block-lbl">⬡ Metas de Agent Skills (sincronizado com as 5 Árvores)</div>${m.skills.map(nid => {
-          const nd = ALL_NODES[nid];
-          if (!nd) return '';
-          const nk = 'n:' + nid;
-          return `<label class="ck-row${isOn(nk) ? ' done' : ''}">
-            <input type="checkbox" data-k="${nk}"${isOn(nk) ? ' checked' : ''}>
-            <span class="ck-text"><span class="badge ${nd.tree}">${nd.tree}</span> <b>${esc(nd.name)}</b><br><small style="color:var(--ink-sub)">${esc(nd.desc)}</small></span>
-            <span class="ap-badge">${nd.cost} AP</span>
-          </label>`;
-        }).join('')}</div>` : ''}
+        ${buildMissionTimelineHtml(m)}
 
         ${m.tip ? `<div class="tip-note"><strong>Dica Tática:</strong> ${esc(m.tip)}</div>` : ''}
 
@@ -4389,8 +4831,8 @@
         ? { cls: 'ok-tag', txt: 'Linha Venusmon (Philanthropy ✓)' }
         : { cls: 'cyan-tag', txt: 'Linha Venusmon' };
     }
-    if (nm === 'wormmon' || nm === 'veemon' || nm === 'paildramon') return { cls: 'cyan-tag', txt: 'Linha Paladin Mode' };
-    if (nm === 'palmon' || nm === 'togemon' || nm === 'lilymon') return { cls: 'cyan-tag', txt: 'Linha Lotosmon' };
+    if (nm === 'wormmon' || nm === 'stingmon' || nm === 'veemon' || nm === 'exveemon' || nm === 'paildramon') return { cls: 'cyan-tag', txt: 'Linha Paladin Mode' };
+    if (nm === 'palmon' || nm === 'togemon' || nm === 'pumpkinmon') return { cls: 'cyan-tag', txt: 'Linha Lotosmon' };
     return null;
   };
 
@@ -4410,6 +4852,7 @@
       ${liveBadge}
       <span class="save-stat-chip">Agente: <b>${esc(LIVE_SAVE.playerName)}</b></span>
       <span class="save-stat-chip">Rank: <b>${LIVE_SAVE.agentRank}/10</b></span>
+      <span class="save-stat-chip">AP Livres: <b>${LIVE_SAVE.apHeld || 0}</b></span>
       <span class="save-stat-chip">Missão: <b>M${LIVE_SAVE.currentMission}</b></span>
       <span class="save-stat-chip">Tempo: <b>${formatPlaytime(LIVE_SAVE.playtimeSec)}</b></span>
       <span class="save-stat-chip">Yen: <b>${LIVE_SAVE.yen.toLocaleString('pt-BR')}</b></span>
@@ -5004,7 +5447,7 @@
       enemies: 'Encontros temáticos com alto drop de Yen e tesouros vendáveis.',
       bonus: 'Ideal para bancar treinos pagos e troca de personalidade no DigiFarm!',
       reward: 'Farm rápido de Yen (para DigiFarm & Equipamentos)', rewardDigi: 'CatchMamemon',
-      tips: 'Quando precisar comprar Training Sets no Zudomon ou pagar treinos e trocas de personalidade no DigiFarm (Renamon → Overprotective, Wormmon → Daring), essa sala resolve em minutos.'
+      tips: 'Quando precisar comprar Training Sets no Zudomon ou pagar treinos e trocas de personalidade no DigiFarm (Renamon → Tolerant/Overprotective, ExVeemon → Zealous, Stingmon → Tolerant), essa sala resolve em minutos.'
     },
     {
       id: 'od_dlc_mat', cat: 'dlc', catLabel: 'DLC · Farm', name: 'The Hall of Materials (DLC)',
@@ -5021,7 +5464,7 @@
     // --- EARLY HUMAN WORLD (M8–M9: 1 DISCOVERED + 3 PASSED BY, 100% REVISITÁVEIS!) ---
     {
       id: 'od_survive_1', cat: 'survive', catLabel: 'Survive Until End', name: 'Survive Until the End 1',
-      mission: 8, era: 'Mundo Humano (Passado/Presente)', seriesHint: 1,
+      mission: 8, era: 'Mundo Humano (Passado & Presente)', eraType: 'both', seriesHint: 1, saveQuestId: 980,
       location: 'Shinjuku: A Certain Back Alley — no fundo do beco (cristal vermelho).',
       revisit: 'Descoberta no seu save (Series 1) — acessível direto no In-Between Theater ou ao voltar a Shinjuku!',
       recLv: 12, recLvLabel: 'Lv 12–18', mode: 'survive', preferAttrs: ['Vaccine', 'Data'],
@@ -5032,7 +5475,7 @@
     },
     {
       id: 'od_survive_2', cat: 'survive', catLabel: 'Survive Until End', name: 'Survive Until the End 2',
-      mission: 9, era: 'Mundo Humano (Passado/Presente)',
+      mission: 9, era: 'Mundo Humano (Passado & Presente)', eraType: 'both', saveQuestId: 981,
       location: 'Marunonaka Line: Shinjuku Station — no andar inferior da estação.',
       revisit: 'Deixou passar em Shinjuku — 100% revisitável quando o jogo reabre o Mundo Humano (Ato II/Pós-jogo)!',
       recLv: 22, recLvLabel: 'Lv 22–28', mode: 'survive', preferAttrs: ['Vaccine', 'Data'],
@@ -5043,7 +5486,7 @@
     },
     {
       id: 'od_time_1', cat: 'time', catLabel: 'Time Attack', name: 'Time Attack Boss Battle 1',
-      mission: 9, era: 'Mundo Humano (Passado/Presente)',
+      mission: 9, era: 'Mundo Humano (Passado & Presente)', eraType: 'both',
       location: 'Akihabara: A Certain Back Alley — logo ao sul do táxi.',
       revisit: 'Deixou passar em Akihabara — 100% revisitável mais tarde (e já era forte demais para o Ato 0!).',
       recLv: 28, recLvLabel: 'Lv 28–38', mode: 'time', preferAttrs: ['Vaccine', 'Data'],
@@ -5054,7 +5497,7 @@
     },
     {
       id: 'od_time_3', cat: 'time', catLabel: 'Time Attack', name: 'Time Attack Boss Battle 3',
-      mission: 8, era: 'Mundo Humano (Passado/Presente)',
+      mission: 8, era: 'Mundo Humano (Passado & Presente)', eraType: 'both',
       location: 'Shinjuku: East Shopping District — no beco ao lado da loja "Home".',
       revisit: 'Deixou passar em Shinjuku — 100% revisitável depois (e é desafio de nível 45–55+, nem dava para vencer no início!).',
       recLv: 48, recLvLabel: 'Lv 45–55', mode: 'time', preferAttrs: ['Vaccine', 'Virus'],
@@ -5064,47 +5507,36 @@
       tips: 'Guarde para o Rank 7+ com Mastemon + Lilithmon + Venusmon! Use Cross Art: Break para quebrar DEF/SPI e derreter o chefe antes do relógio.'
     },
 
-    // --- CENTRAL TOWN / M13–M14 (DISPONÍVEIS AGORA!) ---
+    // --- CENTRAL TOWN / M13 (PASSADO & PRESENTE!) ---
     {
       id: 'od_ult_1', cat: 'ultimate', catLabel: 'Ultimate Battle', name: 'Fight the Ultimate Digimon 1',
-      mission: 13, era: 'Iliad — Central Town (AGORA!)', seriesHint: 4,
-      location: 'Central Town: Spiral Waterway (Presente) — bem perto da entrada dos esgotos!',
-      revisit: 'Disponível agora na M13! Toque no cristal para registrar no Teatro.',
+      mission: 13, era: 'Iliad — Passado & Presente (M13)', eraType: 'both', seriesHint: 5, saveQuestId: 951,
+      location: 'Central Town: Spiral Waterway (Passado & Presente) — bem perto da entrada dos esgotos!',
+      revisit: 'Disponível já no Passado (M13) e também no Presente! Concluída no seu save ✓.',
       recLv: 22, recLvLabel: 'Lv 20–30', mode: 'ultimate', preferAttrs: ['Vaccine', 'Data', 'Virus'],
       enemies: 'Gauntlet de 3 batalhas consecutivas onde você escolhe 1 de 2 rotas a cada estágio (inimigos dão Marks of Mastery).',
       bonus: 'Acumular 10+ Marks of Mastery vencendo rotas diferentes (rendendo Talent Awakening Booster).',
-      reward: '5.000 Yen · Friendship S · Lv 50 Pabumon!', rewardDigi: 'Pabumon',
-      tips: 'ATENÇÃO: Sem itens nem Auto-Regen! Se quiser tentar já na M13, PUXE Agumon (Bond of Bravery) Lv 9 (3263 HP) e Gabumon (Bond of Friendship) Lv 9 (2864 HP) do seu DigiFarm + Gatomon para cura. Se apertar, só registre no Teatro e volte no Lv 25!'
+      reward: '5.000 Yen · Friendship S · Lv 50 Pabumon (Talent 100!)', rewardDigi: 'Pabumon',
+      tips: 'ATENÇÃO: Sem itens nem Auto-Regen! Puxar Agumon (Bond of Bravery) e Gabumon (Bond of Friendship) + Gatomon para cura resolve já na M13 — e o Pabumon Lv 50 já nasce com Talent 100 para evoluir direto em Tanemon → Palmon!'
     },
     {
       id: 'od_meat_2', cat: 'meat', catLabel: 'Protect DigiMeat', name: 'Protect the Giant Digimeat 2',
-      mission: 13, era: 'Iliad — Central Town (AGORA!)',
-      location: 'Odd Underground Passage (Passagem Subterrânea Estranha sob Central Town).',
-      revisit: 'Disponível agora na M13 e sempre acessível depois!',
+      mission: 13, era: 'Iliad — Passado & Presente (M13)', eraType: 'both', seriesHint: 4, saveQuestId: 921,
+      location: 'Odd Underground Passage (Passado & Presente) — vire à esquerda na 1ª esquina e quebre as caixas/escombros com Digi-Attack (ou entre pelas escadas no extremo sul de Central Town).',
+      revisit: 'Disponível já no Passado (M13) e também no Presente!',
       recLv: 15, recLvLabel: 'Lv 15–22 (Campo)', mode: 'meat', preferAttrs: ['Vaccine', 'Data', 'Virus'],
       enemies: '30 invasores correndo em direção à Carne Gigante — se UM encostar na carne, é Game Over instantâneo.',
       bonus: 'Vencer usando APENAS Digi-Attacks no campo sem ser puxado para batalha por turnos!',
-      reward: '7.500 Yen · Medical Spray · Friendship S · Lv 25 Nanimon', rewardDigi: 'Nanimon',
-      tips: 'Coloque seus Digimons de maior poder bruto no time ativo (Agumon/Gabumon Bond do DigiFarm + Ginryumon) para dar 1-hit KO no Digi-Attack de campo! Fique posicionado no gargalo perto da carne e intercepte um a um.'
-    },
-    {
-      id: 'od_ult_3', cat: 'ultimate', catLabel: 'Ultimate Battle', name: 'Fight the Ultimate Digimon 3',
-      mission: 14, era: 'Iliad — Central Town (Registrar na M14!)',
-      location: 'Central Town: Downtown (Passado/Presente) — na passarela superior, escondido atrás de uma caixa quebrável (use Digi-Attack!).',
-      revisit: 'Toque no cristal na M14 para registrar no Teatro e volte só no Lv 45+!',
-      recLv: 48, recLvLabel: 'Lv 45–55', mode: 'ultimate', preferAttrs: ['Vaccine', 'Virus', 'Data'],
-      enemies: 'Gauntlet avançado de 3 lutas de alto nível com escolhas de rota.',
-      bonus: 'Coletar 30+ Marks of Mastery somados na série Ultimate.',
-      reward: '15.000 Yen · Friendship S · CatchMamemon', rewardDigi: 'CatchMamemon',
-      tips: 'É uma armadilha de nível alto colocada cedo no mapa! Na M14, apenas quebre a caixa com Digi-Attack, entre para registrar no In-Between Theater e saia — volte com seu trio Mega (Rank 7).'
+      reward: '7.500 Yen · Medical Spray · Friendship S · Dinohyumon', rewardDigi: 'Dinohyumon',
+      tips: 'Coloque seus Digimons de maior poder bruto no time ativo (Agumon/Gabumon Bond + Ginryumon) para dar 1-hit KO no Digi-Attack de campo! Fique posicionado no gargalo perto da carne e intercepte um a um.'
     },
 
-    // --- FACTORIAL / M15 ---
+    // --- FACTORIAL / M15 (PASSADO & PRESENTE) ---
     {
       id: 'od_speed_1', cat: 'speed', catLabel: 'Speed is Victory', name: 'Speed is Victory 1',
-      mission: 15, era: 'Iliad — Factorial Area (M15)',
-      location: 'Factorial Area (Passado/Presente) — seção noroeste do mapa.',
-      revisit: 'Sempre acessível depois (e pode ser vencida em qualquer nível!).',
+      mission: 15, era: 'Iliad — Passado & Presente (M15)', eraType: 'both',
+      location: 'Factorial Area (Passado & Presente) — seção noroeste do mapa.',
+      revisit: 'Disponível no Passado (M15) e Presente — pode vencer em qualquer nível!',
       recLv: 1, recLvLabel: 'Qualquer Lv (Corrida)', mode: 'speed', preferAttrs: [],
       enemies: 'Minigame de corrida montado no Peckmon desviando de armadilhas e inimigos.',
       bonus: 'Cruzar a chegada sem bater em nenhum obstáculo ou inimigo (pegar carnes dá turbo + invencibilidade!).',
@@ -5113,9 +5545,9 @@
     },
     {
       id: 'od_speed_2', cat: 'speed', catLabel: 'Speed is Victory', name: 'Speed is Victory 2',
-      mission: 15, era: 'Iliad — Factorial Town (M15)',
-      location: 'Factorial Town (Passado/Presente) — perto da plataforma do Locomon, atrás de barris quebráveis (use Digi-Attack!).',
-      revisit: 'Sempre acessível depois — pode vencer na hora na M15!',
+      mission: 15, era: 'Iliad — Passado & Presente (M15)', eraType: 'both',
+      location: 'Factorial Town (Passado & Presente) — perto da plataforma do Locomon, atrás de barris quebráveis (use Digi-Attack!).',
+      revisit: 'Disponível no Passado (M15) e Presente — pode vencer na hora na M15!',
       recLv: 1, recLvLabel: 'Qualquer Lv (Corrida)', mode: 'speed', preferAttrs: [],
       enemies: 'Corrida intermediária de Peckmon com curvas e armadilhas mais fechadas.',
       bonus: 'Finalizar sem colidir com obstáculos nem inimigos.',
@@ -5123,36 +5555,25 @@
       tips: 'Dá uma Witchmon Lv 25 grátis já na M15! Memorize o trajeto na 1ª tentativa e use as carnes de invencibilidade nas curvas apertadas.'
     },
 
-    // --- ABYSS BEACH / M17 ---
+    // --- ABYSS BEACH / M17 (PASSADO & PRESENTE) ---
     {
       id: 'od_speed_3', cat: 'speed', catLabel: 'Speed is Victory', name: 'Speed is Victory 3',
-      mission: 17, era: 'Iliad — Abyss Beach (M17)',
-      location: 'Abyss Beach (Passado/Presente) — nadando a oeste do Blimpmon.',
-      revisit: 'Sempre acessível depois — vença assim que chegar na M17!',
+      mission: 17, era: 'Iliad — Passado & Presente (M17)', eraType: 'both',
+      location: 'Abyss Beach (Passado & Presente) — nadando a oeste do Blimpmon.',
+      revisit: 'Disponível no Passado (M17) e Presente — vença assim que chegar na M17!',
       recLv: 1, recLvLabel: 'Qualquer Lv (Corrida)', mode: 'speed', preferAttrs: [],
       enemies: 'Corrida avançada de Peckmon com obstáculos móveis.',
       bonus: 'Chegar sem tomar nenhum hit no percurso.',
       reward: '15.000 Yen · Revival Capsule DX · Lv 30 Wingdramon!', rewardDigi: 'Wingdramon',
       tips: 'Mais um prêmio absurdo sem depender de nível: Wingdramon Lv 30 + 15.000 Yen!'
     },
-    {
-      id: 'od_time_2', cat: 'time', catLabel: 'Time Attack', name: 'Time Attack Boss Battle 2',
-      mission: 17, era: 'Iliad — Abyss Beach (Presente)',
-      location: 'Abyss Beach (Presente) — suba as escadas e atravesse a caverna.',
-      revisit: 'Registre na M17/M27 e vença quando seu núcleo estiver Ultimate/Mega.',
-      recLv: 42, recLvLabel: 'Lv 38–48', mode: 'time', preferAttrs: ['Vaccine', 'Virus'],
-      enemies: 'Chefe de água/marinho com barra de HP generosa sob cronômetro.',
-      bonus: 'Completar dentro do tempo bônus (ou desafio de ataque básico).',
-      reward: '10.000 Yen · Medical Spray DX · Talent Awakening Booster', rewardDigi: 'Whamon',
-      tips: 'Traga habilidades Elétricas/Planta (Thunder Fall / Renamon→Taomon / Angewomon) + Cross Art: Break para derrubar o chefe rápido.'
-    },
 
-    // --- GEAR FOREST / M18 ---
+    // --- GEAR FOREST / M18 (PASSADO & PRESENTE) ---
     {
       id: 'od_meat_1', cat: 'meat', catLabel: 'Protect DigiMeat', name: 'Protect the Giant Digimeat 1',
-      mission: 18, era: 'Iliad — Gear Forest (M18)',
-      location: 'Gear Forest Village (Passado/Presente) — noroeste da vila, escondido atrás de um pilar.',
-      revisit: 'Fácil de vencer já na M18 assim que entrar em Gear Forest!',
+      mission: 18, era: 'Iliad — Passado & Presente (M18)', eraType: 'both', saveQuestId: 920,
+      location: 'Gear Forest Village (Passado & Presente) — noroeste da vila, escondido atrás de um pilar.',
+      revisit: 'Disponível já no Passado (M18) — fácil de vencer assim que entrar em Gear Forest!',
       recLv: 14, recLvLabel: 'Lv 12–18 (Campo)', mode: 'meat', preferAttrs: ['Vaccine', 'Data', 'Virus'],
       enemies: '30 invasores de nível inicial avançando em linha rumo à Carne Gigante.',
       bonus: 'Parar todos os 30 apenas com Digi-Attack de campo (zero batalhas por turnos).',
@@ -5161,9 +5582,9 @@
     },
     {
       id: 'od_ult_2', cat: 'ultimate', catLabel: 'Ultimate Battle', name: 'Fight the Ultimate Digimon 2',
-      mission: 18, era: 'Iliad — Gear Forest (M18)',
-      location: 'Gear Forest: Shade Tree Pier (Passado/Presente) — na plataforma leste.',
-      revisit: 'Registre na M18 e vença no Rank 5+ (Ultimates)!',
+      mission: 18, era: 'Iliad — Passado & Presente (M18)', eraType: 'both',
+      location: 'Gear Forest: Shade Tree Pier (Passado & Presente) — na plataforma leste.',
+      revisit: 'Registre no Passado (M18) e vença no Rank 5+ (Ultimates)!',
       recLv: 38, recLvLabel: 'Lv 35–45', mode: 'ultimate', preferAttrs: ['Vaccine', 'Virus', 'Data'],
       enemies: 'Gauntlet de 3 batalhas seguidas de tier Ultimate (escolhendo rotas por Marks of Mastery).',
       bonus: 'Atingir 20+ Marks of Mastery acumulados na série.',
@@ -5172,22 +5593,33 @@
     },
     {
       id: 'od_time_4', cat: 'time', catLabel: 'Time Attack', name: 'Time Attack Boss Battle 4',
-      mission: 18, era: 'Iliad — Gear Forest (M18/M30)',
-      location: 'Gear Forest: Shaded Woods / Shade Tree Pier (Passado/Presente) — plataforma perto da entrada sul.',
-      revisit: 'Registre na M18 e vença só no Endgame (Rank 7–8+)!',
+      mission: 18, era: 'Iliad — Passado & Presente (M18)', eraType: 'both',
+      location: 'Gear Forest: Shaded Woods (Passado & Presente) — plataforma perto da entrada sul.',
+      revisit: 'Registre no Passado (M18) e vença no Endgame (Rank 7–8+)!',
       recLv: 60, recLvLabel: 'Lv 55–65+', mode: 'time', preferAttrs: ['Vaccine', 'Virus', 'Data'],
       enemies: 'Chefe de altíssimo HP sob cronômetro severo (exige burst Mega).',
       bonus: 'Derrotar dentro do limite sem usar itens.',
-      reward: '20.000 Yen · Full Revival Spray · Talent Awakening Booster', rewardDigi: 'MetalTyranomon',
+      reward: '20.000 Yen · Full Revival Spray · Talent Awakening Booster · TyrantKabuterimon', rewardDigi: 'TyrantKabuterimon',
       tips: 'Deixe para o trio Mastemon (Combo Magic) + Lilithmon (Spell Boost) + Venusmon (LOVE YOU) + Cross Art: High Field. Derrete o chefe em poucos turnos!'
     },
 
-    // --- MID/LATE GAME (M28, M33, M37, M39) ---
+    // --- SOMENTE PRESENTE (M27, M28, M29, M33, M37, M39) ---
+    {
+      id: 'od_time_2', cat: 'time', catLabel: 'Time Attack', name: 'Time Attack Boss Battle 2',
+      mission: 27, era: 'Iliad — Somente Presente (M27)', eraType: 'present',
+      location: 'Abyss Beach (SOMENTE PRESENTE) — suba as escadas e atravesse a caverna na 1ª área.',
+      revisit: 'Só aparece quando você volta a Abyss Beach no PRESENTE (M27+)! Não existe no Passado (M17).',
+      recLv: 42, recLvLabel: 'Lv 38–48', mode: 'time', preferAttrs: ['Vaccine', 'Virus'],
+      enemies: 'Chefe de água/marinho com barra de HP generosa sob cronômetro.',
+      bonus: 'Completar dentro do tempo bônus (ou desafio de ataque básico).',
+      reward: '10.000 Yen · Medical Spray DX · Talent Awakening Booster', rewardDigi: 'Whamon',
+      tips: 'Traga habilidades Elétricas/Planta (Thunder Fall / Taomon / Angewomon) + Cross Art: Break para derrubar o chefe rápido.'
+    },
     {
       id: 'od_survive_3', cat: 'survive', catLabel: 'Survive Until End', name: 'Survive Until the End 3',
-      mission: 28, era: 'Iliad — Abyss Sanctuary (M28)',
-      location: 'Abyss Sanctuary (Presente) — lado leste do santuário.',
-      revisit: 'Disponível a partir da M28 (Rank 7).',
+      mission: 28, era: 'Iliad — Somente Presente (M28)', eraType: 'present', saveQuestId: 982,
+      location: 'Abyss Sanctuary (SOMENTE PRESENTE) — lado leste do santuário.',
+      revisit: 'Só existe no Presente — disponível a partir da M28 (Rank 7).',
       recLv: 45, recLvLabel: 'Lv 40–50', mode: 'survive', preferAttrs: ['Vaccine', 'Data'],
       enemies: 'Ondas rápidas de inimigos aquáticos e elites em arena fechada.',
       bonus: 'Aguentar o cronômetro inteiro sem tomar preemptive strike.',
@@ -5195,10 +5627,21 @@
       tips: 'Com Venusmon (Great Embrace — Overheal de 200% HP!), seu time vira imortal dentro das arenas de sobrevivência.'
     },
     {
+      id: 'od_ult_3', cat: 'ultimate', catLabel: 'Ultimate Battle', name: 'Fight the Ultimate Digimon 3',
+      mission: 29, era: 'Iliad — Somente Presente (M29)', eraType: 'present',
+      location: 'Central Town: Downtown (SOMENTE PRESENTE) — na passarela superior, escondido atrás de uma caixa quebrável (use Digi-Attack!).',
+      revisit: 'Só aparece quando você volta a Central Town no PRESENTE (M29+)! Não existe no Passado (M14).',
+      recLv: 48, recLvLabel: 'Lv 45–55', mode: 'ultimate', preferAttrs: ['Vaccine', 'Virus', 'Data'],
+      enemies: 'Gauntlet avançado de 3 lutas de alto nível com escolhas de rota.',
+      bonus: 'Coletar 30+ Marks of Mastery somados na série Ultimate.',
+      reward: '15.000 Yen · Friendship S · CatchMamemon', rewardDigi: 'CatchMamemon',
+      tips: 'Quebre a caixa na passarela superior de Downtown no Presente (M29) e já enfrente com seu trio Mega (Rank 7)!'
+    },
+    {
       id: 'od_speed_4', cat: 'speed', catLabel: 'Speed is Victory', name: 'Speed is Victory 4',
-      mission: 33, era: 'Iliad — Paradise Colosseum (M33)',
-      location: 'Paradise Colosseum / Factorial Area Coliseum (Presente).',
-      revisit: 'Disponível na M33 — pode ser vencida imediatamente!',
+      mission: 33, era: 'Iliad — Somente Presente (M33)', eraType: 'present',
+      location: 'Paradise Colosseum / Factorial Area Coliseum (SOMENTE PRESENTE).',
+      revisit: 'Só existe no Presente — disponível na M33, pode ser vencida imediatamente!',
       recLv: 1, recLvLabel: 'Qualquer Lv (Corrida)', mode: 'speed', preferAttrs: [],
       enemies: 'Corrida final contra o próprio MagnaGarurumon!',
       bonus: 'Vencer sem encostar em nenhuma armadilha ou inimigo (fecha o conjunto e dá Mysterious Device Gold!).',
@@ -5207,9 +5650,9 @@
     },
     {
       id: 'od_meat_3', cat: 'meat', catLabel: 'Protect DigiMeat', name: 'Protect the Giant Digimeat 3',
-      mission: 37, era: 'Iliad — Dark Castle (M37)',
-      location: 'Dark Castle (Presente) — lado leste do castelo.',
-      revisit: 'Disponível a partir da M37.',
+      mission: 37, era: 'Iliad — Somente Presente (M37)', eraType: 'present', saveQuestId: 922,
+      location: 'Dark Castle (SOMENTE PRESENTE) — lado leste do castelo.',
+      revisit: 'Só existe no Presente — disponível a partir da M37.',
       recLv: 45, recLvLabel: 'Lv 40–50 (Campo)', mode: 'meat', preferAttrs: ['Vaccine', 'Virus'],
       enemies: '30 invasores velozes avançando por múltiplos ângulos rumo à carne.',
       bonus: 'Interceptar todos no campo só com Digi-Attack (sem entrar em combate por turnos).',
@@ -5218,9 +5661,9 @@
     },
     {
       id: 'od_survive_4', cat: 'survive', catLabel: 'Survive Until End', name: 'Survive Until the End 4',
-      mission: 39, era: 'Iliad — Heat Cosmic (M39)',
-      location: 'Heat Cosmic: Yellowflame Area (Presente) — passarela superior oeste (quebre as pedras no caminho!).',
-      revisit: 'Disponível a partir da M39.',
+      mission: 39, era: 'Iliad — Somente Presente (M39)', eraType: 'present', saveQuestId: 983,
+      location: 'Heat Cosmic: Yellowflame Area (SOMENTE PRESENTE) — passarela superior oeste (quebre as pedras no caminho!).',
+      revisit: 'Só existe no Presente — disponível a partir da M39.',
       recLv: 60, recLvLabel: 'Lv 55–65', mode: 'survive', preferAttrs: ['Vaccine', 'Data'],
       enemies: 'Ondas endgame de alto dano em arena apertada.',
       bonus: 'Sobreviver até zerar sem sofrer emboscada inicial.',
@@ -5229,9 +5672,9 @@
     },
     {
       id: 'od_meat_4', cat: 'meat', catLabel: 'Protect DigiMeat', name: 'Protect the Giant Digimeat 4',
-      mission: 39, era: 'Iliad — Chill Cosmic (M39)',
-      location: 'Chill Cosmic: Throne Room (Presente) — escondido exatamente atrás do trono!',
-      revisit: 'Disponível a partir da M39.',
+      mission: 39, era: 'Iliad — Somente Presente (M39)', eraType: 'present', saveQuestId: 923,
+      location: 'Chill Cosmic: Throne Room (SOMENTE PRESENTE) — escondido exatamente atrás do trono!',
+      revisit: 'Só existe no Presente — disponível a partir da M39.',
       recLv: 55, recLvLabel: 'Lv 50–60 (Campo)', mode: 'meat', preferAttrs: ['Vaccine', 'Virus', 'Data'],
       enemies: '30 invasores de alto nível correndo em ondas intensas até a carne.',
       bonus: 'Vencer 100% com Digi-Attacks (fecha a série e libera o Mysterious Device White!).',
@@ -5240,9 +5683,9 @@
     },
     {
       id: 'od_ult_4', cat: 'ultimate', catLabel: 'Ultimate Battle', name: 'Fight the Ultimate Digimon 4',
-      mission: 39, era: 'Iliad — Chill Cosmic (M39)',
-      location: 'Chill Cosmic: Crescent Moon Area (Presente) — passarela superior nordeste.',
-      revisit: 'Desafio supremo das Outer Dungeons — ideal para o Rank 8+ / Pós-Jogo!',
+      mission: 39, era: 'Iliad — Somente Presente (M39)', eraType: 'present',
+      location: 'Chill Cosmic: Crescent Moon Area (SOMENTE PRESENTE) — passarela superior nordeste.',
+      revisit: 'Só existe no Presente — desafio supremo das Outer Dungeons (Rank 8+ / Pós-Jogo)!',
       recLv: 70, recLvLabel: 'Lv 65–80+', mode: 'ultimate', preferAttrs: ['Vaccine', 'Virus', 'Data'],
       enemies: 'Gauntlet supremo de 3 lutas de nível Mega/Endgame sem itens nem Auto-Regen.',
       bonus: 'Completar rotas únicas (fecha a série e libera o Mysterious Device Black!).',
@@ -5297,12 +5740,13 @@
       return list.filter(d => s.has(d.name.toLowerCase())).sort((a,b) => b.lv - a.lv);
     };
     const gatomon = findBy(['Gatomon', 'Angewomon', 'Mastemon'])[0];
-    const demi = findBy(['DemiDevimon', 'Devimon', 'LadyDevimon'])[0];
-    const impmon = findBy(['Impmon'])[0];
+    const darkLines = findBy(['DemiDevimon', 'Devimon', 'LadyDevimon', 'Impmon']);
+    const demi = darkLines[0];
+    const dark2 = darkLines[1];
     const renamon = findBy(['Renamon', 'Kyubimon', 'Taomon', 'Venusmon'])[0];
-    const wormmon = findBy(['Wormmon', 'Paildramon', 'Imperialdramon_FM'])[0];
-    const palmon = findBy(['Palmon', 'Togemon', 'Lilymon', 'Lotosmon'])[0];
-    const veemon = findBy(['Veemon', 'Paildramon'])[0];
+    const wormmon = findBy(['Wormmon', 'Stingmon', 'Paildramon', 'Imperialdramon_FM'])[0];
+    const palmon = findBy(['Palmon', 'Togemon', 'Pumpkinmon', 'Lotosmon'])[0];
+    const veemon = findBy(['Veemon', 'ExVeemon', 'Paildramon'])[0];
     const bondAgu = findBy(['Agumon (Bond of Bravery)'])[0];
     const bondGab = findBy(['Gabumon (Bond of Friendship)'])[0];
 
@@ -5314,54 +5758,54 @@
         title: gatomon ? `${gatomon.name} (Lv ${gatomon.lv} · ${gatomon.persName})` : 'Gatomon (Falta)',
         body: gatomon?.persName === 'Tolerant'
           ? 'Personalidade PERFEITA ✓! Não mexa — mantenha Tolerant até Angewomon (Rank 5) e DNA da Mastemon (Rank 7).'
-          : 'Ajuste no DigiFarm para Tolerant (Philanthropy) para a DNA da Mastemon.'
+          : 'Ajuste no DigiFarm para Tolerant (Philanthropy) para ganhar desconto na Angewomon e cumprir a DNA da Mastemon.'
       },
       {
         cls: demi?.persName === 'Enlightened' ? 'ok' : 'warn',
         ref: demi,
         digi: demi ? demi.name : 'DemiDevimon',
-        title: demi ? `${demi.name} (Lv ${demi.lv} · ${demi.persName})` : 'DemiDevimon',
+        title: demi ? `${demi.name} #1 (Lv ${demi.lv} · ${demi.persName})` : 'Devimon #1 (Mastemon)',
         body: demi?.persName === 'Enlightened'
-          ? (demi.name === 'DemiDevimon'
-              ? 'Personalidade PERFEITA ✓! Evolua para Devimon → LadyDevimon #1 mantendo Enlightened para a DNA da Mastemon.'
-              : `Já está em ${demi.name} (Enlightened ✓)! Mantenha Enlightened até LadyDevimon #1 para a DNA da Mastemon (com desconto!).`)
-          : 'Mantenha/ajuste para Enlightened (Wisdom) para a DNA da Mastemon.'
+          ? `Já está em ${demi.name} (Enlightened ✓)! Mantenha Enlightened até LadyDevimon #1 para desconto de Wisdom + DNA da Mastemon!`
+          : `Atualmente ${demi ? demi.persName : '—'}: ajuste no DigiFarm para Enlightened (Wisdom) p/ desconto na LadyDevimon #1 e DNA obrigatória da Mastemon.`
       },
       {
-        cls: impmon?.persName === 'Astute' ? 'ok' : 'todo',
-        ref: impmon,
-        digi: impmon ? impmon.name : 'Impmon',
-        title: impmon ? `${impmon.name} (Lv ${impmon.lv} · ${impmon.persName})` : '2ª LadyDevimon (Lilithmon)',
-        body: impmon?.persName === 'Astute'
-          ? 'Já nasceu Astute ✓! Use como sua 2ª linha de LadyDevimon → Lilithmon no Rank 7 (zero troca de personalidade!).'
-          : 'Suba uma 2ª linha de Impmon/DemiDevimon com Astute para virar Lilithmon.'
+        cls: dark2 ? (dark2.persName === 'Enlightened' ? 'ok' : 'warn') : 'todo',
+        ref: dark2,
+        digi: dark2 ? dark2.name : 'Impmon',
+        title: dark2 ? `${dark2.name} #2 (Lv ${dark2.lv} · ${dark2.persName})` : '2ª LadyDevimon (Lilithmon)',
+        body: !dark2
+          ? 'Suba uma 2ª linha de Impmon/DemiDevimon em Enlightened para virar LadyDevimon #2 → Lilithmon no Rank 7.'
+          : dark2.persName === 'Enlightened'
+            ? 'Enlightened ✓! É a Base Personality exata da LadyDevimon E da Lilithmon — ganha até -80% de desconto nas duas evoluções!'
+            : `Atualmente ${dark2.persName}: tanto LadyDevimon quanto Lilithmon têm Base Personality Enlightened (Wisdom) — trocar p/ Enlightened dá até -80% de desconto (e depois de virar Lilithmon você pode voltar p/ Astute!).`
       },
       {
-        cls: renamon?.persName === 'Overprotective' ? 'ok' : 'warn',
+        cls: renamon?.persName === 'Tolerant' ? 'ok' : 'warn',
         ref: renamon,
         digi: renamon ? renamon.name : 'Renamon',
         title: renamon ? `${renamon.name} (Lv ${renamon.lv} · ${renamon.persName})` : 'Renamon (Linha Venusmon)',
-        body: renamon?.persName === 'Overprotective'
-          ? 'Já está Overprotective (Philanthropy) ✓! Pronta para Venusmon com Great Embrace.'
-          : `Já está em Philanthropy (${renamon ? renamon.persName : '—'}) ✓! Troque só de ${renamon ? renamon.persName : 'Adoring'} → Overprotective no DigiFarm antes do Rank 7 p/ pegar Great Embrace na Venusmon.`
+        body: renamon?.persName === 'Tolerant'
+          ? 'Já está Tolerant (Base da Venusmon ✓)! Vai ganhar até -80% de desconto em Philanthropy no Rank 7 — só depois de evoluir troque p/ Overprotective (Great Embrace).'
+          : `Atualmente em ${renamon ? renamon.persName : '—'}. Base Personality da Venusmon é Tolerant (Philanthropy) — mantenha Tolerant até evoluir (p/ desconto de -80%) e depois troque p/ Overprotective (Great Embrace)!`
       },
       {
-        cls: wormmon ? (wormmon.persName === 'Daring' ? 'ok' : 'warn') : 'todo',
-        ref: wormmon,
-        digi: wormmon ? wormmon.name : 'Wormmon',
-        title: wormmon ? `${wormmon.name} (Lv ${wormmon.lv} · ${wormmon.persName} · ${wormmon.location === 'box' ? 'Box' : (wormmon.location === 'farm' ? 'DigiFarm' : 'Time')})` : 'Wormmon & Veemon (Faltam)',
-        body: !wormmon
-          ? 'Capture Wormmon + Veemon na M14 e ajuste para Daring (Valor) no DigiFarm para fazer Paildramon (Anti-Reflect) com desconto!'
-          : wormmon.persName === 'Daring'
-            ? 'Já está Daring (Valor) ✓! Pronto para fundir com Veemon (M14) em Paildramon.'
-            : `AÇÃO NO DIGIFARM: Troque de ${wormmon.persName} → Daring (Valor) para fazer Paildramon (Anti-Reflect) com desconto.`
+        cls: palmon ? (palmon.persName === 'Sly' ? 'ok' : 'warn') : 'todo',
+        ref: palmon,
+        digi: palmon ? palmon.name : 'Palmon',
+        title: palmon ? `${palmon.name} (Lv ${palmon.lv} · ${palmon.persName})` : 'Palmon (Linha Lotosmon)',
+        body: !palmon
+          ? 'Evolua Pabumon → Tanemon → Palmon (prêmio Lv 50 da Ultimate Battle 1 ou Gear Forest M18). Rota real: Palmon → Togemon → Pumpkinmon → Lotosmon!'
+          : palmon.persName === 'Sly'
+            ? 'Sly (Wisdom) é a Base Personality EXATA do Pumpkinmon (Rank 5, rota real p/ Lotosmon)! Upa Palmon → Togemon (HP 840 / DEF 410) e mantenha Sly p/ desconto no Pumpkinmon!'
+            : `Rota real p/ Lotosmon: Palmon → Togemon (HP 840, DEF 410) → Pumpkinmon (Base: Sly!) → Lotosmon (Base: Enlightened!). NÃO evolua para Lillymon!`
       },
       {
-        cls: (palmon && veemon) ? 'ok' : 'todo',
-        digi: !palmon ? 'Palmon' : (!veemon ? 'Veemon' : 'Agumon (Bond of Bravery)'),
-        title: (!palmon || !veemon) ? 'Capturas Imediatas (M13 & M14)' : 'Curingas no seu DigiFarm',
-        body: (!palmon || !veemon)
-          ? `${!palmon ? '• Capture Palmon aqui na M13 (base Lotosmon, trocar p/ Astute até Rank 5). ' : ''}${!veemon ? '• Capture Veemon na M14 (manter/trocar p/ Daring). ' : ''}${bondAgu && bondGab ? 'Dica: seus Agumon & Gabumon Bond no DigiFarm carregam qualquer Outer Dungeon difícil agora!' : ''}`
+        cls: (veemon && wormmon) ? 'ok' : 'todo',
+        digi: !veemon ? 'Veemon' : (!wormmon ? 'Wormmon' : 'Agumon (Bond of Bravery)'),
+        title: (!veemon || !wormmon) ? 'Linha Paladin Mode (DNA Paildramon)' : 'Curingas no seu DigiFarm',
+        body: (!veemon || !wormmon)
+          ? `${!veemon ? '• Veemon → ExVeemon (Zealous): de-evolua Gabumon (Black) da Box → Tsunomon → Veemon! ' : ''}${!wormmon ? '• Wormmon → Stingmon (Tolerant): via Pabumon → Motimon → Wormmon (ou de-evoluindo Tentomon). ' : ''}Fusão DNA no Rank 5: ExVeemon (Zealous) + Stingmon (Tolerant) → Paildramon!`
           : 'Você já tem todas as bases do time Endgame! Use seus Agumon/Gabumon Bond no DigiFarm para carregar Outer Dungeons difíceis.'
       }
     ];
@@ -5458,6 +5902,9 @@
         ? { key: 'cleared', badgeCls: 'ok-tag', label: 'Liberada no Save (Teatro)' }
         : { key: 'now', badgeCls: 'gold-tag', label: 'Sala DLC (Teatro)' };
     }
+    if (od.saveQuestId && doneIds.has(od.saveQuestId)) {
+      return { key: 'cleared', badgeCls: 'ok-tag', label: '✓ Registrada no Save (Teatro)' };
+    }
     if (od.seriesHint && discSeries.has(od.seriesHint)) {
       return { key: 'now', badgeCls: 'ok-tag', label: `Descoberta no Save (Series ${od.seriesHint})` };
     }
@@ -5503,6 +5950,7 @@
           <div>
             <div class="od-meta-row">
               <span class="badge ${od.cat === 'dlc' ? 'gold-tag' : (od.cat === 'survive' ? 'ok-tag' : (od.cat === 'speed' ? 'cyan-tag' : (od.cat === 'ultimate' ? 'Wisdom' : (od.cat === 'meat' ? 'Valor' : 'Philanthropy'))))}">${esc(od.catLabel)}</span>
+              ${od.eraType === 'present' ? '<span class="badge Wisdom">✦ Somente Presente</span>' : (od.eraType === 'both' ? '<span class="badge cyan-tag">⏳ Passado &amp; Presente</span>' : '')}
               <span class="badge ${st.badgeCls}">${esc(st.label)}</span>
               <span class="ap-badge" style="font-size:11px;padding:2px 8px">${esc(od.recLvLabel)}</span>
             </div>
