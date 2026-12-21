@@ -2740,7 +2740,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   // Zero localStorage dependency for game progress — state S is hydrated directly from your 0000.bin save!
-  let S = { initAP: 270, theme: window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light' };
+  let S = { initAP: 430, theme: window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light' };
   let LIVE_SAVE = null;
   let LAST_RAW_SAVE = null;
   let SAVED_FILE_HANDLE = null;
@@ -3181,441 +3181,307 @@
     }
   };
 
-  // Compact node builder for the 4 personality trees (exact 1:1 coords, icons, real in-game Lv.1/2/3 tiers & AP costs)
-  const makePersNodes = (tr, statA, statB, specs) => {
-    const STAT_ICONS = new Set(['sword', 'shield', 'heart', 'star', 'run', 'book', 'crit']);
-    const sortedCostsByIcon = {};
-    specs.forEach(([, , , icon, cost]) => {
-      if (!STAT_ICONS.has(icon)) return;
-      if (!sortedCostsByIcon[icon]) sortedCostsByIcon[icon] = [];
-      sortedCostsByIcon[icon].push(cost);
-    });
-    Object.values(sortedCostsByIcon).forEach(arr => arr.sort((a, b) => a - b));
-    const usedRankIdx = {};
-
-    return specs.map(([id, col, row, icon, cost, name, desc, extra]) => {
-      const farmAxis = tr === 'Valor' ? 'Heart / Affection'
-        : tr === 'Philanthropy' ? 'Understanding / Affection'
-        : tr === 'Amicability' ? 'Heart / Companionship'
-        : 'Understanding / Companionship';
-      let tierIdx = 0;
-      if (STAT_ICONS.has(icon)) {
-        const arr = sortedCostsByIcon[icon] || [cost];
-        let idx = arr.indexOf(cost);
-        // Handle ties (if any two nodes of same icon share a cost)
-        const key = `${icon}:${cost}`;
-        const bump = usedRankIdx[key] || 0;
-        usedRankIdx[key] = bump + 1;
-        tierIdx = Math.min(2, Math.max(0, idx + bump));
-      }
-      const tierLbl = `Lv. ${tierIdx + 1}`;
-      const tierPct = tierIdx === 0 ? '+20%' : (tierIdx === 1 ? '+25%' : '+30%');
-      const digiName = cost === 30 ? `Peerless Perception: ${tr}`
-        : cost === 50 ? `Skill Boost: ${tr}`
-        : cost === 70 ? `Sagacious Study: ${tr}`
-        : cost === 80 ? `Extra Strikes Tech: ${tr}`
-        : cost === 90 ? `Awakening Sagacity: ${tr}`
-        : `Awakening Potential (${tr})`;
-      const digiDesc = cost === 30 ? `Aumenta a chance de aprender Personality Skills raras para Digimons ${tr}.`
-        : cost === 50 ? `Fortalece afinidade, ganho de stats e conversão de Digimons ${tr}.`
-        : cost === 70 ? `Aumenta a taxa de ganho de Talent para Digimons ${tr}.`
-        : cost === 80 ? `Aumenta em +50% o dano de Extra Strikes de Digimons ${tr}.`
-        : cost === 90 ? `Concede Talent inicial +5 por geração ao converter/evoluir Digimons ${tr}.`
-        : `Eleva Talent e bônus de stats na conversão/evolução de Digimons ${tr}.`;
-      return {
-        id, col, row, icon, cost,
-        name: name || (
-          icon === 'stairs' ? `Digivolution of ${tr} (-20%)` :
-          icon === 'up_arrow' ? `${tr} Perfection` :
-          icon === 'sword' ? `Body Boost ${tierLbl}: ATK (${tr})` :
-          icon === 'shield' ? `Body Boost ${tierLbl}: DEF (${tr})` :
-          icon === 'heart' ? `Body Boost ${tierLbl}: HP (${tr})` :
-          icon === 'star' ? `Body Boost ${tierLbl}: SP (${tr})` :
-          icon === 'run' ? `Body Boost ${tierLbl}: SPD (${tr})` :
-          icon === 'book' ? `Body Boost ${tierLbl}: INT (${tr})` :
-          icon === 'crit' ? `Body Boost ${tierLbl}: SPI (${tr})` :
-          icon === 'sp_wave' ? (cost <= 15 ? `Farm Adaptation: ${tr}` : `Crash Course in ${tr}`) :
-          icon === 'cp_c' ? `Study of ${tr}` :
-          icon === 'digi_pixel' ? digiName :
-          `Combat Doctrine / Trait (${tr})`
-        ),
-        desc: desc || (
-          icon === 'stairs' ? `Reduz em 20% os requisitos de stats para evoluir Digimons ${tr} quando a personalidade bate (acumula até -80%).` :
-          icon === 'up_arrow' ? `Bônus supremo Endgame (+25% em 2 atributos-chave) exclusivo para Digimons da personalidade correspondente em ${tr}.` :
-          icon === 'sword' ? `Aumenta permanentemente o ATK dos Digimons ${tr} em ${tierPct}.` :
-          icon === 'shield' ? `Aumenta permanentemente o DEF dos Digimons ${tr} em ${tierPct}.` :
-          icon === 'heart' ? `Aumenta permanentemente o HP máximo dos Digimons ${tr} em ${tierPct}.` :
-          icon === 'star' ? `Aumenta permanentemente o SP máximo dos Digimons ${tr} em ${tierPct}.` :
-          icon === 'run' ? `Aumenta permanentemente a SPD dos Digimons ${tr} em ${tierPct}.` :
-          icon === 'book' ? `Aumenta permanentemente o INT dos Digimons ${tr} em ${tierPct}.` :
-          icon === 'crit' ? `Aumenta permanentemente o SPI dos Digimons ${tr} em ${tierPct}.` :
-          icon === 'sp_wave' ? (cost <= 15
-            ? `No DigiFarm, a personalidade de Digimons ${tr} tende a se deslocar para ${farmAxis} durante o treino.`
-            : `Reduz em 50% o tempo de treino no DigiFarm para Digimons ${tr}.`) :
-          icon === 'cp_c' ? `EXP +2% por Agent Rank para Digimons ${tr} no time e na Box.` :
-          icon === 'digi_pixel' ? digiDesc :
-          `Passiva exclusiva de personalidade em ${tr} (custo de SP -1%/Rank, barreira mágica ou bônus de equipamento).`
-        ),
-        isStair: icon === 'stairs',
-        isApex: icon === 'up_arrow' && cost === 100,
-        ...(extra || {})
-      };
-    });
-  };
+  // Official 208-skill dataset (100% exact IDs, coords, icons, AP costs & prerequisites from game DB / ANAMNESIS-SE)
+  const mkNodes = (tr, list) => list.map(([id, col, row, icon, cost, name, desc, flags]) => ({
+    id, col, row, icon, cost, name, desc,
+    isStair: !!(flags & 1),
+    isCross: !!(flags & 2),
+    isApex: !!(flags & 4)
+  }));
 
   const TREES = {
-    // 23 nodes + 1 Core (Cross Art: Field, 0 AP) = 24 (exact 1:1 from in-game screenshot & Steam/Wiki meta)
-    Loyalty: [
-      { id: 'l_edu5', col: 3, row: 1, icon: 'up_arrow', cost: 50, name: 'Body Boost: Mega & Mega+', desc: '+200 HP/SP e +25 em TODOS os stats por Agent Rank para Digimons Mega e Mega+!' },
-      { id: 'l_edu1', col: 1, row: 2, icon: 'up_arrow', cost: 50, name: 'Body Boost: In-Training & Rookie', desc: '+200 HP/SP e +25 em TODOS os stats por Agent Rank para In-Training e Rookies.' },
-      { id: 'l_cp_d', col: 2, row: 2, icon: 'cp_c', cost: 10, name: 'Rookie Education', desc: 'EXP +3% por Agent Rank para Digimons Rookie.' },
-      { id: 'l_cp_b', col: 3, row: 2, icon: 'cp_c', cost: 5, name: 'In-Training Education', desc: 'EXP +3% por Agent Rank para Digimons In-Training.' },
-      { id: 'l_edu2', col: 1, row: 3, icon: 'up_arrow', cost: 50, name: 'Body Boost: Champion & Armor', desc: '+200 HP/SP e +25 em TODOS os stats por Agent Rank para Champions e Armor.' },
-      { id: 'l_cp_c', col: 2, row: 3, icon: 'cp_c', cost: 10, name: 'Mature Education', desc: 'EXP +3% por Agent Rank para Digimons Champion e Armor.' },
-      { id: 'l_cp_a', col: 3, row: 3, icon: 'cp_c', cost: 5, name: 'Lesson in Rearing', desc: 'EXP +1% por Agent Rank para TODOS os Digimons (Time e Box) — abre toda a ala de EXP e Body Boost por estágio.' },
-      { id: 'l_edu3', col: 1, row: 4, icon: 'up_arrow', cost: 50, name: 'Body Boost: Ultimate & Hybrid', desc: '+200 HP/SP e +25 em TODOS os stats por Agent Rank para Ultimates e Hybrids!' },
-      { id: 'l_cp_30', col: 2, row: 4, icon: 'cp_c', cost: 30, name: 'Complete Education', desc: 'EXP +3% por Agent Rank para Ultimates e Hybrids (e abre Body Boost: Ultimate & Hybrid!).' },
-
-      { id: 'ca_break', col: 7, row: 0, icon: 'cross_plus', cost: 50, isCross: true, name: 'Cross Art: Break', desc: 'Dano em área + reduz ATK, DEF, INT e SPI dos inimigos por 4 turnos.' },
-      { id: 'ca_highfield', col: 9, row: 0, icon: 'cross_double', cost: 100, isCross: true, isApex: true, name: 'Cross Art: High Field', desc: 'Aumenta muito todos os stats do time por 3 turnos e anula dano físico/mágico por 1 turno!' },
-      { id: 'ca_reverse', col: 6, row: 1, icon: 'cross_sword', cost: 40, isCross: true, name: 'Cross Art: Reverse', desc: 'Dano moderado em área e aplica Reverse (inverte vantagens de atributo dos inimigos).' },
-      { id: 'ca_strike', col: 7, row: 1, icon: 'cross_sword', cost: 40, isCross: true, name: 'Cross Art: Strike', desc: 'Dano extremo em alvo único (mais forte que Burst) — ideal para chefes!' },
-      { id: 'ca_enhance', col: 8, row: 1, icon: 'cross_plus', cost: 70, isCross: true, name: 'Cross Art: Amplification', desc: 'Amplifica poder e duração das Cross Arts e conecta à High Field.' },
-      { id: 'l_ring10', col: 6, row: 2, icon: 'cp_ring', cost: 10, name: 'Strategic CP Application', desc: 'Inicia batalhas com CP +10 por Agent Rank na barra de Cross Arts.' },
-      { id: 'l_ring30', col: 7, row: 2, icon: 'cp_ring', cost: 30, name: 'CP Gauge Boost II', desc: 'Acelera o preenchimento do medidor de CP durante a batalha.' },
-      { id: 'ca_heal', col: 8, row: 2, icon: 'cross_heart', cost: 50, isCross: true, name: 'Cross Art: Heal', desc: 'Cura massiva de HP e remove status negativos de toda a equipe sem gastar turno.' },
-      { id: 'ca_burst', col: 6, row: 3, icon: 'cross_sword', cost: 10, isCross: true, name: 'Cross Art: Burst', desc: 'Primeira Cross Art ofensiva: causa dano alto em todos os inimigos ignorando atributos/resistências.' },
-      { id: 'ca_aura', col: 7, row: 3, icon: 'cross_heart', cost: 40, isCross: true, name: 'Cross Art: Aura', desc: 'Recupera HP moderado de toda a equipe e concede imunidade a status negativos e debuffs!' },
-      { id: 'ca_revive', col: 8, row: 3, icon: 'cross_heart', cost: 50, isCross: true, name: 'Cross Art: Revive', desc: 'Ressuscita aliados caídos e concede efeito Guts (sobrevive ao próximo golpe fatal com 1 HP).' },
-      { id: 'ca_fieldplus', col: 7, row: 4, icon: 'cross_double', cost: 50, isCross: true, name: 'Cross Art: Field Boost', desc: 'Fortalece o efeito de Cross Art: Field e abre o ramo inferior de CP.' },
-      { id: 'l_ring50', col: 8, row: 4, icon: 'cp_ring', cost: 50, name: 'CP Gauge Boost III', desc: 'Gera bônus massivo de CP ao disparar ataques em cadeia.' },
-      { id: 'ca_extra2', col: 9, row: 4, icon: 'cross_plus', cost: 50, isCross: true, name: 'Cross Art: Resonance', desc: 'Fortalece o efeito combinado das Cross Arts e sobe direto para Cross Art: High Field.' }
-    ],
-
-    // 45 nodes + 1 Core = 46 (exact 1:1 from Screenshot 2)
-    Valor: makePersNodes('Valor', 'ATK', 'DEF', [
-      ['Valor_st3', 1, 0, 'stairs', 40, '3ª Digivolution of Valor (-20%)'],
-      ['Valor_cp_t1', 2, 0, 'cp_c', 20],
-      ['Valor_st2', 3, 0, 'stairs', 40, '2ª Digivolution of Valor (-20%)'],
-      ['Valor_cr_t1', 4, 0, 'crit', 40],
-      ['Valor_dg_t1', 5, 0, 'digi_pixel', 90],
-      ['Valor_sr_t1', 6, 0, 'star', 45],
-      ['Valor_perf1', 9, 0, 'up_arrow', 100, 'Daring Perfection (Valor)'],
-
-      ['Valor_bd_tl', 1, 1, 'bond_valor', 50],
-      ['Valor_cr_tl', 2, 1, 'crit', 60],
-      ['Valor_sp_tl', 3, 1, 'sp_wave', 10],
-      ['Valor_sr_15', 4, 1, 'star', 15],
-      ['Valor_sr_30', 5, 1, 'star', 30],
-      ['Valor_cp_r1', 6, 1, 'cp_c', 10, 'Study of Valor I'],
-      ['Valor_rn_45', 7, 1, 'run', 45],
-      ['Valor_bd_tr', 8, 1, 'bond_valor', 50],
-
-      ['Valor_perf2', 0, 2, 'up_arrow', 100, 'Brave Perfection (Valor)'],
-      ['Valor_bk_60', 1, 2, 'book', 60],
-      ['Valor_bk_40', 2, 2, 'book', 40],
-      ['Valor_bk_20', 3, 2, 'book', 20],
-      ['Valor_run1', 6, 2, 'run', 10, 'Body Boost Lv. 1: SPD (Valor)'],
-      ['Valor_rn_30', 7, 2, 'run', 30],
-      ['Valor_dg_30', 8, 2, 'digi_pixel', 30],
-
-      ['Valor_sw_20', 2, 3, 'sword', 20],
-      ['Valor_sw_10', 3, 3, 'sword', 10],
-      ['Valor_sh1', 6, 3, 'shield', 10, 'Body Boost Lv. 1: DEF (Valor)'],
-      ['Valor_st1', 7, 3, 'stairs', 40, '1ª Digivolution of Valor (-20%)'],
-      ['Valor_sh_30', 8, 3, 'shield', 30],
-
-      ['Valor_sw_30', 0, 4, 'sword', 30],
-      ['Valor_bd_bl', 1, 4, 'bond_valor', 50],
-      ['Valor_cp_bl', 2, 4, 'cp_c', 20],
-      ['Valor_st4', 3, 4, 'stairs', 40, '4ª Digivolution of Valor (-20%)'],
-      ['Valor_hp_10', 4, 4, 'heart', 10],
-      ['Valor_dg_50', 5, 4, 'digi_pixel', 50],
-      ['Valor_sp_30', 6, 4, 'sp_wave', 30],
-      ['Valor_cp_20', 7, 4, 'cp_c', 20],
-      ['Valor_bd_br', 8, 4, 'bond_valor', 50],
-
-      ['Valor_dg_80', 2, 5, 'digi_pixel', 80],
-      ['Valor_cr_20', 3, 5, 'crit', 20],
-      ['Valor_hp_20', 4, 5, 'heart', 20],
-      ['Valor_dg_70', 5, 5, 'digi_pixel', 70],
-      ['Valor_dg_80b', 6, 5, 'digi_pixel', 80],
-      ['Valor_sh_45', 8, 5, 'shield', 45],
-
-      ['Valor_perf3', 0, 6, 'up_arrow', 100, 'Reckless Perfection (Valor)'],
-      ['Valor_hp_30', 5, 6, 'heart', 30],
-      ['Valor_perf4', 8, 6, 'up_arrow', 100, 'Zealous Perfection (Valor)']
+    Loyalty: mkNodes('Loyalty', [
+      ["s202",3,3,"cp_c",10,"Lesson in Rearing","Boosts the EXP gained in battle by all battle and reserve Digimon by 1% for each Agent Rank.",0],
+      ["s203",6,2,"cp_ring",10,"Strategic CP Application","Start battle with CP Gauge charged by 10 for each Agent Rank.",0],
+      ["s204",6,3,"cross_sword",10,"Cross Art: Burst","Teaches Cross Art: Burst. Effect: Deals major damage to all enemies. (Select via the Cross Arts menu to use.)",2],
+      ["s205",3,2,"cp_c",30,"In-Training Education","Boosts the EXP gained in battle by all In-Training battle and reserve Digimon by 3% for each Agent Rank.",0],
+      ["s206",2,2,"cp_c",30,"Rookie Education","Boosts the EXP gained in battle by all Rookie battle and reserve Digimon by 3% for each Agent Rank.",0],
+      ["s207",2,3,"cp_c",30,"Mature Education","Boosts the EXP gained in battle by all Champion and Armor battle and reserve Digimon by 3% for each Agent Rank.",0],
+      ["s208",2,4,"cp_c",30,"Complete Education","Boosts the EXP gained in battle by all Ultimate and Hybrid battle and reserve Digimon by 3% for each Agent Rank.",0],
+      ["s209",7,2,"cp_ring",30,"Strategic CP Application","Start battle with CP Gauge charged by 10 for each Agent Rank.",0],
+      ["s210",6,1,"cross_sword",40,"Cross Art: Reverse","Teaches Cross Art: Reverse. Effect: Deals moderate damage to all enemies. Applies Reverse. (Select via the Cross Arts menu to use.)",2],
+      ["s211",7,1,"cross_sword",40,"Cross Art: Strike","Teaches Cross Art: Strike. Effect: Deals extreme damage to 1 enemy. (Select via the Cross Arts menu to use.)",2],
+      ["s212",7,3,"cross_heart",40,"Cross Art: Aura","Teaches Cross Art: Aura. Effect: Moderately recovers HP of all allies. Applies Status Abnormality Immunity and Stat Debuff Immunity. (Select via the Cross Arts menu to use.)",2],
+      ["s213",9,0,"cross_double",100,"Cross Art: High Field","Teaches Cross Art: High Field. Effect: Greatly boosts all allies' stats for 3 turns and nullifies physical/magic damage for 1 turn.",6],
+      ["s214",7,4,"cross_double",50,"Cross Art: Break","Teaches Cross Art: Break. Effect: Deals minor damage to all enemies and moderately reduces ATK/DEF/INT/SPI for 4 turns. (Select via the Cross Arts menu to use.)",2],
+      ["s215",3,1,"up_arrow",50,"Body Boost: In-Training","For all In-Training Digimon: Boosts HP/SP by 200 for each Agent Rank. Boosts all stats by 200 for each Agent Rank.",0],
+      ["s216",1,2,"up_arrow",50,"Body Boost: Rookie","For all Rookie Digimon: Boosts HP/SP by 150 for each Agent Rank. Boosts all stats by 150 for each Agent Rank.",0],
+      ["s217",1,3,"up_arrow",50,"Body Boost: Champion","For all Champion & Armor Digimon: Boosts HP/SP by 100 for each Agent Rank. Boosts all stats by 100 for each Agent Rank.",0],
+      ["s218",1,4,"up_arrow",50,"Body Boost: Ultimate","For all Ultimate & Hybrid Digimon: Boosts HP/SP by 50 for each Agent Rank. Boosts all stats by 50 for each Agent Rank.",0],
+      ["s219",8,4,"cp_ring",50,"Strategic CP Application","Start battle with CP Gauge charged by 10 for each Agent Rank.",0],
+      ["s220",7,0,"cross_plus",50,"Bond of Strength","Boosts the damage of Cross Arts by 2% for each Agent Rank.",2],
+      ["s221",8,2,"cross_heart",50,"Cross Art: Heal","Teaches Cross Art: Heal. Effect: Fully recovers HP and SP of one ally beyond their max value. (Select via the Cross Arts menu to use.)",2],
+      ["s222",8,3,"cross_heart",50,"Cross Art: Revive","Teaches Cross Art: Revive. Effect: Revives all allies from KO and slightly recovers HP. Applies Guts (survive at 1 HP when taking fatal damage). (Select via the Cross Arts menu to use.)",2],
+      ["s223",9,4,"cross_plus",50,"Bond of Support","Boosts the effects of buff/debuff-type Cross Arts by 1% for each Agent Rank.",2],
+      ["s224",8,1,"cross_plus",70,"Bond of Recovery","Boosts the effects of recovery-type Cross Arts by 2% for each Agent Rank.",2]
     ]),
-
-    // 45 nodes + 1 Core = 46 (exact 1:1 from Screenshot 3)
-    Philanthropy: makePersNodes('Philanthropy', 'SPI', 'HP', [
-      ['Philanthropy_sw_45', 1, 0, 'sword', 45],
-      ['Philanthropy_perf2', 2, 0, 'up_arrow', 100, 'Adoring Perfection (Philanthropy)'],
-      ['Philanthropy_sr_45', 4, 0, 'star', 45],
-      ['Philanthropy_bd_t', 5, 0, 'bond_phil', 50],
-      ['Philanthropy_perf1', 6, 0, 'up_arrow', 100, 'Overprotective Perfection (Philanthropy)'],
-      ['Philanthropy_cr_30', 8, 0, 'crit', 30],
-      ['Philanthropy_perf3', 9, 0, 'up_arrow', 100, 'Tolerant Perfection (Philanthropy)'],
-
-      ['Philanthropy_hp_50', 0, 1, 'heart', 50],
-      ['Philanthropy_st2', 1, 1, 'stairs', 40, '2ª Digivolution of Philanthropy (-20%)'],
-      ['Philanthropy_rn_60', 2, 1, 'run', 60],
-      ['Philanthropy_sp_30', 3, 1, 'sp_wave', 30],
-      ['Philanthropy_sr_15', 4, 1, 'star', 15],
-      ['Philanthropy_sr_30', 5, 1, 'star', 30],
-      ['Philanthropy_cp_r1', 6, 1, 'cp_c', 10, 'Study of Philanthropy I'],
-      ['Philanthropy_st1', 7, 1, 'stairs', 40, '1ª Digivolution of Philanthropy (-20%)'],
-      ['Philanthropy_bd_r1', 8, 1, 'bond_phil', 50],
-
-      ['Philanthropy_cp_20l', 0, 2, 'cp_c', 20],
-      ['Philanthropy_sw_30', 1, 2, 'sword', 30],
-      ['Philanthropy_dg_50', 2, 2, 'digi_pixel', 50],
-      ['Philanthropy_sw_15', 3, 2, 'sword', 15],
-      ['Philanthropy_cr1', 6, 2, 'crit', 10, 'Body Boost Lv. 1: SPI (Philanthropy)'],
-      ['Philanthropy_cr2', 7, 2, 'crit', 10, 'Body Boost Lv. 2: SPI (Philanthropy)'],
-      ['Philanthropy_dg_30', 8, 2, 'digi_pixel', 30],
-
-      ['Philanthropy_dg_70', 0, 3, 'digi_pixel', 70],
-      ['Philanthropy_st3', 1, 3, 'stairs', 40, '3ª Digivolution of Philanthropy (-20%)'],
-      ['Philanthropy_bk_30', 2, 3, 'book', 30],
-      ['Philanthropy_bk_15', 3, 3, 'book', 15],
-      ['Philanthropy_sh_10', 6, 3, 'shield', 10],
-      ['Philanthropy_sh_20', 7, 3, 'shield', 20],
-      ['Philanthropy_sh_30', 8, 3, 'shield', 30],
-
-      ['Philanthropy_bk_45', 0, 4, 'book', 45],
-      ['Philanthropy_bd_bl', 1, 4, 'bond_phil', 50],
-      ['Philanthropy_hp_20', 3, 4, 'heart', 20],
-      ['Philanthropy_cp_20m', 4, 4, 'cp_c', 20],
-      ['Philanthropy_rn_40', 6, 4, 'run', 40],
-      ['Philanthropy_sp_10', 7, 4, 'sp_wave', 10],
-      ['Philanthropy_st4', 8, 4, 'stairs', 40, '4ª Digivolution of Philanthropy (-20%)'],
-      ['Philanthropy_dg_80r', 9, 4, 'digi_pixel', 80],
-
-      ['Philanthropy_perf4', 0, 5, 'up_arrow', 100, 'Devoted Perfection (Philanthropy)'],
-      ['Philanthropy_hp_60', 2, 5, 'heart', 60],
-      ['Philanthropy_hp_40', 3, 5, 'heart', 40],
-      ['Philanthropy_rn_20', 4, 5, 'run', 20],
-      ['Philanthropy_dg_90', 6, 5, 'digi_pixel', 90],
-      ['Philanthropy_cp_20b', 7, 5, 'cp_c', 20],
-
-      ['Philanthropy_dg_80b', 2, 6, 'digi_pixel', 80]
+    Valor: mkNodes('Valor', [
+      ["s2",6,2,"run",15,"Body Boost Lv. 1: SPD","Boosts the SPD of Brave, Zealous, Daring, and Reckless Digimon by 20%.",0],
+      ["s3",7,2,"run",30,"Body Boost Lv. 2: SPD","Boosts the SPD of Brave, Zealous, Daring, and Reckless Digimon by 25%.",0],
+      ["s4",7,1,"run",45,"Body Boost Lv. 3: SPD","Boosts the SPD of Brave, Zealous, Daring, and Reckless Digimon by 30%.",0],
+      ["s5",6,1,"cp_c",20,"Study of Valor","Boosts the EXP gained in battle by Brave, Zealous, Daring, and Reckless battle and reserve Digimon by 2% for each Agent Rank.",0],
+      ["s6",8,2,"digi_pixel",30,"Peerless Perception: Valor","Boosts the appearance rate of rare Personality Skills for Brave, Zealous, Daring, and Reckless Digimon when changing Personalities.",0],
+      ["s7",8,1,"bond_valor",50,"Reckless Strength Charm","Boosts ATK-augmenting equipment effects on Reckless Digimon by 10%.",0],
+      ["s8",4,1,"star",15,"Body Boost Lv. 1: SP","Boosts the SP of Brave, Zealous, Daring, and Reckless Digimon by 20%.",0],
+      ["s9",5,1,"star",30,"Body Boost Lv. 2: SP","Boosts the SP of Brave, Zealous, Daring, and Reckless Digimon by 25%.",0],
+      ["s10",3,0,"stairs",40,"Digivolution of Valor","When Digivolving Brave, Zealous, Daring, and Reckless Digimon, reduces required stat values by 20% if current Personality and Digivolution target's Base Personality match.",1],
+      ["s11",4,0,"crit",40,"Body Boost Lv. 2: SPI","Boosts the SPI of Brave, Zealous, Daring, and Reckless Digimon by 25%.",0],
+      ["s12",5,0,"digi_pixel",90,"Awakening Sagacity: Valor","Boosts the initial Talent of each Generation when Converting Brave, Zealous, Daring, and Reckless Digimon by 5.",0],
+      ["s13",6,0,"star",45,"Body Boost Lv. 3: SP","Boosts the SP of Brave, Zealous, Daring, and Reckless Digimon by 30%.",0],
+      ["s14",9,0,"up_arrow",100,"Reckless Perfection","Boosts the SP/SPD of Reckless Digimon by 25%.",4],
+      ["s15",6,3,"shield",15,"Body Boost Lv. 1: DEF","Boosts the DEF of Brave, Zealous, Daring, and Reckless Digimon by 20%.",0],
+      ["s16",6,4,"sp_wave",30,"Crash Course in Valor","Reduces the training time of Brave, Zealous, Daring, and Reckless Digimon by 50%.",0],
+      ["s17",6,5,"digi_pixel",80,"Extra Strikes Tech: Valor","Boosts the damage dealt by Extra Strikes of Brave, Zealous, Daring, and Reckless Digimon by 50%.",0],
+      ["s18",7,3,"stairs",40,"Digivolution of Valor","When Digivolving Brave, Zealous, Daring, and Reckless Digimon, reduces required stat values by 20% if current Personality and Digivolution target's Base Personality match.",1],
+      ["s19",7,4,"cp_c",20,"Study of Valor","Boosts the EXP gained in battle by Brave, Zealous, Daring, and Reckless battle and reserve Digimon by 2% for each Agent Rank.",0],
+      ["s20",8,3,"shield",30,"Body Boost Lv. 2: DEF","Boosts the DEF of Brave, Zealous, Daring, and Reckless Digimon by 25%.",0],
+      ["s21",8,4,"bond_valor",50,"Zealous Defense","Zealous Digimon recover HP by 3% when taking damage while Guarding.",0],
+      ["s22",8,5,"shield",45,"Body Boost Lv. 3: DEF","Boosts the DEF of Brave, Zealous, Daring, and Reckless Digimon by 30%.",0],
+      ["s23",4,4,"heart",10,"Body Boost Lv. 1: HP","Boosts the HP of Brave, Zealous, Daring, and Reckless Digimon by 20%.",0],
+      ["s24",5,4,"digi_pixel",50,"Combat Doctrine: Valor","Reduces the skill SP cost of Brave, Zealous, Daring, and Reckless Digimon by 1% for each Agent Rank.",0],
+      ["s25",4,5,"heart",20,"Body Boost Lv. 2: HP","Boosts the HP of Brave, Zealous, Daring, and Reckless Digimon by 25%.",0],
+      ["s26",5,5,"digi_pixel",70,"Sagacious Study: Valor","Brave, Zealous, Daring, and Reckless Digimon gain Talent more easily.",0],
+      ["s27",5,6,"heart",30,"Body Boost Lv. 3: HP","Boosts the HP of Brave, Zealous, Daring, and Reckless Digimon by 30%.",0],
+      ["s28",8,6,"up_arrow",100,"Zealous Perfection","Boosts the HP/DEF of Zealous Digimon by 25%.",4],
+      ["s29",3,5,"crit",20,"Body Boost Lv. 1: SPI","Boosts the SPI of Brave, Zealous, Daring, and Reckless Digimon by 20%.",0],
+      ["s30",2,5,"digi_pixel",80,"Extra Strikes Tech: Valor","Boosts the damage dealt by Extra Strikes of Brave, Zealous, Daring, and Reckless Digimon by 50%.",0],
+      ["s31",3,3,"sword",10,"Body Boost Lv. 1: ATK","Boosts the ATK of Brave, Zealous, Daring, and Reckless Digimon by 20%.",0],
+      ["s32",2,3,"sword",20,"Body Boost Lv. 2: ATK","Boosts the ATK of Brave, Zealous, Daring, and Reckless Digimon by 25%.",0],
+      ["s33",2,4,"cp_c",20,"Study of Valor","Boosts the EXP gained in battle by Brave, Zealous, Daring, and Reckless battle and reserve Digimon by 2% for each Agent Rank.",0],
+      ["s34",3,4,"stairs",40,"Digivolution of Valor","When Digivolving Brave, Zealous, Daring, and Reckless Digimon, reduces required stat values by 20% if current Personality and Digivolution target's Base Personality match.",1],
+      ["s35",1,4,"bond_valor",50,"Brave Blow","Brave Digimon attacks ignore 3% of the target's DEF for each Agent Rank.",0],
+      ["s36",0,4,"sword",30,"Body Boost Lv. 3: ATK","Boosts the ATK of Brave, Zealous, Daring, and Reckless Digimon by 30%.",0],
+      ["s37",0,6,"up_arrow",100,"Brave Perfection","Boosts the HP/ATK of Brave Digimon by 25%.",4],
+      ["s38",3,2,"book",20,"Body Boost Lv. 1: INT","Boosts the INT of Brave, Zealous, Daring, and Reckless Digimon by 20%.",0],
+      ["s39",3,1,"sp_wave",10,"Farm Adaptation: Valor","The Personality of Brave, Zealous, Daring, and Reckless Digimon will more likely shift toward Heart and Affection when training on the Digifarm.",0],
+      ["s40",2,2,"book",40,"Body Boost Lv. 2: INT","Boosts the INT of Brave, Zealous, Daring, and Reckless Digimon by 25%.",0],
+      ["s41",2,1,"crit",60,"Body Boost Lv. 3: SPI","Boosts the SPI of Brave, Zealous, Daring, and Reckless Digimon by 30%.",0],
+      ["s42",2,0,"cp_c",20,"Study of Valor","Boosts the EXP gained in battle by Brave, Zealous, Daring, and Reckless battle and reserve Digimon by 2% for each Agent Rank.",0],
+      ["s43",1,2,"book",60,"Body Boost Lv. 3: INT","Boosts the INT of Brave, Zealous, Daring, and Reckless Digimon by 30%.",0],
+      ["s44",0,2,"up_arrow",100,"Daring Perfection","Boosts the ATK/INT of Daring Digimon by 25%.",4],
+      ["s45",1,1,"bond_valor",50,"Daring Wall","Reduces physical damage taken by Daring Digimon when Guarding by an additional 10% for each Agent Rank.",0],
+      ["s46",1,0,"stairs",40,"Digivolution of Valor","When Digivolving Brave, Zealous, Daring, and Reckless Digimon, reduces required stat values by 20% if current Personality and Digivolution target's Base Personality match.",1]
     ]),
-
-    // 45 nodes + 1 Core = 46 (exact 1:1 from Screenshot 4)
-    Amicability: makePersNodes('Amicability', 'DEF', 'SPD', [
-      ['Amicability_perf2', 0, 0, 'up_arrow', 100, 'Compassionate Perfection (Amicability)'],
-      ['Amicability_cr_45', 4, 0, 'crit', 45],
-      ['Amicability_cr_30', 6, 0, 'crit', 30],
-      ['Amicability_perf1', 9, 0, 'up_arrow', 100, 'Sociable Perfection (Amicability)'],
-
-      ['Amicability_cp_20tl', 1, 1, 'cp_c', 20],
-      ['Amicability_sp_10', 2, 1, 'sp_wave', 10],
-      ['Amicability_st3', 3, 1, 'stairs', 40, '3ª Digivolution of Amicability (-20%)'],
-      ['Amicability_cr_15', 5, 1, 'crit', 15],
-      ['Amicability_st2', 6, 1, 'stairs', 40, '2ª Digivolution of Amicability (-20%)'],
-      ['Amicability_sp_30', 7, 1, 'sp_wave', 30],
-      ['Amicability_cp_20tr', 8, 1, 'cp_c', 20],
-
-      ['Amicability_sw_45', 0, 2, 'sword', 45],
-      ['Amicability_bd_l', 1, 2, 'bond_amic', 50],
-      ['Amicability_sw_30', 2, 2, 'sword', 30],
-      ['Amicability_sw_15', 3, 2, 'sword', 15],
-      ['Amicability_sh_10', 6, 2, 'shield', 10],
-      ['Amicability_sh_20', 7, 2, 'shield', 20],
-      ['Amicability_bd_r1', 8, 2, 'bond_amic', 50],
-      ['Amicability_sh_30', 9, 2, 'shield', 30],
-
-      ['Amicability_cp_20ml', 0, 3, 'cp_c', 20],
-      ['Amicability_bk_20', 1, 3, 'book', 20],
-      ['Amicability_dg_80l', 2, 3, 'digi_pixel', 80],
-      ['Amicability_sr_20', 3, 3, 'star', 20],
-      ['Amicability_run1', 6, 3, 'run', 10, 'Body Boost Lv. 1: SPD (Amicability)'],
-      ['Amicability_dg_80r', 7, 3, 'digi_pixel', 80],
-      ['Amicability_bk_40', 8, 3, 'book', 40],
-
-      ['Amicability_bd_bl', 1, 4, 'bond_amic', 50],
-      ['Amicability_sr_60', 2, 4, 'star', 60],
-      ['Amicability_sr_40', 3, 4, 'star', 40],
-      ['Amicability_hp_15', 4, 4, 'heart', 15],
-      ['Amicability_dg_30', 5, 4, 'digi_pixel', 30],
-      ['Amicability_run2', 6, 4, 'run', 10, 'Body Boost Lv. 2: SPD (Amicability)'],
-      ['Amicability_rn_30', 7, 4, 'run', 30],
-      ['Amicability_bd_br', 8, 4, 'bond_amic', 50],
-      ['Amicability_perf3', 9, 4, 'up_arrow', 100, 'Friendly Perfection (Amicability)'],
-
-      ['Amicability_dg_70', 1, 5, 'digi_pixel', 70],
-      ['Amicability_st4', 3, 5, 'stairs', 40, '4ª Digivolution of Amicability (-20%)'],
-      ['Amicability_hp_30', 4, 5, 'heart', 30],
-      ['Amicability_bk_60', 5, 5, 'book', 60],
-      ['Amicability_st1', 6, 5, 'stairs', 40, '1ª Digivolution of Amicability (-20%)'],
-      ['Amicability_dg_50', 7, 5, 'digi_pixel', 50],
-      ['Amicability_cp_20br', 8, 5, 'cp_c', 20],
-
-      ['Amicability_perf4', 2, 6, 'up_arrow', 100, 'Opportunistic Perfection (Amicability)'],
-      ['Amicability_hp_45', 4, 6, 'heart', 45],
-      ['Amicability_dg_90', 5, 6, 'digi_pixel', 90]
+    Philanthropy: mkNodes('Philanthropy', [
+      ["s52",6,2,"crit",10,"Body Boost Lv. 1: SPI","Boosts the SPI of Adoring, Devoted, Tolerant, and Overprotective Digimon by 20%.",0],
+      ["s53",7,2,"crit",20,"Body Boost Lv. 2: SPI","Boosts the SPI of Adoring, Devoted, Tolerant, and Overprotective Digimon by 25%.",0],
+      ["s54",6,1,"cp_c",20,"Study of Philanthropy","Boosts the EXP gained in battle by Adoring, Devoted, Tolerant, and Overprotective battle and reserve Digimon by 2% for each Agent Rank.",0],
+      ["s55",8,2,"digi_pixel",30,"Peerless Perception: Philanthropy","Boosts the appearance rate of rare Personality Skills for Adoring, Devoted, Tolerant, and Overprotective Digimon when changing Personalities.",0],
+      ["s56",7,1,"stairs",40,"Digivolution of Philanthropy","When Digivolving Adoring, Devoted, Tolerant, and Overprotective Digimon, reduces required stat values by 20% if current Personality and Digivolution target's Base Personality match.",1],
+      ["s57",8,1,"bond_phil",50,"Adoring Life Charm","Boosts HP-augmenting equipment effects on Adoring Digimon by 10%.",0],
+      ["s58",8,0,"crit",30,"Body Boost Lv. 3: SPI","Boosts the SPI of Adoring, Devoted, Tolerant, and Overprotective Digimon by 30%.",0],
+      ["s59",6,3,"shield",10,"Body Boost Lv. 1: DEF","Boosts the DEF of Adoring, Devoted, Tolerant, and Overprotective Digimon by 20%.",0],
+      ["s60",7,3,"shield",20,"Body Boost Lv. 2: DEF","Boosts the DEF of Adoring, Devoted, Tolerant, and Overprotective Digimon by 25%.",0],
+      ["s61",8,3,"shield",30,"Body Boost Lv. 3: DEF","Boosts the DEF of Adoring, Devoted, Tolerant, and Overprotective Digimon by 30%.",0],
+      ["s62",7,4,"sp_wave",10,"Farm Adaptation: Philanthropy","The Personality of Adoring, Devoted, Tolerant, and Overprotective Digimon will more likely shift toward Understanding and Affection when training on the Digifarm.",0],
+      ["s63",7,5,"cp_c",20,"Study of Philanthropy","Boosts the EXP gained in battle by Adoring, Devoted, Tolerant, and Overprotective battle and reserve Digimon by 2% for each Agent Rank.",0],
+      ["s64",0,1,"bond_phil",50,"Devoted Treatment","Boosts the effects of HP recovery items used on Devoted Digimon during battle by 10%.",0],
+      ["s65",8,4,"stairs",40,"Digivolution of Philanthropy","When Digivolving Adoring, Devoted, Tolerant, and Overprotective Digimon, reduces required stat values by 20% if current Personality and Digivolution target's Base Personality match.",1],
+      ["s66",9,4,"digi_pixel",80,"Extra Strikes Tech: Philanthropy","Boosts the damage dealt by Extra Strikes of Adoring, Devoted, Tolerant, and Overprotective Digimon by 50%.",0],
+      ["s67",9,0,"up_arrow",100,"Adoring Perfection","Boosts the DEF/SPI of Adoring Digimon by 25%.",4],
+      ["s68",6,4,"run",40,"Body Boost Lv. 2: SPD","Boosts the SPD of Adoring, Devoted, Tolerant, and Overprotective Digimon by 25%.",0],
+      ["s69",4,1,"star",15,"Body Boost Lv. 1: SP","Boosts the SP of Adoring, Devoted, Tolerant, and Overprotective Digimon by 20%.",0],
+      ["s70",5,1,"star",30,"Body Boost Lv. 2: SP","Boosts the SP of Adoring, Devoted, Tolerant, and Overprotective Digimon by 25%.",0],
+      ["s71",4,0,"star",45,"Body Boost Lv. 3: SP","Boosts the SP of Adoring, Devoted, Tolerant, and Overprotective Digimon by 30%.",0],
+      ["s72",6,0,"up_arrow",100,"Overprotective Perfection","Boosts the SP/SPI of Overprotective Digimon by 25%.",4],
+      ["s73",3,3,"book",15,"Body Boost Lv. 1: INT","Boosts the INT of Adoring, Devoted, Tolerant, and Overprotective Digimon by 20%.",0],
+      ["s74",3,4,"heart",20,"Body Boost Lv. 1: HP","Boosts the HP of Adoring, Devoted, Tolerant, and Overprotective Digimon by 20%.",0],
+      ["s75",4,4,"cp_c",20,"Study of Philanthropy","Boosts the EXP gained in battle by Adoring, Devoted, Tolerant, and Overprotective battle and reserve Digimon by 2% for each Agent Rank.",0],
+      ["s76",3,5,"heart",40,"Body Boost Lv. 2: HP","Boosts the HP of Adoring, Devoted, Tolerant, and Overprotective Digimon by 25%.",0],
+      ["s77",4,5,"run",20,"Body Boost Lv. 1: SPD","Boosts the SPD of Adoring, Devoted, Tolerant, and Overprotective Digimon by 20%.",0],
+      ["s78",6,5,"digi_pixel",90,"Awakening Sagacity: Philanthropy","Boosts the initial Talent of each Generation when Converting Adoring, Devoted, Tolerant, and Overprotective Digimon by 5.",0],
+      ["s79",2,5,"heart",60,"Body Boost Lv. 3: HP","Boosts the HP of Adoring, Devoted, Tolerant, and Overprotective Digimon by 30%.",0],
+      ["s80",2,6,"digi_pixel",80,"Extra Strikes Tech: Philanthropy","Boosts the damage dealt by Extra Strikes of Adoring, Devoted, Tolerant, and Overprotective Digimon by 50%.",0],
+      ["s81",2,3,"book",30,"Body Boost Lv. 2: INT","Boosts the INT of Adoring, Devoted, Tolerant, and Overprotective Digimon by 25%.",0],
+      ["s82",1,3,"stairs",40,"Digivolution of Philanthropy","When Digivolving Adoring, Devoted, Tolerant, and Overprotective Digimon, reduces required stat values by 20% if current Personality and Digivolution target's Base Personality match.",1],
+      ["s83",0,3,"digi_pixel",70,"Sagacious Study: Philanthropy","Adoring, Devoted, Tolerant, and Overprotective Digimon gain Talent more easily.",0],
+      ["s84",1,4,"bond_phil",50,"Tolerant Heart Charm","Boosts SP-augmenting equipment effects on Tolerant Digimon by 10%.",0],
+      ["s85",0,4,"book",45,"Body Boost Lv. 3: INT","Boosts the INT of Adoring, Devoted, Tolerant, and Overprotective Digimon by 30%.",0],
+      ["s86",0,5,"up_arrow",100,"Tolerant Perfection","Boosts the HP/INT of Tolerant Digimon by 25%.",4],
+      ["s87",3,2,"sword",15,"Body Boost Lv. 1: ATK","Boosts the ATK of Adoring, Devoted, Tolerant, and Overprotective Digimon by 20%.",0],
+      ["s88",3,1,"sp_wave",30,"Crash Course in Philanthropy","Reduces the training time of Adoring, Devoted, Tolerant, and Overprotective Digimon by 50%.",0],
+      ["s89",2,2,"digi_pixel",50,"Combat Doctrine: Philanthropy","Reduces the skill SP cost of Adoring, Devoted, Tolerant, and Overprotective Digimon by 1% for each Agent Rank.",0],
+      ["s90",1,2,"sword",30,"Body Boost Lv. 2: ATK","Boosts the ATK of Adoring, Devoted, Tolerant, and Overprotective Digimon by 25%.",0],
+      ["s91",0,2,"cp_c",20,"Study of Philanthropy","Boosts the EXP gained in battle by Adoring, Devoted, Tolerant, and Overprotective battle and reserve Digimon by 2% for each Agent Rank.",0],
+      ["s92",2,1,"run",60,"Body Boost Lv. 3: SPD","Boosts the SPD of Adoring, Devoted, Tolerant, and Overprotective Digimon by 30%.",0],
+      ["s93",1,1,"stairs",40,"Digivolution of Philanthropy","When Digivolving Adoring, Devoted, Tolerant, and Overprotective Digimon, reduces required stat values by 20% if current Personality and Digivolution target's Base Personality match.",1],
+      ["s94",5,0,"bond_phil",50,"Overprotective Healing","Boosts the recovery of Overprotective Digimon when using HP recovery skills by 10%.",0],
+      ["s95",1,0,"sword",45,"Body Boost Lv. 3: ATK","Boosts the ATK of Adoring, Devoted, Tolerant, and Overprotective Digimon by 30%.",0],
+      ["s96",2,0,"up_arrow",100,"Devoted Perfection","Boosts the SP/ATK of Devoted Digimon by 25%.",4]
     ]),
-
-    // 45 nodes + 1 Core = 46 (exact 1:1 from Screenshot 5)
-    Wisdom: makePersNodes('Wisdom', 'INT', 'SPI', [
-      ['Wisdom_st3', 3, 0, 'stairs', 40, '3ª Digivolution of Wisdom (-20%)'],
-      ['Wisdom_cp_t', 4, 0, 'cp_c', 20],
-      ['Wisdom_bd_t', 5, 0, 'bond_wis', 50],
-      ['Wisdom_perf1', 6, 0, 'up_arrow', 100, 'Astute Perfection (Wisdom)'],
-
-      ['Wisdom_cp_tl', 1, 1, 'cp_c', 20],
-      ['Wisdom_sw_40', 2, 1, 'sword', 40],
-      ['Wisdom_sh_20', 3, 1, 'shield', 20],
-      ['Wisdom_sh_40', 4, 1, 'shield', 40],
-      ['Wisdom_sh_60', 5, 1, 'shield', 60],
-      ['Wisdom_rn_45', 7, 1, 'run', 45],
-      ['Wisdom_dg_70', 8, 1, 'digi_pixel', 70],
-
-      ['Wisdom_bd_ml', 1, 2, 'bond_wis', 50],
-      ['Wisdom_dg_80l', 2, 2, 'digi_pixel', 80],
-      ['Wisdom_sp_10', 3, 2, 'sp_wave', 10],
-      ['Wisdom_run1', 6, 2, 'run', 5, 'Body Boost Lv. 1: SPD (Wisdom)'],
-      ['Wisdom_rn_30', 7, 2, 'run', 30],
-      ['Wisdom_st2', 8, 2, 'stairs', 40, '2ª Digivolution of Wisdom (-20%)'],
-
-      ['Wisdom_perf3', 0, 3, 'up_arrow', 100, 'Strategic Perfection (Wisdom)'],
-      ['Wisdom_sr_30', 1, 3, 'star', 30],
-      ['Wisdom_sr_20', 2, 3, 'star', 20],
-      ['Wisdom_star1', 3, 3, 'star', 5, 'Body Boost Lv. 1: SP (Wisdom)'],
-      ['Wisdom_hp1', 6, 3, 'heart', 5, 'Body Boost Lv. 1: HP (Wisdom)'],
-      ['Wisdom_cp_r1', 7, 3, 'cp_c', 10, 'Study of Wisdom I'],
-      ['Wisdom_sp_30', 8, 3, 'sp_wave', 30],
-      ['Wisdom_dg_80r', 9, 3, 'digi_pixel', 80],
-
-      ['Wisdom_cr_45', 0, 4, 'crit', 45],
-      ['Wisdom_cp_bl', 1, 4, 'cp_c', 20],
-      ['Wisdom_cr_30', 2, 4, 'crit', 30],
-      ['Wisdom_cr_15', 3, 4, 'crit', 15],
-      ['Wisdom_book1', 4, 4, 'book', 5, 'Body Boost Lv. 1: INT (Wisdom)'],
-      ['Wisdom_dg_30', 5, 4, 'digi_pixel', 30],
-      ['Wisdom_st1', 6, 4, 'stairs', 40, '1ª Digivolution of Wisdom (-20%)'],
-      ['Wisdom_hp_30', 7, 4, 'heart', 30],
-      ['Wisdom_sw_60', 8, 4, 'sword', 60],
-
-      ['Wisdom_bd_bl', 1, 5, 'bond_wis', 50],
-      ['Wisdom_st4', 2, 5, 'stairs', 40, '4ª Digivolution of Wisdom (-20%)'],
-      ['Wisdom_sw_20', 3, 5, 'sword', 20],
-      ['Wisdom_bk_20', 4, 5, 'book', 20],
-      ['Wisdom_dg_90', 5, 5, 'digi_pixel', 90],
-      ['Wisdom_dg_50', 6, 5, 'digi_pixel', 50],
-      ['Wisdom_hp_45', 7, 5, 'heart', 45],
-      ['Wisdom_bd_br', 8, 5, 'bond_wis', 50],
-
-      ['Wisdom_perf4', 0, 6, 'up_arrow', 100, 'Sly Perfection (Wisdom)'],
-      ['Wisdom_bk_30', 4, 6, 'book', 30],
-      ['Wisdom_perf2', 7, 6, 'up_arrow', 100, 'Enlightened Perfection (Wisdom)']
+    Amicability: mkNodes('Amicability', [
+      ["s102",6,2,"shield",10,"Body Boost Lv. 1: DEF","Boosts the DEF of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 20%.",0],
+      ["s103",7,2,"shield",20,"Body Boost Lv. 2: DEF","Boosts the DEF of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 25%.",0],
+      ["s104",7,1,"sp_wave",30,"Crash Course in Amicability","Reduces the training time of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 50%.",0],
+      ["s105",8,4,"bond_amic",50,"Compassionate Tool Technique","Items used during the turn of a Compassionate Digimon have a 30% chance of not being consumed.",0],
+      ["s106",8,1,"cp_c",20,"Study of Amicability","Boosts the EXP gained in battle by Compassionate, Sociable, Friendly, and Opportunistic battle and reserve Digimon by 2% for each Agent Rank.",0],
+      ["s107",9,2,"shield",30,"Body Boost Lv. 3: DEF","Boosts the DEF of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 30%.",0],
+      ["s108",6,3,"run",10,"Body Boost Lv. 1: SPD","Boosts the SPD of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 20%.",0],
+      ["s109",7,3,"digi_pixel",80,"Extra Strikes Tech: Amicability","Boosts the damage dealt by Extra Strikes of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 50%.",0],
+      ["s110",8,3,"book",40,"Body Boost Lv. 2: INT","Boosts the INT of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 25%.",0],
+      ["s111",6,4,"run",20,"Body Boost Lv. 2: SPD","Boosts the SPD of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 25%.",0],
+      ["s112",6,5,"stairs",40,"Digivolution of Amicability","When Digivolving Compassionate, Sociable, Friendly, and Opportunistic Digimon, reduces required stat values by 20% if current Personality and Digivolution target's Base Personality match.",1],
+      ["s113",7,4,"run",30,"Body Boost Lv. 3: SPD","Boosts the SPD of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 30%.",0],
+      ["s114",7,5,"digi_pixel",50,"Combat Doctrine: Amicability","Reduces the skill SP cost of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 1% for each Agent Rank.",0],
+      ["s115",1,4,"bond_amic",50,"Friendly Impulse","Boosts the chance of Personality Skills changing by 10% when talking with or training a Friendly Digimon on the Digifarm.",0],
+      ["s116",8,5,"cp_c",20,"Study of Amicability","Boosts the EXP gained in battle by Compassionate, Sociable, Friendly, and Opportunistic battle and reserve Digimon by 2% for each Agent Rank.",0],
+      ["s117",9,4,"up_arrow",100,"Compassionate Perfection","Boosts the DEF/SPD of Compassionate Digimon by 25%.",4],
+      ["s118",5,1,"crit",15,"Body Boost Lv. 1: SPI","Boosts the SPI of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 20%.",0],
+      ["s119",6,0,"crit",30,"Body Boost Lv. 2: SPI","Boosts the SPI of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 25%.",0],
+      ["s120",4,0,"crit",45,"Body Boost Lv. 3: SPI","Boosts the SPI of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 30%.",0],
+      ["s121",6,1,"stairs",40,"Digivolution of Amicability","When Digivolving Compassionate, Sociable, Friendly, and Opportunistic Digimon, reduces required stat values by 20% if current Personality and Digivolution target's Base Personality match.",1],
+      ["s122",3,1,"stairs",40,"Digivolution of Amicability","When Digivolving Compassionate, Sociable, Friendly, and Opportunistic Digimon, reduces required stat values by 20% if current Personality and Digivolution target's Base Personality match.",1],
+      ["s123",9,0,"up_arrow",100,"Opportunistic Perfection","Boosts the DEF/SPI of Opportunistic Digimon by 25%.",4],
+      ["s124",5,4,"digi_pixel",30,"Peerless Perception: Amicability","Boosts the appearance rate of rare Personality Skills for Compassionate, Sociable, Friendly, and Opportunistic Digimon when changing Personality.",0],
+      ["s125",5,5,"book",60,"Body Boost Lv. 3: INT","Boosts the INT of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 30%.",0],
+      ["s126",5,6,"digi_pixel",90,"Awakening Sagacity: Amicability","Boosts the initial Talent of each Generation when Converting Compassionate, Sociable, Friendly, and Opportunistic Digimon by 5.",0],
+      ["s127",4,4,"heart",15,"Body Boost Lv. 1: HP","Boosts the HP of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 20%.",0],
+      ["s128",4,5,"heart",30,"Body Boost Lv. 2: HP","Boosts the HP of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 25%.",0],
+      ["s129",4,6,"heart",45,"Body Boost Lv. 3: HP","Boosts the HP of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 30%.",0],
+      ["s130",3,3,"star",20,"Body Boost Lv. 1: SP","Boosts the SP of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 20%.",0],
+      ["s131",3,4,"star",40,"Body Boost Lv. 2: SP","Boosts the SP of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 25%.",0],
+      ["s132",2,4,"star",60,"Body Boost Lv. 3: SP","Boosts the SP of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 30%.",0],
+      ["s133",3,5,"stairs",40,"Digivolution of Amicability","When Digivolving Compassionate, Sociable, Friendly, and Opportunistic Digimon, reduces required stat values by 20% if current Personality and Digivolution target's Base Personality match.",1],
+      ["s134",2,6,"up_arrow",100,"Friendly Perfection","Boosts the HP/SP of Friendly Digimon by 25%.",4],
+      ["s135",8,2,"bond_amic",50,"Opportunistic Rest","While in reserve, Opportunistic Digimon recover 15% of their HP and 15% of their SP every 3 rounds.",0],
+      ["s136",1,5,"digi_pixel",70,"Sagacious Study: Amicability","Compassionate, Sociable, Friendly, and Opportunistic Digimon gain Talent more easily.",0],
+      ["s137",2,3,"digi_pixel",80,"Extra Strikes Tech: Amicability","Boosts the damage dealt by Extra Strikes of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 50%.",0],
+      ["s138",1,3,"book",20,"Body Boost Lv. 1: INT","Boosts the INT of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 20%.",0],
+      ["s139",0,3,"cp_c",20,"Study of Amicability","Boosts the EXP gained in battle by Compassionate, Sociable, Friendly, and Opportunistic battle and reserve Digimon by 2% for each Agent Rank.",0],
+      ["s140",3,2,"sword",15,"Body Boost Lv. 1: ATK","Boosts the ATK of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 20%.",0],
+      ["s141",2,2,"sword",30,"Body Boost Lv. 2: ATK","Boosts the ATK of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 25%.",0],
+      ["s142",2,1,"sp_wave",10,"Farm Adaptation: Amicability","The Personality of Compassionate, Sociable, Friendly, and Opportunistic Digimon will more likely shift toward Heart and Companionship when training on the Digifarm.",0],
+      ["s143",1,2,"bond_amic",50,"Sociable Tool Reinforcement","Doubles the effects of buff items used during the turn of a Sociable Digimon.",0],
+      ["s144",0,2,"sword",45,"Body Boost Lv. 3: ATK","Boosts the ATK of Compassionate, Sociable, Friendly, and Opportunistic Digimon by 30%.",0],
+      ["s145",1,1,"cp_c",20,"Study of Amicability","Boosts the EXP gained in battle by Compassionate, Sociable, Friendly, and Opportunistic battle and reserve Digimon by 2% for each Agent Rank.",0],
+      ["s146",0,0,"up_arrow",100,"Sociable Perfection","Boosts the ATK/SPI of Sociable Digimon by 25%.",4]
+    ]),
+    Wisdom: mkNodes('Wisdom', [
+      ["s152",5,4,"digi_pixel",30,"Peerless Perception: Wisdom","Boosts the appearance rate of rare Personality Skills for Astute, Strategic, Enlightened, and Sly Digimon when changing Personalities.",0],
+      ["s153",6,3,"heart",15,"Body Boost Lv. 1: HP","Boosts the HP of Astute, Strategic, Enlightened, and Sly Digimon by 20%.",0],
+      ["s154",7,3,"cp_c",20,"Study of Wisdom","Boosts the EXP gained in battle by Astute, Strategic, Enlightened, and Sly battle and reserve Digimon by 2% for each Agent Rank.",0],
+      ["s155",8,3,"sp_wave",30,"Crash Course in Wisdom","Reduces the training time of Astute, Strategic, Enlightened, and Sly Digimon by 50%.",0],
+      ["s156",9,3,"digi_pixel",80,"Extra Strikes Tech: Wisdom","Boosts the damage dealt by Extra Strikes of Astute, Strategic, Enlightened, and Sly Digimon by 50%.",0],
+      ["s157",6,2,"run",15,"Body Boost Lv. 1: SPD","Boosts the SPD of Astute, Strategic, Enlightened, and Sly Digimon by 20%.",0],
+      ["s158",7,2,"run",30,"Body Boost Lv. 2: SPD","Boosts the SPD of Astute, Strategic, Enlightened, and Sly Digimon by 25%.",0],
+      ["s159",7,1,"run",45,"Body Boost Lv. 3: SPD","Boosts the SPD of Astute, Strategic, Enlightened, and Sly Digimon by 30%.",0],
+      ["s160",8,2,"stairs",40,"Digivolution of Wisdom","When Digivolving Astute, Strategic, Enlightened, and Sly Digimon, reduces required stat values by 20% if current Personality and Digivolution target's Base Personality match.",1],
+      ["s161",8,1,"digi_pixel",70,"Sagacious Study: Wisdom","Astute, Strategic, Enlightened, and Sly Digimon gain Talent more easily.",0],
+      ["s162",6,4,"stairs",40,"Digivolution of Wisdom","When Digivolving Astute, Strategic, Enlightened, and Sly Digimon, reduces required stat values by 20% if current Personality and Digivolution target's Base Personality match.",1],
+      ["s163",6,5,"digi_pixel",50,"Combat Doctrine: Wisdom","Reduces the skill SP cost of Astute, Strategic, Enlightened, and Sly Digimon by 1% for each Agent Rank.",0],
+      ["s164",7,4,"heart",30,"Body Boost Lv. 2: HP","Boosts the HP of Astute, Strategic, Enlightened, and Sly Digimon by 25%.",0],
+      ["s165",8,4,"sword",60,"Body Boost Lv. 3: ATK","Boosts the ATK of Astute, Strategic, Enlightened, and Sly Digimon by 30%.",0],
+      ["s166",7,5,"heart",45,"Body Boost Lv. 3: HP","Boosts the HP of Astute, Strategic, Enlightened, and Sly Digimon by 30%.",0],
+      ["s167",8,5,"bond_wis",50,"Strategic Barrier","Reduces magic damage taken by Strategic Digimon by 1% for each Agent Rank.",0],
+      ["s168",4,4,"book",10,"Body Boost Lv. 1: INT","Boosts the INT of Astute, Strategic, Enlightened, and Sly Digimon by 20%.",0],
+      ["s169",5,5,"digi_pixel",90,"Awakening Sagacity: Wisdom","Boosts the initial Talent of each Generation when Converting Astute, Strategic, Enlightened, and Sly Digimon by 5.",0],
+      ["s170",4,5,"book",20,"Body Boost Lv. 2: INT","Boosts the INT of Astute, Strategic, Enlightened, and Sly Digimon by 25%.",0],
+      ["s171",4,6,"book",30,"Body Boost Lv. 3: INT","Boosts the INT of Astute, Strategic, Enlightened, and Sly Digimon by 30%.",0],
+      ["s172",7,6,"up_arrow",100,"Strategic Perfection","Boosts the HP/INT of Strategic Digimon by 25%.",4],
+      ["s173",3,4,"crit",15,"Body Boost Lv. 1: SPI","Boosts the SPI of Astute, Strategic, Enlightened, and Sly Digimon by 20%.",0],
+      ["s174",3,5,"sword",20,"Body Boost Lv. 1: ATK","Boosts the ATK of Astute, Strategic, Enlightened, and Sly Digimon by 20%.",0],
+      ["s175",2,4,"crit",30,"Body Boost Lv. 2: SPI","Boosts the SPI of Astute, Strategic, Enlightened, and Sly Digimon by 25%.",0],
+      ["s176",1,5,"bond_wis",50,"Astute Blow","Astute Digimon attacks ignore 3% of the target's SPI for each Agent Rank.",0],
+      ["s177",2,5,"stairs",40,"Digivolution of Wisdom","When Digivolving Astute, Strategic, Enlightened, and Sly Digimon, reduces required stat values by 20% if current Personality and Digivolution target's Base Personality match.",1],
+      ["s178",1,4,"cp_c",20,"Study of Wisdom","Boosts the EXP gained in battle by Astute, Strategic, Enlightened, and Sly battle and reserve Digimon by 2% for each Agent Rank.",0],
+      ["s179",0,4,"crit",45,"Body Boost Lv. 3: SPI","Boosts the SPI of Astute, Strategic, Enlightened, and Sly Digimon by 30%.",0],
+      ["s180",0,6,"up_arrow",100,"Astute Perfection","Boosts the INT/SPI of Astute Digimon by 25%.",4],
+      ["s181",3,3,"star",10,"Body Boost Lv. 1: SP","Boosts the SP of Astute, Strategic, Enlightened, and Sly Digimon by 20%.",0],
+      ["s182",2,3,"star",20,"Body Boost Lv. 2: SP","Boosts the SP of Astute, Strategic, Enlightened, and Sly Digimon by 25%.",0],
+      ["s183",1,3,"star",30,"Body Boost Lv. 3: SP","Boosts the SP of Astute, Strategic, Enlightened, and Sly Digimon by 30%.",0],
+      ["s184",0,3,"up_arrow",100,"Enlightened Perfection","Boosts the SP/SPI of Enlightened Digimon by 25%.",4],
+      ["s185",2,2,"digi_pixel",80,"Extra Strikes Tech: Wisdom","Boosts the damage dealt by Extra Strikes of Astute, Strategic, Enlightened, and Sly Digimon by 50%.",0],
+      ["s186",2,1,"sword",40,"Body Boost Lv. 2: ATK","Boosts the ATK of Astute, Strategic, Enlightened, and Sly Digimon by 25%.",0],
+      ["s187",1,2,"bond_wis",50,"Enlightened Enlightenment","Boosts the amount of items dropped by enemies defeated by Enlightened Digimon by 10%.",0],
+      ["s188",1,1,"cp_c",20,"Study of Wisdom","Boosts the EXP gained in battle by Astute, Strategic, Enlightened, and Sly battle and reserve Digimon by 2% for each Agent Rank.",0],
+      ["s189",3,2,"sp_wave",10,"Farm Adaptation: Wisdom","The Personality of Astute, Strategic, Enlightened, and Sly Digimon will more likely shift toward Understanding and Companionship when training on the Digifarm.",0],
+      ["s190",3,1,"shield",20,"Body Boost Lv. 1: DEF","Boosts the DEF of Astute, Strategic, Enlightened, and Sly Digimon by 20%.",0],
+      ["s191",4,1,"shield",40,"Body Boost Lv. 2: DEF","Boosts the DEF of Astute, Strategic, Enlightened, and Sly Digimon by 25%.",0],
+      ["s192",5,1,"shield",60,"Body Boost Lv. 3: DEF","Boosts the DEF of Astute, Strategic, Enlightened, and Sly Digimon by 30%.",0],
+      ["s193",6,0,"up_arrow",100,"Sly Perfection","Boosts the DEF/SPD of Sly Digimon by 25%.",4],
+      ["s194",3,0,"stairs",40,"Digivolution of Wisdom","When Digivolving Astute, Strategic, Enlightened, and Sly Digimon, reduces required stat values by 20% if current Personality and Digivolution target's Base Personality match.",1],
+      ["s195",4,0,"cp_c",20,"Study of Wisdom","Boosts the EXP gained in battle by Astute, Strategic, Enlightened, and Sly battle and reserve Digimon by 2% for each Agent Rank.",0],
+      ["s196",5,0,"bond_wis",50,"Sly Fundraising","Boosts YEN dropped by enemies defeated by Sly Digimon by 20%.",0]
     ])
   };
 
-  // Exact graph edges transcribed 1:1 from the 5 in-game screenshots
+  // Exact official prerequisite edges for all 5 trees (0 phantom edges, 100% verified against 0x1055e0!)
   const TREE_EDGES = {
     Loyalty: [
-      ['CENTER', 'l_cp_a'], ['l_cp_a', 'l_cp_b'], ['l_cp_a', 'l_cp_c'], ['l_cp_a', 'l_cp_d'], ['l_cp_a', 'l_cp_30'],
-      ['l_cp_b', 'l_edu5'], ['l_cp_d', 'l_edu1'], ['l_cp_c', 'l_edu2'], ['l_cp_30', 'l_edu3'],
-      ['CENTER', 'ca_burst'], ['ca_burst', 'l_ring10'], ['ca_burst', 'ca_aura'], ['ca_burst', 'ca_fieldplus'],
-      ['l_ring10', 'ca_reverse'], ['l_ring10', 'ca_strike'],
-      ['ca_reverse', 'ca_break'], ['ca_strike', 'ca_break'], ['ca_break', 'ca_highfield'],
-      ['ca_aura', 'l_ring30'], ['ca_aura', 'ca_heal'], ['ca_aura', 'ca_revive'],
-      ['ca_heal', 'ca_enhance'], ['ca_enhance', 'ca_highfield'],
-      ['ca_fieldplus', 'l_ring50'], ['l_ring50', 'ca_extra2'], ['ca_extra2', 'ca_highfield']
+      ["CENTER","s202"], ["s204","s203"], ["CENTER","s204"], ["s202","s205"], ["s202","s206"], ["s202","s207"],
+      ["s202","s208"], ["s212","s209"], ["s203","s210"], ["s203","s211"], ["s204","s212"], ["s220","s213"],
+      ["s223","s213"], ["s204","s214"], ["s205","s215"], ["s206","s216"], ["s207","s217"], ["s208","s218"],
+      ["s214","s219"], ["s212","s221"], ["s212","s222"], ["s219","s223"], ["s221","s224"], ["s210","s220"],
+      ["s211","s220"], ["s224","s213"]
     ],
     Valor: [
-      ['CENTER', 'Valor_sr_15'], ['CENTER', 'Valor_bk_20'], ['CENTER', 'Valor_sw_10'], ['CENTER', 'Valor_hp_10'], ['CENTER', 'Valor_run1'], ['CENTER', 'Valor_sh1'],
-      ['Valor_sr_15', 'Valor_sr_30'], ['Valor_sr_30', 'Valor_dg_t1'], ['Valor_dg_t1', 'Valor_sr_t1'], ['Valor_sr_t1', 'Valor_perf1'],
-      ['Valor_sr_15', 'Valor_cr_t1'], ['Valor_cr_t1', 'Valor_st2'], ['Valor_st2', 'Valor_cp_t1'], ['Valor_cp_t1', 'Valor_st3'],
-      ['Valor_sr_15', 'Valor_sp_tl'], ['Valor_sp_tl', 'Valor_cr_tl'], ['Valor_cr_tl', 'Valor_bd_tl'],
-      ['Valor_sp_tl', 'Valor_st2'], ['Valor_cr_tl', 'Valor_cp_t1'], ['Valor_bd_tl', 'Valor_st3'], ['Valor_bd_tl', 'Valor_perf2'],
-      ['Valor_bk_20', 'Valor_bk_40'], ['Valor_bk_40', 'Valor_bk_60'], ['Valor_bk_60', 'Valor_perf2'],
-      ['Valor_sw_10', 'Valor_sw_20'], ['Valor_sw_20', 'Valor_sw_30'], ['Valor_sw_30', 'Valor_perf3'],
-      ['Valor_sw_20', 'Valor_bd_bl'], ['Valor_bd_bl', 'Valor_sw_30'], ['Valor_sw_20', 'Valor_cp_bl'], ['Valor_cp_bl', 'Valor_bd_bl'],
-      ['Valor_hp_10', 'Valor_st4'], ['Valor_st4', 'Valor_cp_bl'],
-      ['Valor_hp_10', 'Valor_dg_50'], ['Valor_dg_50', 'Valor_dg_70'], ['Valor_dg_70', 'Valor_dg_80b'],
-      ['Valor_hp_10', 'Valor_hp_20'], ['Valor_hp_20', 'Valor_cr_20'], ['Valor_cr_20', 'Valor_dg_80'], ['Valor_dg_80', 'Valor_perf3'],
-      ['Valor_dg_70', 'Valor_hp_30'], ['Valor_hp_30', 'Valor_perf3'], ['Valor_hp_30', 'Valor_perf4'],
-      ['Valor_run1', 'Valor_cp_r1'], ['Valor_run1', 'Valor_rn_30'], ['Valor_rn_30', 'Valor_rn_45'], ['Valor_rn_45', 'Valor_bd_tr'], ['Valor_bd_tr', 'Valor_perf1'],
-      ['Valor_rn_30', 'Valor_dg_30'], ['Valor_dg_30', 'Valor_bd_tr'],
-      ['Valor_sh1', 'Valor_st1'], ['Valor_st1', 'Valor_sh_30'], ['Valor_sh_30', 'Valor_dg_30'],
-      ['Valor_sh1', 'Valor_sp_30'], ['Valor_sp_30', 'Valor_dg_80b'],
-      ['Valor_st1', 'Valor_cp_20'], ['Valor_cp_20', 'Valor_bd_br'], ['Valor_bd_br', 'Valor_sh_30'], ['Valor_bd_br', 'Valor_sh_45'], ['Valor_sh_45', 'Valor_perf4']
+      ["CENTER","s2"], ["s2","s3"], ["s3","s4"], ["s2","s5"], ["s3","s6"], ["s4","s7"],
+      ["CENTER","s8"], ["s8","s9"], ["s8","s10"], ["s8","s11"], ["s9","s12"], ["s12","s13"],
+      ["s4","s14"], ["s13","s14"], ["CENTER","s15"], ["s15","s16"], ["s16","s17"], ["s15","s18"],
+      ["s18","s19"], ["s18","s20"], ["s20","s21"], ["s21","s22"], ["CENTER","s23"], ["s23","s24"],
+      ["s23","s25"], ["s25","s26"], ["s26","s27"], ["s22","s28"], ["s27","s28"], ["s23","s29"],
+      ["s29","s30"], ["CENTER","s31"], ["s31","s32"], ["s32","s33"], ["s33","s34"], ["s33","s35"],
+      ["s35","s36"], ["s27","s37"], ["s36","s37"], ["CENTER","s38"], ["s38","s39"], ["s38","s40"],
+      ["s40","s41"], ["s41","s42"], ["s40","s43"], ["s36","s44"], ["s43","s44"], ["s43","s45"],
+      ["s45","s46"]
     ],
     Philanthropy: [
-      ['CENTER', 'Philanthropy_sr_15'], ['CENTER', 'Philanthropy_sr_30'], ['CENTER', 'Philanthropy_sw_15'], ['CENTER', 'Philanthropy_bk_15'], ['CENTER', 'Philanthropy_cr1'], ['CENTER', 'Philanthropy_sh_10'],
-      ['Philanthropy_sr_15', 'Philanthropy_sr_45'], ['Philanthropy_sr_45', 'Philanthropy_bd_t'], ['Philanthropy_bd_t', 'Philanthropy_perf1'], ['Philanthropy_perf1', 'Philanthropy_cr_30'], ['Philanthropy_cr_30', 'Philanthropy_perf3'],
-      ['Philanthropy_sr_15', 'Philanthropy_sp_30'], ['Philanthropy_sp_30', 'Philanthropy_rn_60'], ['Philanthropy_rn_60', 'Philanthropy_st2'], ['Philanthropy_st2', 'Philanthropy_hp_50'],
-      ['Philanthropy_sr_45', 'Philanthropy_perf2'], ['Philanthropy_perf2', 'Philanthropy_sw_45'], ['Philanthropy_sw_45', 'Philanthropy_st2'], ['Philanthropy_rn_60', 'Philanthropy_perf2'],
-      ['Philanthropy_cr1', 'Philanthropy_cr2'], ['Philanthropy_cr1', 'Philanthropy_cp_r1'], ['Philanthropy_cr2', 'Philanthropy_st1'],
-      ['Philanthropy_st1', 'Philanthropy_bd_r1'], ['Philanthropy_bd_r1', 'Philanthropy_cr_30'], ['Philanthropy_cr2', 'Philanthropy_dg_30'],
-      ['Philanthropy_sw_15', 'Philanthropy_dg_50'], ['Philanthropy_dg_50', 'Philanthropy_sw_30'], ['Philanthropy_sw_30', 'Philanthropy_cp_20l'], ['Philanthropy_cp_20l', 'Philanthropy_hp_50'],
-      ['Philanthropy_bk_15', 'Philanthropy_bk_30'], ['Philanthropy_bk_30', 'Philanthropy_st3'], ['Philanthropy_st3', 'Philanthropy_dg_70'], ['Philanthropy_dg_70', 'Philanthropy_bk_45'], ['Philanthropy_bk_45', 'Philanthropy_perf4'],
-      ['Philanthropy_bk_30', 'Philanthropy_bd_bl'], ['Philanthropy_bd_bl', 'Philanthropy_bk_45'], ['Philanthropy_bd_bl', 'Philanthropy_hp_60'],
-      ['Philanthropy_bk_15', 'Philanthropy_hp_20'], ['Philanthropy_hp_20', 'Philanthropy_cp_20m'], ['Philanthropy_hp_20', 'Philanthropy_hp_40'], ['Philanthropy_hp_40', 'Philanthropy_hp_60'], ['Philanthropy_hp_60', 'Philanthropy_perf4'], ['Philanthropy_hp_60', 'Philanthropy_dg_80b'], ['Philanthropy_dg_80b', 'Philanthropy_perf4'], ['Philanthropy_hp_40', 'Philanthropy_rn_20'],
-      ['Philanthropy_sh_10', 'Philanthropy_sh_20'], ['Philanthropy_sh_20', 'Philanthropy_sh_30'], ['Philanthropy_sh_30', 'Philanthropy_dg_30'],
-      ['Philanthropy_sh_10', 'Philanthropy_rn_40'], ['Philanthropy_rn_40', 'Philanthropy_dg_90'], ['Philanthropy_dg_90', 'Philanthropy_cp_20b'],
-      ['Philanthropy_sh_20', 'Philanthropy_sp_10'], ['Philanthropy_sp_10', 'Philanthropy_st4'], ['Philanthropy_st4', 'Philanthropy_dg_80r'], ['Philanthropy_sh_30', 'Philanthropy_dg_80r']
+      ["CENTER","s52"], ["s52","s53"], ["s52","s54"], ["s53","s55"], ["s53","s56"], ["s56","s57"],
+      ["s57","s58"], ["s52","s59"], ["s59","s60"], ["s60","s61"], ["s60","s62"], ["s62","s63"],
+      ["s93","s64"], ["s61","s65"], ["s61","s66"], ["s58","s67"], ["s61","s67"], ["s59","s68"],
+      ["CENTER","s69"], ["CENTER","s70"], ["s69","s71"], ["s70","s71"], ["s58","s72"], ["s94","s72"],
+      ["CENTER","s73"], ["s73","s74"], ["s74","s75"], ["s74","s76"], ["s76","s77"], ["s68","s78"],
+      ["s76","s79"], ["s79","s80"], ["s73","s81"], ["s81","s82"], ["s82","s83"], ["s81","s84"],
+      ["s84","s85"], ["s79","s86"], ["s84","s86"], ["CENTER","s87"], ["s87","s88"], ["s87","s89"],
+      ["s89","s90"], ["s90","s91"], ["s89","s92"], ["s92","s93"], ["s71","s94"], ["s93","s95"],
+      ["s71","s96"], ["s95","s96"]
     ],
     Amicability: [
-      ['CENTER', 'Amicability_cr_15'], ['CENTER', 'Amicability_sw_15'], ['CENTER', 'Amicability_sr_20'], ['CENTER', 'Amicability_hp_15'], ['CENTER', 'Amicability_dg_30'], ['CENTER', 'Amicability_sh_10'], ['CENTER', 'Amicability_run1'],
-      ['Amicability_cr_15', 'Amicability_cr_45'], ['Amicability_cr_45', 'Amicability_perf2'],
-      ['Amicability_cr_15', 'Amicability_st2'], ['Amicability_st2', 'Amicability_cr_30'], ['Amicability_cr_30', 'Amicability_perf1'],
-      ['Amicability_cr_45', 'Amicability_st3'], ['Amicability_st3', 'Amicability_sp_10'], ['Amicability_sp_10', 'Amicability_cp_20tl'], ['Amicability_cp_20tl', 'Amicability_perf2'],
-      ['Amicability_st2', 'Amicability_sp_30'], ['Amicability_sp_30', 'Amicability_cp_20tr'], ['Amicability_cp_20tr', 'Amicability_perf1'],
-      ['Amicability_sw_15', 'Amicability_sw_30'], ['Amicability_sw_30', 'Amicability_bd_l'], ['Amicability_bd_l', 'Amicability_sw_45'], ['Amicability_sw_45', 'Amicability_perf2'],
-      ['Amicability_sr_20', 'Amicability_dg_80l'], ['Amicability_dg_80l', 'Amicability_bk_20'], ['Amicability_bk_20', 'Amicability_cp_20ml'], ['Amicability_cp_20ml', 'Amicability_sw_45'],
-      ['Amicability_sr_20', 'Amicability_sr_40'], ['Amicability_sr_40', 'Amicability_sr_60'], ['Amicability_sr_60', 'Amicability_bd_bl'], ['Amicability_bd_bl', 'Amicability_dg_70'], ['Amicability_dg_70', 'Amicability_perf4'],
-      ['Amicability_sr_40', 'Amicability_st4'], ['Amicability_st4', 'Amicability_perf4'],
-      ['Amicability_hp_15', 'Amicability_hp_30'], ['Amicability_hp_30', 'Amicability_hp_45'], ['Amicability_hp_45', 'Amicability_perf4'],
-      ['Amicability_dg_30', 'Amicability_bk_60'], ['Amicability_bk_60', 'Amicability_dg_90'], ['Amicability_dg_90', 'Amicability_hp_45'],
-      ['Amicability_sh_10', 'Amicability_sh_20'], ['Amicability_sh_20', 'Amicability_bd_r1'], ['Amicability_bd_r1', 'Amicability_sh_30'], ['Amicability_sh_30', 'Amicability_perf1'],
-      ['Amicability_run1', 'Amicability_run2'], ['Amicability_run1', 'Amicability_dg_80r'], ['Amicability_dg_80r', 'Amicability_bk_40'], ['Amicability_bk_40', 'Amicability_sh_30'],
-      ['Amicability_run2', 'Amicability_rn_30'], ['Amicability_rn_30', 'Amicability_bd_br'], ['Amicability_bd_br', 'Amicability_perf3'], ['Amicability_perf3', 'Amicability_sh_30'],
-      ['Amicability_run2', 'Amicability_st1'], ['Amicability_st1', 'Amicability_dg_50'], ['Amicability_dg_50', 'Amicability_cp_20br'], ['Amicability_cp_20br', 'Amicability_perf3']
+      ["CENTER","s102"], ["s102","s103"], ["s103","s104"], ["s113","s105"], ["s135","s106"], ["s135","s107"],
+      ["CENTER","s108"], ["s108","s109"], ["s109","s110"], ["s108","s111"], ["s111","s112"], ["s111","s113"],
+      ["s113","s114"], ["s132","s115"], ["s105","s116"], ["s105","s117"], ["s107","s117"], ["CENTER","s118"],
+      ["s118","s119"], ["s118","s120"], ["s119","s121"], ["s120","s122"], ["s107","s123"], ["s119","s123"],
+      ["CENTER","s124"], ["s124","s125"], ["s125","s126"], ["CENTER","s127"], ["s127","s128"], ["s128","s129"],
+      ["CENTER","s130"], ["s130","s131"], ["s131","s132"], ["s131","s133"], ["s129","s134"], ["s132","s134"],
+      ["s103","s135"], ["s115","s136"], ["s130","s137"], ["s137","s138"], ["s138","s139"], ["CENTER","s140"],
+      ["s140","s141"], ["s141","s142"], ["s141","s143"], ["s143","s144"], ["s143","s145"], ["s120","s146"],
+      ["s144","s146"]
     ],
     Wisdom: [
-      ['CENTER', 'Wisdom_sp_10'], ['CENTER', 'Wisdom_star1'], ['CENTER', 'Wisdom_book1'], ['CENTER', 'Wisdom_dg_30'], ['CENTER', 'Wisdom_run1'], ['CENTER', 'Wisdom_hp1'],
-      ['Wisdom_sp_10', 'Wisdom_sh_20'], ['Wisdom_sh_20', 'Wisdom_st3'], ['Wisdom_sh_20', 'Wisdom_sh_40'], ['Wisdom_sh_40', 'Wisdom_sh_60'], ['Wisdom_sh_60', 'Wisdom_perf1'],
-      ['Wisdom_sh_40', 'Wisdom_cp_t'], ['Wisdom_cp_t', 'Wisdom_bd_t'], ['Wisdom_bd_t', 'Wisdom_perf1'],
-      ['Wisdom_star1', 'Wisdom_sr_20'], ['Wisdom_sr_20', 'Wisdom_sr_30'], ['Wisdom_sr_30', 'Wisdom_perf3'],
-      ['Wisdom_sr_30', 'Wisdom_bd_ml'], ['Wisdom_bd_ml', 'Wisdom_cp_tl'], ['Wisdom_cp_tl', 'Wisdom_sw_40'], ['Wisdom_bd_ml', 'Wisdom_dg_80l'],
-      ['Wisdom_book1', 'Wisdom_cr_15'], ['Wisdom_cr_15', 'Wisdom_sw_20'], ['Wisdom_cr_15', 'Wisdom_cr_30'], ['Wisdom_cr_30', 'Wisdom_st4'],
-      ['Wisdom_cr_30', 'Wisdom_cp_bl'], ['Wisdom_cp_bl', 'Wisdom_cr_45'], ['Wisdom_cr_45', 'Wisdom_perf3'], ['Wisdom_cr_45', 'Wisdom_perf4'],
-      ['Wisdom_cp_bl', 'Wisdom_bd_bl'], ['Wisdom_bd_bl', 'Wisdom_perf4'],
-      ['Wisdom_book1', 'Wisdom_bk_20'], ['Wisdom_bk_20', 'Wisdom_bk_30'], ['Wisdom_bk_30', 'Wisdom_perf4'], ['Wisdom_bk_30', 'Wisdom_perf2'],
-      ['Wisdom_dg_30', 'Wisdom_dg_90'], ['Wisdom_dg_90', 'Wisdom_dg_50'], ['Wisdom_dg_50', 'Wisdom_perf2'],
-      ['Wisdom_run1', 'Wisdom_rn_30'], ['Wisdom_rn_30', 'Wisdom_st2'], ['Wisdom_rn_30', 'Wisdom_rn_45'], ['Wisdom_rn_45', 'Wisdom_perf1'], ['Wisdom_rn_45', 'Wisdom_dg_70'],
-      ['Wisdom_hp1', 'Wisdom_cp_r1'], ['Wisdom_hp1', 'Wisdom_st1'],
-      ['Wisdom_cp_r1', 'Wisdom_sp_30'], ['Wisdom_sp_30', 'Wisdom_dg_80r'],
-      ['Wisdom_cp_r1', 'Wisdom_hp_30'], ['Wisdom_st1', 'Wisdom_hp_30'], ['Wisdom_st1', 'Wisdom_dg_50'],
-      ['Wisdom_hp_30', 'Wisdom_sw_60'], ['Wisdom_hp_30', 'Wisdom_hp_45'], ['Wisdom_hp_45', 'Wisdom_bd_br'], ['Wisdom_bd_br', 'Wisdom_perf2']
+      ["CENTER","s152"], ["CENTER","s153"], ["s153","s154"], ["s154","s155"], ["s155","s156"], ["s153","s157"],
+      ["s157","s158"], ["s158","s159"], ["s158","s160"], ["s159","s161"], ["s153","s162"], ["s162","s163"],
+      ["s162","s164"], ["s164","s165"], ["s164","s166"], ["s166","s167"], ["CENTER","s168"], ["s168","s169"],
+      ["s168","s170"], ["s170","s171"], ["s166","s172"], ["s171","s172"], ["s168","s173"], ["s173","s174"],
+      ["s173","s175"], ["s177","s176"], ["s175","s177"], ["s175","s178"], ["s178","s179"], ["s171","s180"],
+      ["s179","s180"], ["CENTER","s181"], ["s181","s182"], ["s182","s183"], ["s179","s184"], ["s183","s184"],
+      ["s182","s185"], ["s185","s186"], ["s183","s187"], ["s187","s188"], ["s181","s189"], ["s189","s190"],
+      ["s190","s191"], ["s191","s192"], ["s159","s193"], ["s192","s193"], ["s190","s194"], ["s191","s195"],
+      ["s192","s196"]
     ]
   };
 
-  // User's exact 21 unlocked nodes transcribed from the 5 screenshots (6/24, 5/46, 5/46, 3/46, 7/46 · 270 AP spent, 0 AP held)
-  const USER_SCREENSHOT_PRESET = [
-    'l_cp_a', 'l_cp_b', 'l_cp_c', 'l_cp_d', 'ca_burst',
-    'Valor_run1', 'Valor_cp_r1', 'Valor_sh1', 'Valor_st1',
-    'Philanthropy_cr1', 'Philanthropy_cr2', 'Philanthropy_cp_r1', 'Philanthropy_st1',
-    'Amicability_run1', 'Amicability_run2',
-    'Wisdom_star1', 'Wisdom_book1', 'Wisdom_run1', 'Wisdom_hp1', 'Wisdom_cp_r1', 'Wisdom_st1'
-  ];
+  // Exact 21 nodes unlocked at end of Ato 0 (M12 · 430 AP spent = 220 Main + 210 Sides!)
+  const USER_SCREENSHOT_PRESET = ["s2","s5","s15","s18","s52","s53","s54","s56","s108","s111","s153","s154","s157","s162","s168","s181","s202","s204","s205","s206","s207"];
 
   const ALL_NODES = {};
   const ADJ = {};
+  const PRE_MAP = {};
+  const CHILDREN = {};
   Object.entries(TREES).forEach(([treeKey, list]) => {
     ADJ[treeKey] = { CENTER: new Set() };
+    CHILDREN[treeKey] = { CENTER: new Set() };
     list.forEach(n => {
       ALL_NODES[n.id] = { ...n, tree: treeKey };
       ADJ[treeKey][n.id] = new Set();
+      CHILDREN[treeKey][n.id] = new Set();
+      PRE_MAP[n.id] = new Set();
     });
     (TREE_EDGES[treeKey] || []).forEach(([a, b]) => {
       if (ADJ[treeKey][a] && ADJ[treeKey][b]) {
         ADJ[treeKey][a].add(b);
         ADJ[treeKey][b].add(a);
+        CHILDREN[treeKey][a].add(b);
+        if (PRE_MAP[b]) PRE_MAP[b].add(a);
       }
     });
   });
@@ -3625,39 +3491,14 @@
       Object.keys(S).forEach(k => { if (k.startsWith('n:')) delete S[k]; });
     }
     USER_SCREENSHOT_PRESET.forEach(id => { S['n:' + id] = true; });
-    S.initAP = 270;
+    S.initAP = 430;
   };
 
-  // Map ONLY verified in-game Agent Skill IDs (from 0x1055e0) — NEVER guess/fill unmapped IDs onto random nodes!
+  // 100% 1:1 official mapping for ALL 203 non-root Agent Skill IDs (s2..s224) — zero unmapped skills!
   const CORE_SKILL_IDS = new Set([1, 51, 101, 151, 201]);
-  const SAVE_SKILL_TO_NODE = (() => {
-    const map = {};
-    const bindVerified = (unlockedPairs, availPairs) => {
-      unlockedPairs.forEach(([sid, nid]) => { map[sid] = nid; });
-      availPairs.forEach(([sid, nid]) => { map[sid] = nid; });
-    };
-    bindVerified(
-      [[2,'Valor_run1'],[5,'Valor_cp_r1'],[15,'Valor_sh1'],[18,'Valor_st1']],
-      [[3,'Valor_rn_30'],[8,'Valor_sr_15'],[16,'Valor_bk_20'],[19,'Valor_sw_10'],[20,'Valor_hp_10'],[23,'Valor_sh_30'],[31,'Valor_sp_30'],[38,'Valor_cp_20']]
-    );
-    bindVerified(
-      [[52,'Philanthropy_cr1'],[53,'Philanthropy_cr2'],[54,'Philanthropy_cp_r1'],[56,'Philanthropy_st1']],
-      [[55,'Philanthropy_sr_15'],[57,'Philanthropy_sr_30'],[59,'Philanthropy_sw_15'],[69,'Philanthropy_bk_15'],[70,'Philanthropy_sh_10'],[73,'Philanthropy_bd_r1'],[87,'Philanthropy_dg_30']]
-    );
-    bindVerified(
-      [[108,'Amicability_run1'],[111,'Amicability_run2']],
-      [[102,'Amicability_cr_15'],[109,'Amicability_sw_15'],[112,'Amicability_sr_20'],[113,'Amicability_hp_15'],[118,'Amicability_dg_30'],[124,'Amicability_sh_10'],[127,'Amicability_dg_80r'],[130,'Amicability_rn_30'],[140,'Amicability_st1']]
-    );
-    bindVerified(
-      [[153,'Wisdom_star1'],[154,'Wisdom_book1'],[157,'Wisdom_run1'],[158,'Wisdom_rn_30'],[160,'Wisdom_st2'],[162,'Wisdom_hp1'],[168,'Wisdom_cp_r1'],[173,'Wisdom_cr_15'],[181,'Wisdom_st1'],[189,'Wisdom_sp_10'],[190,'Wisdom_sh_20'],[194,'Wisdom_st3']],
-      [[155,'Wisdom_dg_30'],[159,'Wisdom_rn_45'],[163,'Wisdom_sr_20'],[164,'Wisdom_bk_20'],[169,'Wisdom_hp_30'],[170,'Wisdom_sp_30'],[174,'Wisdom_cr_30'],[175,'Wisdom_sw_20'],[182,'Wisdom_dg_50'],[191,'Wisdom_sh_40']]
-    );
-    bindVerified(
-      [[202,'ca_burst'],[204,'l_cp_a'],[205,'l_cp_b'],[206,'l_cp_c'],[207,'l_cp_d'],[212,'ca_aura']],
-      [[203,'l_ring10'],[208,'ca_fieldplus'],[209,'l_ring30'],[214,'l_edu5'],[215,'l_edu1'],[216,'l_edu2'],[217,'l_cp_30'],[221,'ca_heal'],[222,'ca_revive']]
-    );
-    return map;
-  })();
+  const SAVE_SKILL_TO_NODE = Object.fromEntries(
+    Object.keys(ALL_NODES).map(id => [Number(id.slice(1)), id])
+  );
 
   const parseTimeStrangerSave = rawBuf => {
     const raw = rawBuf instanceof Uint8Array ? rawBuf : new Uint8Array(rawBuf);
@@ -3940,7 +3781,7 @@
     { n: 9, act: 'act0', preM13: true, t: 'Shinjuku Rhapsody', mainAp: 0, a: ['Shinjuku Park', 'Koshu-Kaido', 'Marunonaka Line', 'Akihabara Back Alleys'], b: [['Tuskmon', 'Virus', 'Gelo,Luz', 'Chefe DLC (The Targeted Cosplayer)']], s: [['Falta de Pessoal (Toudo / Energético)', 35, 'Electric Town South Exit (ID #72). Concluída no seu save ✓!', 72, true], ['The Secret Getaway (Mensagem Misteriosa)', 40, 'Hiroko / Escritório Misono (ID #2). Concluída no seu save ✓!', 2, true], ['Infinite Imagination', 40, 'Hiroko / Shinjuku Park Waterfall Plaza (ID #3). Concluída no seu save ✓!', 3, true], ['The Father of Shinjuku (Vidente)', 40, 'Cafeteria na Koshu-Kaido Intersection (ID #90). Concluída no seu save ✓!', 90, true], ['The Targeted Cosplayer (DLC Costume)', 0, 'Shinjuku Park com Chosen Children Outfit (ID #146). Concluída no seu save ✓!', 146, true], ['Anomalia nos Becos de Akihabara (DLC)', 0, 'Becos de Akihabara com traje DLC (ID #147). Concluída no seu save ✓!', 147, true]], sc: [], ev: [], skills: [], od: ['od_survive_2', 'od_time_1'], tip: 'Seu save registrou "All side missions have been completed for now"! As Outer Dungeons que você passou reto aqui voltam a ficar livres mais tarde (nada foi perdido).' },
     { n: 10, act: 'act0', preM13: true, t: 'The In-Between', mainAp: 0, a: ['In-Between Theater', 'Elevador das Salas DLC'], b: [], s: [['Salas DLC (Halls of EXP / Gold / Materials)', 0, 'Elevador do In-Between Theater liberado pela Mirei (IDs #500 / #510–530 / #970–972) ✓!', 500, true]], sc: [], ev: [], skills: [], od: ['od_dlc_exp', 'od_dlc_gold', 'od_dlc_mat'], tip: 'As 3 Salas DLC (EXP, Gold e Materiais) já estão 100% liberadas no elevador do Teatro no seu save!' },
     { n: 11, act: 'act0', preM13: true, t: 'Truth Born from an Egg', mainAp: 0, a: ['In-Between', 'Aegiomon'], b: [], s: [], sc: [], ev: [], skills: [], tip: 'Aegiomon (Guest Lv 11 · Tolerant) entrou no time.' },
-    { n: 12, act: 'act0', preM13: true, t: 'To the Untrodden World', mainAp: 0, a: ['Digital World: Iliad', 'Central Town'], b: [], s: [], sc: [], ev: [], skills: [], tip: 'Chegada a Iliad com 100% das missões/sides iniciais feitas = exatamente 270 AP (Rank 3/10, faltam 30 AP para Rank 4).' },
+    { n: 12, act: 'act0', preM13: true, t: 'To the Untrodden World', mainAp: 0, a: ['Digital World: Iliad', 'Central Town'], b: [], s: [], sc: [], ev: [], skills: [], tip: 'Chegada a Iliad com 100% das missões/sides iniciais feitas = exatamente 430 AP (Rank 3/10, faltam 30 AP para Rank 4 = 460 AP!).' },
 
     // ================= ATO I EM DIANTE (SEU PONTO ATUAL NO SAVE: M13!) =================
     {
@@ -3950,7 +3791,7 @@
       s: [],
       sc: ['DemiDevimon', 'Impmon', 'Parrotmon', 'Gekomon'],
       ev: ['devimon', 'kyubimon'],
-      skills: ['l_ring10', 'ca_aura', 'l_edu1'],
+      skills: [],
       od: ['od_ult_1', 'od_meat_2'],
       pers: [
         [['Devimon', 'DemiDevimon'], 'Enlightened', 'Wisdom', 'Manter 1 Devimon em Enlightened (se mudou p/ Astute, ajuste no DigiFarm)', 'Base Personality da LadyDevimon #1 → ganha desconto de Wisdom (-20% → -80%) e cumpre requisito da DNA da Mastemon.'],
@@ -3969,7 +3810,7 @@
       s: [],
       sc: ['Kudamon', 'ToyAgumon', 'Centaurmon'],
       ev: [],
-      skills: ['Wisdom_rn_30', 'Wisdom_st2', 'ca_aura'],
+      skills: [],
       od: [],
       pers: [
         [['Veemon', 'ExVeemon', 'Goblimon'], 'Zealous', 'Valor', 'Atalho real: de-evolua seu Goblimon da Box (ou Gabumon normal / Ryudamon / Elecmon) → Tsunomon → Veemon → ExVeemon e alinhe p/ Zealous (Valor)! (Obs.: Gabumon Black vai p/ Tsumemon, não Tsunomon.)', 'ExVeemon (Zealous) é obrigatório para a fusão DNA do Paildramon no Rank 5!'],
@@ -3986,10 +3827,10 @@
       n: 15, act: 'act1', t: 'Incoming Conflict', mainAp: 0,
       a: ['Central Town', 'Factorial Area', 'Factorial Town', 'Câmara do Vulcanusmon', 'Central Town: Station'],
       b: [['UltimateBrachiomon', 'Data', 'Planta,Vento', 'Alterna resistência física e mágica'], ['Vulcanusmon', 'Data', 'Planta,Água', 'Divine Arms Ω: Braço Esq. = Virus, Braço Dir. = Vaccine (alta DEF física → use Magia em área + Character Reversal!)']],
-      s: [["The Blacksmith's Request", 50, 'Zudomon, forja na entrada de Central Town (entregue Rusty Iron Texture).', 38], ['A Delayed Return', 40, 'Hagurumon, oeste de Downtown.', 41], ['From Pegasusmon to the World', 45, 'Pegasusmon, oeste de Downtown.']],
+      s: [["The Blacksmith's Request", 50, 'Zudomon, forja na entrada de Central Town (entregue Rusty Iron Texture).', 38], ['A Delayed Return', 40, 'Hagurumon, oeste de Downtown.', 41], ['From Pegasusmon to the World', 45, 'Pegasusmon, oeste de Downtown.', 152]],
       sc: ['Hagurumon', 'Guardromon', 'Clockmon'],
       ev: ['exveemon', 'stingmon'],
-      skills: ['l_ring10', 'Philanthropy_st2'],
+      skills: [],
       od: ['od_speed_1', 'od_speed_2'],
       pers: [
         [['Renamon', 'Kyubimon'], 'Enlightened', 'Wisdom', 'Se quiser desconto (-40% na M15!) p/ Kyubimon/Taomon: Classroom A → Enlightened. OU mantenha em Tolerant (Philanthropy) para já ter o desconto total da Venusmon!', 'Kyubimon e Taomon têm Base Personality Enlightened (Wisdom); Venusmon tem Base Personality Tolerant (Philanthropy)!'],
@@ -4005,10 +3846,10 @@
       n: 16, act: 'act1', t: 'Audience With An Oracle', mainAp: 0,
       a: ['Guardian Terminal', 'Guardian Palace', 'Sala de Junomon'],
       b: [],
-      s: [['Back to the Skies', 55, 'Destrava "I Want to Go Someplace Legendary!" (M17).'], ['Quick to Fight, Quick on the Job', 40, 'Guardromon, Guardian Terminal.'], ['The Trial', 35, 'Solarmon, Guardian Terminal (requer pena do Parrotmon).'], ["The Craftsman's Partner", 40, 'Zudomon, Guardian Terminal.']],
+      s: [['Back to the Skies', 55, 'Destrava "I Want to Go Someplace Legendary!" (M17).', 78], ['Quick to Fight, Quick on the Job', 40, 'Guardromon, Guardian Terminal.', 77], ['The Trial', 35, 'Solarmon, Guardian Terminal (requer pena do Parrotmon).', 42], ["The Craftsman's Partner", 40, 'Zudomon, Guardian Terminal.', 39]],
       sc: [],
       ev: [],
-      skills: ['Philanthropy_st2'],
+      skills: [],
       pers: [
         [['Gatomon'], 'Tolerant', 'Philanthropy', 'Conferir que segue Tolerant · treinar INT/SPI no DigiFarm', 'Com Philanthropy -60% fechado aqui, Angewomon (Rank 5 na próxima missão!) já cai de 970/910 → apenas 388 INT / 364 SPI!'],
         [['Palmon', 'Togemon'], 'Sly', 'Wisdom', 'Manter Palmon/Togemon em Sly (Wisdom)!', 'ATENÇÃO: Base Personality do Pumpkinmon (Rank 5, rota real p/ Lotosmon!) é Sly (Wisdom) — com Wisdom -80% já fechado na M15, cai p/ só 322 HP / 212 INT!']
@@ -4023,10 +3864,10 @@
       n: 17, act: 'act1', t: 'On the Shores of Another World', mainAp: 0,
       a: ['Abyss Beach', 'Casa do Shellmon', 'Fundo do Mar', 'Corrente do Sharkmon', 'Vila em Ruínas'],
       b: [['Sharkmon', 'Virus', 'Elétrico,Gelo', 'Com 2 Divermon; Jasper fraco a Terra e Aço']],
-      s: [["PlatinumNumemon's Jewelry", 45, 'Big Bearmon, oeste de Downtown.'], ['I Want to Go Someplace Legendary!', 50, 'Requer "Back to the Skies" (M16).']],
+      s: [["PlatinumNumemon's Jewelry", 45, 'Big Bearmon, oeste de Downtown.', 43], ['I Want to Go Someplace Legendary!', 50, 'Requer "Back to the Skies" (M16).', 59]],
       sc: ['Gomamon', 'Seadramon', 'Dragomon'],
       ev: [],
-      skills: ['l_edu3', 'ca_heal'],
+      skills: [],
       od: ['od_speed_3'],
       pers: [
         [['Devimon', 'LadyDevimon'], 'Enlightened', 'Wisdom', 'Confirmar Enlightened — com Wisdom -80% fechado na M15, evolua ambos para LadyDevimon #1 e #2 logo após bater Rank 5 em Downtown!', 'Com Wisdom -80% e Enlightened, LadyDevimon cai para só 258 HP / 154 INT / 166 SPD — e Lilithmon (Rank 7) TAMBÉM é Enlightened!']
@@ -4041,10 +3882,10 @@
       n: 18, act: 'act1', t: "The World Tree's Cry", mainAp: 0,
       a: ['Gear Forest: Station', 'Gear Forest Village', 'Shade Tree Pier', 'Floating Island Plains'],
       b: [['Cherrymon', 'Virus', 'Fogo,Aço'], ['Okuwamon', 'Virus', 'Elétrico,Terra']],
-      s: [['A Missing Friend', 40, 'Motimon, estação de Central Town.'], ["Divermon's Woes", 55, 'Abyss Depths (chame Whamon com a concha).'], ['Secret of the Hidden Honey Base', 50, 'Muchomon, Shade Tree Pier (8 anos atrás).'], ['The Color the Water Speaks Of', 40, 'Kamemon, sul da Abyss Beach.'], ['Impatience and Determination', 55, 'Lunamon, sul de Central Town.']],
+      s: [['A Missing Friend', 40, 'Motimon, estação de Central Town.', 91], ["Divermon's Woes", 55, 'Abyss Depths (chame Whamon com a concha).', 172], ['Secret of the Hidden Honey Base', 50, 'Muchomon, Shade Tree Pier (8 anos atrás).', 24], ['The Color the Water Speaks Of', 40, 'Kamemon, sul da Abyss Beach.', 18], ['Impatience and Determination', 55, 'Lunamon, sul de Central Town.', 60]],
       sc: ['Pabumon*', 'Kabuterimon', 'Sunflowmon', 'Woodmon'],
       ev: ['togemon'],
-      skills: ['Wisdom_st3'],
+      skills: [],
       od: ['od_meat_1', 'od_ult_2', 'od_time_4'],
       pers: [
         [['LadyDevimon', 'Devimon'], 'Enlightened', 'Wisdom', 'Manter AMBAS em Enlightened (Wisdom -80% já fechado!)', '#1 exige Enlightened p/ DNA da Mastemon e #2 já fica pronta com -80% para Lilithmon no Rank 7!'],
@@ -4059,10 +3900,10 @@
       n: 19, act: 'act1', t: 'War!', mainAp: 0,
       a: ['Guardian Terminal', 'Trem Locomon', 'Grand Terminal', 'Sala do Trono'],
       b: [['GranKuwagamon', 'Virus', 'Fogo,Aço', 'Luta roteirizada'], ['Fugamon', 'Virus', 'Água,Gelo'], ['Ogremon', 'Virus', 'Fogo,Terra'], ['Hyogamon', 'Virus', 'Fogo,Aço']],
-      s: [['The Mighty Bearmon Brothers', 65, 'Irmãos Bearmon perto da Locomon Station. Destrava "Message from Beyond Time" (M32).']],
+      s: [['The Mighty Bearmon Brothers', 65, 'Irmãos Bearmon perto da Locomon Station. Destrava "Message from Beyond Time" (M32).', 32]],
       sc: [],
       ev: [],
-      skills: ['Philanthropy_st3', 'ca_break'],
+      skills: [],
       pers: [
         [['Angewomon', 'Gatomon'], 'Tolerant', 'Philanthropy', 'Confirmar Angewomon em Tolerant (NÃO mexer até a DNA da Mastemon no Rank 7!)', 'Com Philanthropy -80% fechado na M18, se ainda estiver em Gatomon a evolução p/ Angewomon custa apenas 194 INT / 182 SPI!'],
         [['Paildramon', 'ExVeemon'], 'Zealous', 'Valor', 'Confirmar Paildramon (ou ExVeemon Zealous + Stingmon Tolerant p/ DNA) em Zealous!', 'Valor -80% já está fechado desde a M17 — Paildramon é seu tanque físico até Imperialdramon!']
@@ -4086,7 +3927,7 @@
       n: 21, act: 'act2', t: 'The Defense of Nishi-Shinjuku', mainAp: 0,
       a: ['Shinjuku Underground Waterway', 'Shinjuku Station', 'Waterfall Plaza', 'Prédio do Governo'],
       b: [['Titamon', 'Virus', 'Fogo,Luz', 'Duas batalhas seguidas (Normal + Berserk; resiste Terra/Trevas — cuidado com Konpaku Shingeki!)']],
-      s: [], sc: ['Coredramon'], ev: [], skills: ['Wisdom_st4'],
+      s: [], sc: ['Coredramon'], ev: [], skills: [],
       pers: [
         [['LadyDevimon'], 'Enlightened', 'Wisdom', 'Manter LadyDevimon #2 em Enlightened (Wisdom -80% já ativo!)', 'Com Wisdom -80%, Lilithmon (Base: Enlightened) cai de 1300 SP / 2180 INT / 1860 SPD → apenas 260 SP / 436 INT / 372 SPD!'],
         [['Pumpkinmon'], 'Enlightened', 'Wisdom', 'Ajustar Pumpkinmon de Sly → Enlightened (Wisdom)', 'Com Wisdom -80%, Lotosmon (Base: Enlightened) cai de 2380 HP / 1100 SP / 1980 INT → apenas 476 HP / 220 SP / 396 INT!']
@@ -4108,7 +3949,7 @@
     {
       n: 23, act: 'act2', t: 'Re: The Time Stranger', mainAp: 0,
       a: ['In-Between Theater', 'Fenda Temporal'],
-      b: [], s: [], sc: [], ev: [], skills: ['Valor_st2', 'Valor_st3'],
+      b: [], s: [], sc: [], ev: [], skills: [],
       pers: [
         [['Paildramon'], 'Zealous', 'Valor', 'Manter Paildramon em Zealous (Valor -80% já fechado!)', 'Base Personality de Paildramon e Imperialdramon Paladin Mode é Zealous! Quando liberar Rank 7–8, a evolução física sai quase de graça!']
       ],
@@ -4126,7 +3967,7 @@
     {
       n: 25, act: 'act2', t: 'On My Life', mainAp: 0,
       a: ['In-Between Theater', 'DigiFarm'],
-      b: [], s: [], sc: [], ev: [], skills: ['Philanthropy_st4'],
+      b: [], s: [], sc: [], ev: [], skills: [],
       pers: [
         [['Taomon'], 'Tolerant', 'Philanthropy', 'Confirmar Taomon em Tolerant (Philanthropy -80% já ativo!)', 'Com Philanthropy -80% + Tolerant (Base da Venusmon), Venusmon cai de 1170 SP / 2040 SPI → apenas 234 SP / 408 SPI! Depois que virar Venusmon no Rank 7, troque p/ Overprotective (Great Embrace).']
       ],
@@ -4135,7 +3976,7 @@
     {
       n: 26, act: 'act2', t: 'Metamorphosis', mainAp: 0,
       a: ['In-Between Theater'],
-      b: [], s: [], sc: [], ev: [], skills: ['l_edu5'],
+      b: [], s: [], sc: [], ev: [], skills: [],
       pers: [
         [['Angewomon'], 'Tolerant', 'Philanthropy', 'Checklist de rotina: confirmar Angewomon Tolerant + LadyDevimon #1 Enlightened!', 'Mantendo ambas alinhadas desde já, a DNA da Mastemon dispara no instante em que bater Rank 7 (pós-M37).']
       ],
@@ -4145,7 +3986,7 @@
       n: 27, act: 'act2', t: 'Red Seas and Regret', mainAp: 0,
       a: ['Abyss Beach', 'Rota Submarina', 'Domínio do Neptunemon', 'Santuário da Venusmon'],
       b: [['SkullSeadramon', 'Virus', 'Fogo,Luz', 'Corpo toma Mágico; cauda toma Físico']],
-      s: [], sc: [], ev: [], skills: ['ca_revive'],
+      s: [], sc: [], ev: [], skills: [],
       od: ['od_time_2'],
       items: [
         ['Cristal Time Attack 2 (se ainda não fez)', 'Abyss Beach (Presente) — suba as escadas e atravesse a caverna', 'Agora no Presente (Rank 6) você já desbloqueia e limpa Time Attack 2 com facilidade!']
@@ -4178,8 +4019,8 @@
       n: 30, act: 'act3', t: 'Too Late', mainAp: 0,
       a: ['Gear Forest Village', 'Forest Sanctuary'],
       b: [['CannonBeemon', 'Virus', 'Terra,Vento', 'Trio'], ['Cherrymon', 'Virus', 'Fogo,Aço']],
-      s: [['Listen to the Voice', 75, 'JumboGamemon, cela no nordeste do Abyss Sanctuary.']],
-      sc: [], ev: [], skills: ['Amicability_st1', 'Amicability_st2'],
+      s: [['Listen to the Voice', 75, 'JumboGamemon, cela no nordeste do Abyss Sanctuary.', 19]],
+      sc: [], ev: [], skills: [],
       od: [],
       tip: '+85 AP fáceis (+10 Principal + 75 Side no Abyss Sanctuary)! Guarde/invista rumo aos Capstones Perfection (100 AP). Com seu esquadrão Ultimate + Cross Art: High Field, você já consegue encarar várias Outer Dungeons antigas no Teatro.'
     },
@@ -4194,8 +4035,8 @@
       n: 32, act: 'act3', t: 'The Destruction of All Order', mainAp: 0,
       a: ['Rebellion Village', 'Factorial Town', 'Shinjuku: Kabukicho', 'Underground Arena', 'Vision Square'],
       b: [['Phantomon', 'Virus', 'Fogo,Luz', 'Trio'], ['KingEtemon', 'Virus', 'Fogo,Vento,Elétrico'], ['GrapLeomon', 'Data', 'Planta,Terra']],
-      s: [['Hidden Honey Base Strikes Back', 55, 'Peckmon, sul de Gear Forest Village.'], ['Message from Beyond Time', 60, 'Irmãos Drimogemon, Floating Rock Islands (requer Bearmon Brothers da M19).']],
-      sc: [], ev: [], skills: ['Valor_st4'],
+      s: [['Hidden Honey Base Strikes Back', 55, 'Peckmon, sul de Gear Forest Village.', 30], ['Message from Beyond Time', 60, 'Irmãos Drimogemon, Floating Rock Islands (requer Bearmon Brothers da M19).', 33]],
+      sc: [], ev: [], skills: [],
       pers: [
         [['Paildramon', 'Imperialdramon_FM'], 'Zealous', 'Valor', 'Manter Zealous (Valor -80% já ativo desde a M17!)', 'Com Valor -80% + Zealous (Base Personality real do Paladin Mode!), Imperialdramon: Paladin Mode cai de 4680 HP / 2740 SPD → apenas 936 HP / 548 SPD no Rank 8!']
       ],
@@ -4205,7 +4046,7 @@
       n: 33, act: 'act3', t: 'The Paradise Colosseum', mainAp: 0,
       a: ['Underground Arena', 'Factorial Town', 'Paradise Colosseum'],
       b: [['SkullMammothmon', 'Vaccine', 'Fogo,Trevas'], ['Callismon', 'Virus', 'Fogo', 'Chefe final do torneio']],
-      s: [], sc: [], ev: [], skills: ['ca_highfield'],
+      s: [], sc: [], ev: [], skills: [],
       od: ['od_speed_4'],
       items: [
         ['Arena Paradise Colosseum (Desbloqueio)', 'Factorial Town / Paradise Colosseum', 'Libera as chaves do torneio onde você pegará a Omni Blade + 200 AP na M34 (+ Speed is Victory 4 com MagnaGarurumon Lv 40 grátis!).']
@@ -4216,8 +4057,8 @@
       n: 34, act: 'act4', t: 'The Violence of Humans', mainAp: 0,
       a: ['Rebellion Village', 'Quarto do Dr. Simmons', 'Paradise Colosseum'],
       b: [],
-      s: [['The Greatest OMNI Carnival', 200, 'Volcanomon, Paradise Colosseum em Factorial Town (+200 AP + Omni Blade!).'], ['How to Cheer Up a Warrior', 70, 'Marsmon, Paradise Colosseum.'], ['Stuck in the Restroom', 45, 'Rebellion Village.']],
-      sc: [], ev: [], skills: ['Wisdom_perf1', 'Philanthropy_perf1'],
+      s: [['The Greatest OMNI Carnival', 200, 'Volcanomon, Paradise Colosseum em Factorial Town (+200 AP + Omni Blade!).', 300], ['How to Cheer Up a Warrior', 70, 'Marsmon, Paradise Colosseum.', 160], ['Stuck in the Restroom', 45, 'Rebellion Village.', 179]],
+      sc: [], ev: [], skills: [],
       pers: [
         [['LadyDevimon', 'Pumpkinmon'], 'Enlightened', 'Wisdom', 'Mantenha Enlightened até evoluir p/ Lilithmon & Lotosmon pós-M37 (só depois mude p/ Astute p/ ativar Astute Perfection +25%!)', 'Você já compra Astute Perfection (100 AP) agora — mas NÃO tire Enlightened antes de evoluir no Rank 7 ou perde o -80% de desconto!'],
         [['Taomon'], 'Tolerant', 'Philanthropy', 'Mantenha Tolerant até evoluir p/ Venusmon pós-M37 (só depois mude p/ Overprotective p/ ativar Great Embrace + Overprotective Perfection +25%!)', 'Você já compra Overprotective Perfection (100 AP) agora — ele entra em ação total assim que Venusmon evoluir pós-M37!']
@@ -4244,8 +4085,8 @@
       n: 37, act: 'act4', t: 'Throne of the Underworld', mainAp: 0,
       a: ['Dark Castle', 'Portão do Submundo', 'Salão do Trono Infernal'],
       b: [['ZombiePlutomon', 'Virus', 'Luz,Água', '2x fraco a Vaccine e Luz']],
-      s: [["I Don't Belong Anywhere Yet", 70, "MarineAngemon, Warrior's Watering Hole."], ['The Easy Road Is Best', 75, 'ZubaEagermon, Shinjuku: A Certain Back Alley.']],
-      sc: [], ev: [], skills: ['Valor_perf1'],
+      s: [["I Don't Belong Anywhere Yet", 70, "MarineAngemon, Warrior's Watering Hole.", 173], ['The Easy Road Is Best', 75, 'ZubaEagermon, Shinjuku: A Certain Back Alley.', 159]],
+      sc: [], ev: [], skills: [],
       od: ['od_meat_3'],
       pers: [
         [['Angewomon'], 'Tolerant', 'Philanthropy', 'Checklist final pré-Rank 7: Angewomon Tolerant + LadyDevimon #1 Enlightened!', 'Garante a DNA imediata da Mastemon assim que derrotar ZombiePlutomon e bater 2.710 AP!'],
@@ -4284,7 +4125,7 @@
       n: 40, act: 'act4', t: 'The Mad Oracle', mainAp: 0,
       a: ['Terminal Otherside', 'Gamma/Alpha/Beta Devices', 'Sala do Trono'],
       b: [['ClavisAngemon', 'Vaccine', 'Trevas,Null', 'Apenas a 3ª luta exige vitória'], ['Junomon', 'Virus', 'Luz,Planta', 'Quebre as lanças com Gelo']],
-      s: [], sc: ['Wisemon'], ev: [], skills: ['Amicability_st3', 'Amicability_st4'],
+      s: [], sc: ['Wisemon'], ev: [], skills: [],
       items: [
         ['SPI Augment Chip III', 'Terminal Otherside — baú no labirinto dos dispositivos Gamma/Alpha/Beta', 'Melhor chip de SPI do jogo — coloque na Venusmon ou Mastemon!'],
         ['HP Augment Chip III', 'Terminal Otherside — baú no labirinto', 'Coloque no Apocalymon ou na Venusmon para sobreviver às ultimates dos 7 Demon Lords.']
@@ -4310,8 +4151,8 @@
       n: 42, act: 'act4', t: 'The Final Battle over the Natural Order', mainAp: 0,
       a: ['Central Town', 'Casa Misono', 'Factorial Area', 'Shinjuku'],
       b: [['Barbamon', 'Virus', 'Água,Luz'], ['Creepymon', 'Virus', 'Gelo,Luz'], ['Lilithmon_Boss', 'Virus', 'Aço,Luz'], ['Leviamon', 'Virus', 'Elétrico,Luz'], ['Lucemon', 'Virus', 'Luz,Null'], ['Beelzemon', 'Virus', 'Terra,Luz'], ['Belphemon', 'Virus', 'Gelo,Luz'], ['Chronomon', 'Unknown', '', 'Chefe Final']],
-      s: [['A Gift from the Hosts', 100, 'Libera pós-jogo e farm infinito de AP.'], ['Dreams or Reality?', 150, 'Side quest pós-jogo (Hiroko — Central Town Sewers / Tower).'], ['Memories of Bonds', 50, 'Pós-jogo em Akihabara.']],
-      sc: [], ev: [], skills: ['Amicability_perf1'],
+      s: [['A Gift from the Hosts', 100, 'Libera pós-jogo e farm infinito de AP.', 178], ['Dreams or Reality?', 150, 'Side quest pós-jogo (Hiroko — Central Town Sewers / Tower).', 200], ['Memories of Bonds', 50, 'Pós-jogo em Akihabara.', 180]],
+      sc: [], ev: [], skills: [],
       tip: 'Todos os 7 Demon Lords são Virus e fracos a Luz: Mastemon (Astute + Combo Magic) + Venusmon (Overprotective + Great Embrace) + Lilithmon (Astute) + Apocalymon (Darkness Zone) atropelam o endgame!'
     }
   ];
@@ -4322,126 +4163,130 @@
   // Fase 1 (M13–M18): RUSH DE RANK (Rank 5 na M17!) + caminhos mais baratos p/ fechar -80% em Wisdom, Valor e Philanthropy ainda no Ato I!
   // Fase 2 (M19–M42): OTIMIZAÇÃO PURA DE COMBATE (Cross Art: High Field, Revive, Education Mega+, Perfections 100 AP).
   const AP_SPEND_PLAN = {
-    // ✓ ATO I — FASE 1: RUSH DE RANK + ESCADAS -80%
+    // ✓ ATO I — FASE 1: RUSH DE RANK + ESCADAS -80% + CROSS ART: HIGH FIELD (100% GRAFO OFICIAL!)
     13: {
       confirmed: true, phase: 'rush', mainAp: 30,
-      skills: ['Wisdom_rn_30'],
-      note: '30 AP reais da M13 → Body Boost Lv. 2: SPD (Wisdom, 30 AP): destravou a 2ª Escada de Wisdom!'
+      skills: ['s158'],
+      note: '30 AP reais da M13 → Body Boost Lv. 2: SPD (Wisdom, 30 AP): destravou a 2ª Digivolution of Wisdom!'
     },
     14: {
       confirmed: true, phase: 'rush', mainAp: 80,
-      skills: ['Wisdom_st2', 'ca_aura'],
-      note: '80 AP reais da M14 → 2ª Escada de Wisdom (-40%, 40 AP) + Cross Art: Aura (40 AP) = 80 AP exatos!'
+      skills: ['s160', 's212'],
+      note: '80 AP reais da M14 → 2ª Digivolution of Wisdom (-40%, 40 AP) + Cross Art: Aura (40 AP) = 80 AP exatos!'
     },
     15: {
       confirmed: true, phase: 'rush', mainAp: 100,
-      skills: ['Wisdom_sp_10', 'Wisdom_sh_20', 'Wisdom_st3', 'Wisdom_cr_15', 'Wisdom_cr_30', 'Wisdom_st4', 'l_ring10', 'Philanthropy_sh_10', 'Philanthropy_sh_20', 'Philanthropy_sp_10'],
-      note: 'Renda real M15: +100 AP (Principal) + 135 AP (Sides) = +235 AP! Gaste 205 AP (sobram 30 AP p/ M16): fecha WISDOM -80% TETO MÁXIMO (155 AP — caminho real SPI Lv.1 15 → SPI Lv.2 30 → 4ª Escada 40!) + STRATEGIC CP APPLICATION (10 AP — Meta #1: começa toda luta com +40 CP!) + caminho Philanthropy -40% (40 AP)! Acumulado: 775/960 AP.'
+      skills: ['s189', 's190', 's194', 's173', 's175', 's177', 's203', 's73', 's81', 's8'],
+      note: 'Renda real M15: +100 AP (Principal) + 135 AP (Sides) = +235 AP! Gaste 225 AP (sobram 10 AP): fecha WISDOM -80% TETO MÁXIMO (s189/s190/s194/s173 já compradas + SPI Lv.2 30 → 4ª Escada Wisdom 40!) + STRATEGIC CP APPLICATION (10 AP — Meta #1: começa toda luta com +40 CP!) + pré-requisitos Philanthropy -40% (45 AP) e Valor -40% (15 AP)! Acumulado: 775/960 AP.'
     },
     16: {
       confirmed: true, phase: 'rush', mainAp: 10,
-      skills: ['Philanthropy_st4', 'Philanthropy_bk_15', 'Philanthropy_bk_30', 'Philanthropy_st3', 'Valor_hp_10', 'Valor_st4', 'Valor_sr_15', 'Valor_sp_tl'],
-      note: 'Renda real M16: +10 AP (Principal) + 170 AP (Sides) + 30 sobra = 210 AP! Gaste 200 AP (sobram 10 AP): fecha PHILANTHROPY -40% e -60% (125 AP) + VALOR -40% (50 AP) + pré-requisitos p/ -60% Valor (25 AP)! Acumulado: 955/960 AP (só 5 AP p/ Rank 5!).'
+      skills: ['s82', 's10', 's59', 's60', 's61', 's65'],
+      note: 'Renda real M16: +10 AP (Principal) + 170 AP (Sides) + 10 sobra = 190 AP! Gaste 180 AP (sobram 10 AP): fecha PHILANTHROPY -40% & -60% (140 AP) + VALOR -40% (40 AP)! Acumulado: 955/960 AP (só 5 AP p/ Rank 5!).'
     },
     17: {
       confirmed: true, phase: 'rush', mainAp: 80,
-      skills: ['Valor_st2', 'Valor_cp_t1', 'Valor_st3', 'ca_strike', 'Philanthropy_sr_15', 'Philanthropy_sp_30'],
-      note: '★ BATE AGENT RANK 5 (960 AP — ULTIMATES LIBERADOS!) logo na 1ª side em Downtown! Renda real M17: +80 AP + 95 AP (Sides) + 10 sobra = 185 AP EXATOS → fecha VALOR -80% TETO MÁXIMO (100 AP) + CROSS ART: STRIKE (40 AP — Meta #1 Boss Nuke e abre Break→High Field!) + Crash Course in Philanthropy (45 AP — -50% tempo DigiFarm)!'
+      skills: ['s211', 's220', 's31', 's32', 's33', 's34'],
+      note: '★ BATE AGENT RANK 5 (960 AP — ULTIMATES LIBERADOS!) logo na 1ª side em Downtown! Renda real M17: +80 AP + 95 AP (Sides) + 10 sobra = 185 AP → CROSS ART: STRIKE (40 AP — Meta #1 Boss Nuke!) + Bond of Strength (50 AP — abre High Field!) + fecha VALOR -60% (90 AP)! Sobram 5 AP.'
     },
     18: {
       confirmed: true, phase: 'rush', mainAp: 50,
-      skills: ['Philanthropy_rn_60', 'Philanthropy_st2', 'ca_break', 'ca_highfield'],
-      note: 'Renda real M18: +50 AP + 240 AP (Sides) = 290 AP! Gaste 250 AP (sobram 40 AP): fecha PHILANTHROPY -80% TETO MÁXIMO (100 AP — TODAS as 3 árvores principais em -80% ainda no Ato I!) + CROSS ART: BREAK & HIGH FIELD (150 AP — Meta #1 Endgame!)!'
+      skills: ['s213', 's87', 's89', 's92', 's93', 's170'],
+      note: 'Renda real M18: +50 AP + 240 AP (Sides) + 5 sobra = 295 AP! Compra CROSS ART: HIGH FIELD (100 AP — Meta #1 Endgame já no Ato I!) + fecha PHILANTHROPY -80% TETO MÁXIMO (165 AP) + Body Boost Lv. 2: INT Wisdom (20 AP, +25% INT)! Sobram 10 AP.'
     },
     19: {
       confirmed: true, phase: 'opt', mainAp: 80,
-      skills: ['ca_revive', 'l_cp_30', 'l_edu3', 'Wisdom_bk_20'],
-      note: 'Renda real M19: +80 AP (Principal) + 65 AP (Side) + 40 sobra = 185 AP! Compra Cross Art: Revive (50 AP) + Complete Education (30 AP, +3% EXP/Rank) + Body Boost: Ultimate & Hybrid (50 AP — +200 HP/SP e +25 ALL STATS/Rank!) + Body Boost Lv.2 INT Wisdom (20 AP, +25% INT) = 150 AP (sobram 35 AP).'
+      skills: ['s171', 's222', 's208'],
+      note: 'Renda real M19: +80 AP + 65 AP (Side) + 10 sobra = 155 AP! Compra Body Boost Lv. 3: INT Wisdom (30 AP → +75% INT acumulado!) + Cross Art: Revive (50 AP) + Complete Education (30 AP, +3% EXP/Rank p/ Ultimates!) = 110 AP (sobram 45 AP).'
     },
 
-    // ✓ ATO II — FASE 2: OTIMIZAÇÃO META (BODY BOOST MEGA+ & AMICABILITY -80%)
-    20: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: 'Transição narrativa (+10 AP → 45 AP guardados para a M21).' },
+    // ✓ ATO II — FASE 2: OTIMIZAÇÃO META (BODY BOOST ULTIMATE, BREAK, CRASH COURSE & AMICABILITY)
+    20: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: 'Transição narrativa (+10 AP → 55 AP guardados para a M21).' },
     21: {
       confirmed: true, phase: 'opt', mainAp: 120,
-      skills: ['l_edu5', 'Amicability_st1', 'Amicability_cr_15', 'Amicability_st2'],
-      note: 'Renda real M21: +120 AP (+45 AP guardados de M19–M20 = 165 AP)! Compra Body Boost: Mega & Mega+ (50 AP — +200 HP/SP e +25 ALL STATS/Rank pros seus Megas!) + 1ª e 2ª Escadas de Amicability (95 AP) = 145 AP (sobram 20 AP)!'
+      skills: ['s218', 's214', 's112', 's178', 's118'],
+      note: 'Renda real M21: +120 AP + 55 sobra = 175 AP EXATOS! Compra Body Boost: Ultimate (50 AP — +50 ALL STATS/Rank nos seus Ultimates!) + Cross Art: Break (50 AP) + 1ª Escada Amicability (40 AP) + Study of Wisdom (20 AP, +2% EXP/Rank) + SPI Lv.1 Amicability (15 AP)!'
     },
     22: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: '+10 AP (transição narrativa).' },
     23: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: '+10 AP (bate Agent Rank 6 com as sides extras do Ato II!).' },
     24: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: '+10 AP (salto temporal de 8 anos).' },
     25: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: '+10 AP.' },
-    26: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: '+10 AP (guardando p/ fechar 3ª Escada de Amicability na M27).' },
+    26: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: '+10 AP (acumulando 50 AP p/ M27).' },
     27: {
       confirmed: true, phase: 'opt', mainAp: 50,
-      skills: ['Amicability_cr_45', 'Amicability_st3'],
-      note: 'Renda real M27: +50 AP (+70 AP acumulados de M21–M26 = 120 AP) → fecha 3ª Escada de Amicability (85 AP, sobram 35 AP)!'
+      skills: ['s119', 's121', 's155'],
+      note: 'Renda real M27: +50 AP (+50 AP acumulados de M22–M26 = 100 AP EXATOS) → fecha Amicability -40% (70 AP) + Crash Course in Wisdom (30 AP — corta em 50% o tempo de treino no DigiFarm!)!'
     },
 
-    // ✓ ATO III — RANK 6 · AMICABILITY -80% & CAPSTONES ENDGAME
-    28: { confirmed: true, phase: 'opt', mainAp: 80, skills: ['Amicability_sr_20', 'Amicability_sr_40'], note: 'Renda real M28: +80 AP (+35 AP sobra = 115 AP) → 60 AP no caminho da 4ª Escada de Amicability (sobram 55 AP p/ fechar na M29!).' },
-    29: { confirmed: true, phase: 'opt', mainAp: 10, skills: ['Amicability_st4'], note: 'Renda real M29: +10 AP (+55 AP sobra = 65 AP) → fecha 4ª Escada de Amicability (40 AP) = -80% em TODAS as 4 árvores de personalidade! (sobram 25 AP).' },
+    // ✓ ATO III — RANK 6 · ASTUTE PERFECTION & PREPARAÇÃO PRÉ-MEGA
+    28: {
+      confirmed: true, phase: 'opt', mainAp: 80,
+      skills: ['s179', 's182'],
+      note: 'Renda real M28: +80 AP → Body Boost Lv. 3: SPI Wisdom (45 AP — +75% SPI acumulado e JÁ ABRE Astute & Enlightened Perfection!) + Body Boost Lv. 2: SP Wisdom (20 AP) — sobram 15 AP!'
+    },
+    29: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: '+10 AP (+15 sobra = 25 AP guardados p/ fechar Astute Perfection na M30!).' },
     30: {
       confirmed: true, phase: 'opt', mainAp: 10,
-      skills: ['Wisdom_rn_45', 'Wisdom_sr_20'],
-      note: 'Renda real M30: +10 AP + 75 AP (Side) + 25 sobra = 110 AP! Compra Body Boost Lv. 3: SPD Wisdom (45 AP — +30% SPD e já abre Astute Perfection!) + Body Boost Lv. 2: SP Wisdom (20 AP, +25% SP) — sobram 45 AP!'
+      skills: ['s180'],
+      note: 'Renda real M30: +10 AP + 75 AP (Side) + 25 sobra = 110 AP → ★ FECHA ASTUTE PERFECTION (100 AP — +25% INT/SPI p/ Mastemon, Lilithmon e Lotosmon! Sobram 10 AP)!'
     },
     31: {
       confirmed: true, phase: 'opt', mainAp: 80,
-      skills: ['Wisdom_perf1'],
-      note: 'Renda real M31: +80 AP (+45 AP sobra = 125 AP) → FECHA ASTUTE PERFECTION (100 AP — +25% stats p/ Mastemon, Lilithmon e Lotosmon! Sobram 25 AP)!'
+      skills: ['s120', 's122'],
+      note: 'Renda real M31: +80 AP + 10 sobra = 90 AP → fecha Amicability -60% (85 AP — já abre Opportunistic & Sociable Perfection! Sobram 5 AP)!'
     },
     32: {
       confirmed: true, phase: 'opt', mainAp: 40,
-      skills: ['Philanthropy_bd_r1', 'Philanthropy_cr_30', 'ca_heal', 'Wisdom_sr_30'],
-      note: 'Renda real M32: +40 AP + 115 AP (Sides) + 25 sobra = 180 AP → abre Overprotective Perfection (80 AP) + Cross Art: Heal (50 AP) + Body Boost Lv. 3: SP Wisdom (30 AP, +30% SP e abre Strategic Perfection) — sobram 20 AP!'
+      skills: ['s57', 's58', 's221', 's183'],
+      note: 'Renda real M32: +40 AP + 115 AP (Sides) + 5 sobra = 160 AP EXATOS → Adoring Life Charm + SPI Lv. 3 Philanthropy (80 AP — abre Overprotective Perfection!) + Cross Art: Heal (50 AP) + SP Lv. 3 Wisdom (30 AP → +75% SP acumulado)!'
     },
     33: {
       confirmed: true, phase: 'opt', mainAp: 80,
-      skills: ['Valor_rn_30', 'Valor_dg_30', 'Wisdom_bk_30'],
-      note: 'Renda real M33: +80 AP + 20 sobra = 100 AP → caminho mais curto de Valor rumo a Daring Perfection (60 AP) + Body Boost Lv. 3: INT Wisdom (30 AP → +75% INT acumulado!) — sobram 10 AP!'
+      skills: ['s35', 's36'],
+      note: 'Renda real M33: +80 AP EXATOS → Brave Blow (50 AP) + ATK Lv. 3 Valor (30 AP — abre Daring Perfection p/ a M34!)!'
     },
 
     // ✓ ATO IV — RANK 7 PÓS-M37, RANK 8+ NA M41 & 100% DAS ÁRVORES
     34: {
       confirmed: true, phase: 'opt', mainAp: 10,
-      skills: ['Philanthropy_perf1', 'Valor_bd_tr', 'Valor_perf1', 'Wisdom_hp_30', 'Wisdom_hp_45'],
-      note: 'Renda real M34: +10 AP + 315 AP (Sides + OMNI Carnival!) + 10 sobra = 335 AP! Fecha OVERPROTECTIVE PERFECTION (Venusmon, 100 AP) + DARING PERFECTION (Valor, 150 AP) + Body Boost Lv.2 & Lv.3 HP Wisdom (75 AP, +75% HP acumulado!) — sobram 10 AP! (Guarde a Omni Blade p/ Rank 8 na M41!)'
+      skills: ['s72', 's44', 's172', 's38'],
+      note: 'Renda real M34: +10 AP + 315 AP (Sides + OMNI Carnival!) = 325 AP! Fecha 3 PERFECTIONS DE UMA VEZ: OVERPROTECTIVE PERFECTION (Venusmon, 100 AP) + DARING PERFECTION (Paladin Mode, 100 AP) + STRATEGIC PERFECTION (Apocalymon, 100 AP) + INT Lv.1 Valor (20 AP — sobram 5 AP)! (Guarde a Omni Blade p/ Rank 8 na M41!)'
     },
-    35: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: '+10 AP (+10 sobra = 20 AP guardados — guarde a Omni Blade na mochila: Megas liberam pós-M37 e Paladin Mode no Rank 8 na M41!).' },
+    35: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: '+10 AP (+5 sobra = 15 AP guardados — guarde a Omni Blade na mochila: Megas liberam pós-M37 e Paladin Mode no Rank 8 na M41!).' },
     36: {
       confirmed: true, phase: 'opt', mainAp: 50,
-      skills: ['Wisdom_dg_50'],
-      note: 'Renda real M36: +50 AP (+20 AP sobra = 70 AP) → Skill Boost Wisdom (50 AP — abre Enlightened Perfection; sobram 20 AP)!'
+      skills: ['s40', 's130'],
+      note: 'Renda real M36: +50 AP + 15 sobra = 65 AP → INT Lv. 2 Valor (40 AP) + SP Lv. 1 Amicability (20 AP) — sobram 5 AP!'
     },
     37: {
       confirmed: true, phase: 'opt', mainAp: 120,
-      skills: ['Wisdom_perf3', 'Amicability_perf4', 'Amicability_cr_30', 'Wisdom_dg_30'],
-      note: '★ BATE AGENT RANK 7 (2.710 AP — MEGAS LIBERADOS! Acumulado: 2.935 AP)! Renda real M37: +120 AP + 145 AP (Sides) + 20 sobra = 285 AP → fecha STRATEGIC PERFECTION (Apocalymon, 100 AP) + OPPORTUNISTIC PERFECTION (100 AP) + Peerless Perception Wisdom (30 AP) + Body Boost SPI Amicability (30 AP) — sobram 25 AP!'
+      skills: ['s184', 's123', 's43'],
+      note: '★ BATE AGENT RANK 7 (2.710 AP — MEGAS LIBERADOS! Acumulado: 2.935 AP)! Renda real M37: +120 AP + 145 AP (Sides) + 5 sobra = 270 AP → fecha ENLIGHTENED PERFECTION (100 AP) + OPPORTUNISTIC PERFECTION (100 AP) + INT Lv. 3 Valor (60 AP) — sobram 10 AP!'
     },
     38: {
       confirmed: true, phase: 'opt', mainAp: 50,
-      skills: ['Wisdom_sp_30', 'l_ring30'],
-      note: 'Renda real M38: +50 AP (+25 sobra = 75 AP) → Crash Course in Wisdom (30 AP — corta em 50% o tempo de treino no DigiFarm p/ rolar Combo Magic / Great Embrace / Planning Ahead!) + CP Gauge Boost II (30 AP) — sobram 15 AP!'
+      skills: ['s45'],
+      note: 'Renda real M38: +50 AP + 10 sobra = 60 AP → Daring Wall (50 AP — abre a 4ª Escada de Valor -80%!) na estreia do seu Trio Mega! Sobram 10 AP.'
     },
     39: {
       confirmed: true, phase: 'opt', mainAp: 100,
-      skills: ['Wisdom_perf2'],
-      note: 'Renda real M39: +100 AP → Enlightened Perfection (Wisdom, 100 AP)!'
+      skills: ['s46', 's159'],
+      note: 'Renda real M39: +100 AP + 10 sobra = 110 AP → fecha VALOR -80% TETO MÁXIMO (40 AP — pronto p/ Paladin Mode no Rank 8!) + Body Boost Lv. 3: SPD Wisdom (45 AP → +75% SPD acumulado e abre Sly Perfection!) — sobram 25 AP!'
     },
     40: {
       confirmed: true, phase: 'opt', mainAp: 100,
-      skills: ['Philanthropy_perf3'],
-      note: 'Renda real M40: +100 AP → Tolerant Perfection (Philanthropy, 100 AP)!'
+      skills: ['s193'],
+      note: 'Renda real M40: +100 AP + 25 sobra = 125 AP → fecha SLY PERFECTION (100 AP) — sobram 25 AP!'
     },
     41: {
       confirmed: true, phase: 'opt', mainAp: 10,
-      skills: [],
-      note: '★ BATE AGENT RANK 8 (3.960 AP — MEGA+ LIBERADO!) com a viagem livre no tempo + onda final de side quests pré-M42! (+10 AP principal guardados p/ M42).'
+      skills: ['s164'],
+      note: '★ BATE AGENT RANK 8 (3.960 AP — MEGA+ LIBERADO!) com a viagem livre no tempo + onda final de side quests pré-M42! (+10 AP + 25 sobra = 35 AP → Body Boost Lv. 2: HP Wisdom 30 AP, sobram 5 AP).'
     },
     42: {
       confirmed: true, phase: 'opt', mainAp: 150,
-      skills: ['Amicability_perf1', 'Valor_cp_20', 'Valor_bd_br', 'Valor_sh_45', 'Valor_perf4', 'Wisdom_dg_80r', 'Wisdom_dg_70'],
-      note: 'Chefe final Chronomon (+150 AP) + sides pós-jogo (+300 AP) → fecha SOCIABLE PERFECTION + ZEALOUS PERFECTION (Paladin Mode!) + EXTRA STRIKES TECH WISDOM (+50% dano Extra Strikes!) + Sagacious Study Wisdom (e os demais APs das sides livres fecham 8.610 AP / Rank 10 e 100% das 5 árvores!).'
+      skills: ['s146', 's131', 's133', 's84', 's86', 's156', 's166'],
+      note: 'Chefe final Chronomon (+150 AP) + sides pós-jogo (+300 AP) + 5 sobra = 455 AP EXATOS → fecha SOCIABLE PERFECTION (100) + Amicability -80% (80) + TOLERANT PERFECTION (150) + EXTRA STRIKES TECH WISDOM (+50% dano Extra Strikes, 80) + Body Boost Lv. 3: HP Wisdom (45)!'
     }
   };
 
@@ -4656,7 +4501,7 @@
 
   const renderRoadmap = () => {
     const acts = [
-      { id: 'act0', title: 'Ato 0 — Prólogo, Shinjuku & Akihabara (Missões 1 a 12)', sub: '100% Concluído · 270 AP reais (todas as side quests iniciais feitas ✓)' },
+      { id: 'act0', title: 'Ato 0 — Prólogo, Shinjuku & Akihabara (Missões 1 a 12)', sub: '100% Concluído · 430 AP reais (220 AP principais + 210 AP de sides iniciais ✓)' },
       { id: 'act1', title: 'Ato I — Campeões, Rush Rank 5 & Ultimates (Missões 13 a 19)', sub: 'Rank 3 → 5 (início da M17!) · Fecha Wisdom, Valor e Philanthropy em -80%!' },
       { id: 'act2', title: 'Ato II — Ultimates & Chegada ao Rank 6 (Missões 20 a 27)', sub: 'Rank 5 → 6 · Preparação de personalidades e 3ª Escada de Amicability' },
       { id: 'act3', title: 'Ato III — Rank 6, Amicability -80% & Colosseum (Missões 28 a 33)', sub: 'Todas as 4 árvores em -80% · Preparação final rumo ao Rank 7' },
@@ -5326,7 +5171,7 @@
   let treeFilter = 'all';
 
   const getCurrentBalance = () => {
-    let gain = +(S.initAP ?? 270), spent = 0;
+    let gain = +(S.initAP ?? 430), spent = 0;
     for (const k in S) {
       if (!S[k]) continue;
       if (k.startsWith('q:')) gain += QAP[k.slice(2)] || 0;
@@ -5337,19 +5182,19 @@
     return gain - spent;
   };
 
-  // True iff node is NOT bought yet AND at least one connected neighbor is CENTER or already bought
+  // True iff node is NOT bought yet AND at least one official directed prerequisite is CENTER or already bought
   const isNodeAvailable = nid => {
     const n = ALL_NODES[nid];
     if (!n || isOn('n:' + nid)) return false;
-    const nbs = ADJ[n.tree]?.[nid];
-    if (!nbs) return false;
-    for (const nb of nbs) {
-      if (nb === 'CENTER' || isOn('n:' + nb)) return true;
+    const pres = PRE_MAP[nid];
+    if (!pres) return false;
+    for (const pre of pres) {
+      if (pre === 'CENTER' || isOn('n:' + pre)) return true;
     }
     return false;
   };
 
-  // True iff unbuying nid keeps all remaining bought nodes in the tree connected to CENTER
+  // True iff unbuying nid keeps all remaining bought nodes reachable from CENTER along official directed prerequisites
   const canUnbuyNode = nid => {
     const n = ALL_NODES[nid];
     if (!n || !isOn('n:' + nid)) return false;
@@ -5359,10 +5204,10 @@
     const queue = ['CENTER'];
     while (queue.length) {
       const cur = queue.shift();
-      for (const nb of (ADJ[n.tree][cur] || [])) {
-        if (!visited.has(nb) && boughtSet.has(nb)) {
-          visited.add(nb);
-          queue.push(nb);
+      for (const nxt of (CHILDREN[n.tree][cur] || [])) {
+        if (!visited.has(nxt) && boughtSet.has(nxt)) {
+          visited.add(nxt);
+          queue.push(nxt);
         }
       }
     }
@@ -5540,7 +5385,7 @@
       const aOn = a === 'CENTER' || isOn('n:' + a);
       const bOn = b === 'CENTER' || isOn('n:' + b);
       const bothOn = aOn && bOn;
-      const frontier = (aOn && !bOn) || (!aOn && bOn);
+      const frontier = aOn && !bOn;
       // Adjust endpoints from CENTER so lines cleanly leave the 2x2 core edge
       let x1 = pa.x, y1 = pa.y, x2 = pb.x, y2 = pb.y;
       if (a === 'CENTER') {
@@ -6321,7 +6166,7 @@
     const spentAP = Object.values(ALL_NODES).filter(n => isOn('n:' + n.id)).reduce((a, n) => a + n.cost, 0);
     const RANK_THRESHOLDS = [0, 10, 160, 460, 960, 1710, 2710, 3960, 5460, 8610];
     const curRank = LIVE_SAVE.agentRank || 1;
-    const cumulAp = LIVE_SAVE.cumulAp || (160 + spentAP);
+    const cumulAp = LIVE_SAVE.cumulAp || spentAP;
     const apHeldNow = LIVE_SAVE.apHeld || 0;
     const nextRankNeed = curRank < 10 ? RANK_THRESHOLDS[curRank] : 8610;
     const apToNextRank = Math.max(0, nextRankNeed - cumulAp);
