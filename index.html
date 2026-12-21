@@ -1607,6 +1607,8 @@
   .skill-node-g.state-bought:hover { filter: brightness(1.12) drop-shadow(0 0 10px rgba(246, 197, 83, 0.65)); }
   .skill-node-g.state-locked { opacity: 0.34; cursor: not-allowed; }
   .skill-node-g.state-locked:hover { opacity: 0.56; filter: none; }
+  .skill-node-g.state-avail-poor { opacity: 0.68; cursor: not-allowed; }
+  .skill-node-g.state-avail-poor:hover { opacity: 0.9; filter: none; }
   .skill-node-g.dimmed { opacity: 0.12 !important; }
   .tree-tab-btn .t-crest { width: 18px; height: 18px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
   .tree-tab-btn .t-cnt {
@@ -3179,56 +3181,100 @@
     }
   };
 
-  // Compact node builder for the 4 personality trees (exact 1:1 coords, icons & AP costs from the 5 game screenshots)
-  const makePersNodes = (tr, statA, statB, specs) => specs.map(([id, col, row, icon, cost, name, desc, extra]) => ({
-    id, col, row, icon, cost,
-    name: name || (
-      icon === 'stairs' ? `Digivolution of ${tr} (-20%)` :
-      icon === 'up_arrow' ? `${tr} Perfection` :
-      icon === 'sword' ? `${statA} Boost (${tr})` :
-      icon === 'shield' ? `${statB} Guard (${tr})` :
-      icon === 'heart' ? `HP Vitality (${tr})` :
-      icon === 'star' ? `Talent Spark (${tr})` :
-      icon === 'run' ? `Quick Step (${tr})` :
-      icon === 'book' ? `Study of ${tr}` :
-      icon === 'crit' ? `Critical Focus (${tr})` :
-      icon === 'sp_wave' ? `Spirit Flow (${tr})` :
-      icon === 'cp_c' ? `CP Efficiency (${tr})` :
-      icon === 'digi_pixel' ? `Awakening Potential (${tr})` :
-      `Deep Bond of ${tr}`
-    ),
-    desc: desc || (
-      icon === 'stairs' ? `Reduz em 20% os requisitos de stats para evoluir Digimons ${tr} (acumula até -80%).` :
-      icon === 'up_arrow' ? `Bônus supremo Endgame (+25% em atributos) para Digimons ${tr}.` :
-      icon === 'sword' ? `Aumenta permanentemente ${statA} dos Digimons ${tr}.` :
-      icon === 'shield' ? `Aumenta permanentemente ${statB} e resistência dos Digimons ${tr}.` :
-      icon === 'heart' ? `Aumenta o HP máximo dos Digimons ${tr}.` :
-      icon === 'star' ? `Aumenta bônus de atributos ao subir de nível para Digimons ${tr}.` :
-      icon === 'run' ? `Aumenta a velocidade (SPD) dos Digimons ${tr} na ordem de turnos.` :
-      icon === 'book' ? `Aumenta o EXP ganho por Digimons ${tr} no time.` :
-      icon === 'crit' ? `Aumenta taxa de crítico e precisão dos Digimons ${tr}.` :
-      icon === 'sp_wave' ? `Reduz custo / amplia recuperação de SP de Digimons ${tr}.` :
-      icon === 'cp_c' ? `Amplia o ganho de CP em batalha com Digimons ${tr}.` :
-      icon === 'digi_pixel' ? `Eleva Talent e bônus de stats na conversão/evolução de Digimons ${tr}.` :
-      `Fortalece a afinidade e o ganho de Bond/treino de Digimons ${tr}.`
-    ),
-    isStair: icon === 'stairs',
-    isApex: icon === 'up_arrow' && cost === 100,
-    ...(extra || {})
-  }));
+  // Compact node builder for the 4 personality trees (exact 1:1 coords, icons, real in-game Lv.1/2/3 tiers & AP costs)
+  const makePersNodes = (tr, statA, statB, specs) => {
+    const STAT_ICONS = new Set(['sword', 'shield', 'heart', 'star', 'run', 'book', 'crit']);
+    const sortedCostsByIcon = {};
+    specs.forEach(([, , , icon, cost]) => {
+      if (!STAT_ICONS.has(icon)) return;
+      if (!sortedCostsByIcon[icon]) sortedCostsByIcon[icon] = [];
+      sortedCostsByIcon[icon].push(cost);
+    });
+    Object.values(sortedCostsByIcon).forEach(arr => arr.sort((a, b) => a - b));
+    const usedRankIdx = {};
+
+    return specs.map(([id, col, row, icon, cost, name, desc, extra]) => {
+      const farmAxis = tr === 'Valor' ? 'Heart / Affection'
+        : tr === 'Philanthropy' ? 'Understanding / Affection'
+        : tr === 'Amicability' ? 'Heart / Companionship'
+        : 'Understanding / Companionship';
+      let tierIdx = 0;
+      if (STAT_ICONS.has(icon)) {
+        const arr = sortedCostsByIcon[icon] || [cost];
+        let idx = arr.indexOf(cost);
+        // Handle ties (if any two nodes of same icon share a cost)
+        const key = `${icon}:${cost}`;
+        const bump = usedRankIdx[key] || 0;
+        usedRankIdx[key] = bump + 1;
+        tierIdx = Math.min(2, Math.max(0, idx + bump));
+      }
+      const tierLbl = `Lv. ${tierIdx + 1}`;
+      const tierPct = tierIdx === 0 ? '+20%' : (tierIdx === 1 ? '+25%' : '+30%');
+      const digiName = cost === 30 ? `Peerless Perception: ${tr}`
+        : cost === 50 ? `Skill Boost: ${tr}`
+        : cost === 70 ? `Sagacious Study: ${tr}`
+        : cost === 80 ? `Extra Strikes Tech: ${tr}`
+        : cost === 90 ? `Awakening Sagacity: ${tr}`
+        : `Awakening Potential (${tr})`;
+      const digiDesc = cost === 30 ? `Aumenta a chance de aprender Personality Skills raras para Digimons ${tr}.`
+        : cost === 50 ? `Fortalece afinidade, ganho de stats e conversão de Digimons ${tr}.`
+        : cost === 70 ? `Aumenta a taxa de ganho de Talent para Digimons ${tr}.`
+        : cost === 80 ? `Aumenta em +50% o dano de Extra Strikes de Digimons ${tr}.`
+        : cost === 90 ? `Concede Talent inicial +5 por geração ao converter/evoluir Digimons ${tr}.`
+        : `Eleva Talent e bônus de stats na conversão/evolução de Digimons ${tr}.`;
+      return {
+        id, col, row, icon, cost,
+        name: name || (
+          icon === 'stairs' ? `Digivolution of ${tr} (-20%)` :
+          icon === 'up_arrow' ? `${tr} Perfection` :
+          icon === 'sword' ? `Body Boost ${tierLbl}: ATK (${tr})` :
+          icon === 'shield' ? `Body Boost ${tierLbl}: DEF (${tr})` :
+          icon === 'heart' ? `Body Boost ${tierLbl}: HP (${tr})` :
+          icon === 'star' ? `Body Boost ${tierLbl}: SP (${tr})` :
+          icon === 'run' ? `Body Boost ${tierLbl}: SPD (${tr})` :
+          icon === 'book' ? `Body Boost ${tierLbl}: INT (${tr})` :
+          icon === 'crit' ? `Body Boost ${tierLbl}: SPI (${tr})` :
+          icon === 'sp_wave' ? (cost <= 15 ? `Farm Adaptation: ${tr}` : `Crash Course in ${tr}`) :
+          icon === 'cp_c' ? `Study of ${tr}` :
+          icon === 'digi_pixel' ? digiName :
+          `Combat Doctrine / Trait (${tr})`
+        ),
+        desc: desc || (
+          icon === 'stairs' ? `Reduz em 20% os requisitos de stats para evoluir Digimons ${tr} quando a personalidade bate (acumula até -80%).` :
+          icon === 'up_arrow' ? `Bônus supremo Endgame (+25% em 2 atributos-chave) exclusivo para Digimons da personalidade correspondente em ${tr}.` :
+          icon === 'sword' ? `Aumenta permanentemente o ATK dos Digimons ${tr} em ${tierPct}.` :
+          icon === 'shield' ? `Aumenta permanentemente o DEF dos Digimons ${tr} em ${tierPct}.` :
+          icon === 'heart' ? `Aumenta permanentemente o HP máximo dos Digimons ${tr} em ${tierPct}.` :
+          icon === 'star' ? `Aumenta permanentemente o SP máximo dos Digimons ${tr} em ${tierPct}.` :
+          icon === 'run' ? `Aumenta permanentemente a SPD dos Digimons ${tr} em ${tierPct}.` :
+          icon === 'book' ? `Aumenta permanentemente o INT dos Digimons ${tr} em ${tierPct}.` :
+          icon === 'crit' ? `Aumenta permanentemente o SPI dos Digimons ${tr} em ${tierPct}.` :
+          icon === 'sp_wave' ? (cost <= 15
+            ? `No DigiFarm, a personalidade de Digimons ${tr} tende a se deslocar para ${farmAxis} durante o treino.`
+            : `Reduz em 50% o tempo de treino no DigiFarm para Digimons ${tr}.`) :
+          icon === 'cp_c' ? `EXP +2% por Agent Rank para Digimons ${tr} no time e na Box.` :
+          icon === 'digi_pixel' ? digiDesc :
+          `Passiva exclusiva de personalidade em ${tr} (custo de SP -1%/Rank, barreira mágica ou bônus de equipamento).`
+        ),
+        isStair: icon === 'stairs',
+        isApex: icon === 'up_arrow' && cost === 100,
+        ...(extra || {})
+      };
+    });
+  };
 
   const TREES = {
-    // 23 nodes + 1 Core (Cross Art: Field, 0 AP) = 24 (exact 1:1 from in-game screenshot)
+    // 23 nodes + 1 Core (Cross Art: Field, 0 AP) = 24 (exact 1:1 from in-game screenshot & Steam/Wiki meta)
     Loyalty: [
-      { id: 'l_edu5', col: 3, row: 1, icon: 'up_arrow', cost: 50, name: 'Education: Mega & Mega+', desc: '+EXP passivo escalável com Agent Rank para Megas e Mega+.' },
-      { id: 'l_edu1', col: 1, row: 2, icon: 'up_arrow', cost: 50, name: 'Education: In-Training & Rookie', desc: '+EXP passivo escalável com Agent Rank para In-Training e Rookies.' },
-      { id: 'l_cp_d', col: 2, row: 2, icon: 'cp_c', cost: 10, name: 'CP Charge Mastery II', desc: 'Aumenta significativamente a carga de CP ao agir com o time.' },
-      { id: 'l_cp_b', col: 3, row: 2, icon: 'cp_c', cost: 5, name: 'Lesson in Rearing', desc: 'EXP +1% por Agent Rank para todos os Digimons (Time e Box).' },
-      { id: 'l_edu2', col: 1, row: 3, icon: 'up_arrow', cost: 50, name: 'Education: Champion', desc: '+EXP passivo escalável com Agent Rank para Champions e Armor.' },
-      { id: 'l_cp_c', col: 2, row: 3, icon: 'cp_c', cost: 10, name: 'CP Charge Mastery I', desc: 'Gera CP extra ao explorar fraquezas elementais.' },
-      { id: 'l_cp_a', col: 3, row: 3, icon: 'cp_c', cost: 5, name: 'Agent CP Link', desc: 'Nó inicial da ala esquerda do Agente: amplia ganho base de CP e conecta aos ramos de EXP.' },
-      { id: 'l_edu3', col: 1, row: 4, icon: 'up_arrow', cost: 50, name: 'Education: Ultimate & Hybrid', desc: '+EXP passivo escalável com Agent Rank para Ultimates e Hybrids.' },
-      { id: 'l_cp_30', col: 2, row: 4, icon: 'cp_c', cost: 30, name: 'CP Overcharge', desc: 'Maximiza o acúmulo de CP durante cadeias de combo e libera Education: Ultimate.' },
+      { id: 'l_edu5', col: 3, row: 1, icon: 'up_arrow', cost: 50, name: 'Body Boost: Mega & Mega+', desc: '+200 HP/SP e +25 em TODOS os stats por Agent Rank para Digimons Mega e Mega+!' },
+      { id: 'l_edu1', col: 1, row: 2, icon: 'up_arrow', cost: 50, name: 'Body Boost: In-Training & Rookie', desc: '+200 HP/SP e +25 em TODOS os stats por Agent Rank para In-Training e Rookies.' },
+      { id: 'l_cp_d', col: 2, row: 2, icon: 'cp_c', cost: 10, name: 'Rookie Education', desc: 'EXP +3% por Agent Rank para Digimons Rookie.' },
+      { id: 'l_cp_b', col: 3, row: 2, icon: 'cp_c', cost: 5, name: 'In-Training Education', desc: 'EXP +3% por Agent Rank para Digimons In-Training.' },
+      { id: 'l_edu2', col: 1, row: 3, icon: 'up_arrow', cost: 50, name: 'Body Boost: Champion & Armor', desc: '+200 HP/SP e +25 em TODOS os stats por Agent Rank para Champions e Armor.' },
+      { id: 'l_cp_c', col: 2, row: 3, icon: 'cp_c', cost: 10, name: 'Mature Education', desc: 'EXP +3% por Agent Rank para Digimons Champion e Armor.' },
+      { id: 'l_cp_a', col: 3, row: 3, icon: 'cp_c', cost: 5, name: 'Lesson in Rearing', desc: 'EXP +1% por Agent Rank para TODOS os Digimons (Time e Box) — abre toda a ala de EXP e Body Boost por estágio.' },
+      { id: 'l_edu3', col: 1, row: 4, icon: 'up_arrow', cost: 50, name: 'Body Boost: Ultimate & Hybrid', desc: '+200 HP/SP e +25 em TODOS os stats por Agent Rank para Ultimates e Hybrids!' },
+      { id: 'l_cp_30', col: 2, row: 4, icon: 'cp_c', cost: 30, name: 'Complete Education', desc: 'EXP +3% por Agent Rank para Ultimates e Hybrids (e abre Body Boost: Ultimate & Hybrid!).' },
 
       { id: 'ca_break', col: 7, row: 0, icon: 'cross_plus', cost: 50, isCross: true, name: 'Cross Art: Break', desc: 'Dano em área + reduz ATK, DEF, INT e SPI dos inimigos por 4 turnos.' },
       { id: 'ca_highfield', col: 9, row: 0, icon: 'cross_double', cost: 100, isCross: true, isApex: true, name: 'Cross Art: High Field', desc: 'Aumenta muito todos os stats do time por 3 turnos e anula dano físico/mágico por 1 turno!' },
@@ -3261,7 +3307,7 @@
       ['Valor_sp_tl', 3, 1, 'sp_wave', 10],
       ['Valor_sr_15', 4, 1, 'star', 15],
       ['Valor_sr_30', 5, 1, 'star', 30],
-      ['Valor_cp_r1', 6, 1, 'cp_c', 10, 'CP Efficiency I (Valor)'],
+      ['Valor_cp_r1', 6, 1, 'cp_c', 10, 'Study of Valor I'],
       ['Valor_rn_45', 7, 1, 'run', 45],
       ['Valor_bd_tr', 8, 1, 'bond_valor', 50],
 
@@ -3269,13 +3315,13 @@
       ['Valor_bk_60', 1, 2, 'book', 60],
       ['Valor_bk_40', 2, 2, 'book', 40],
       ['Valor_bk_20', 3, 2, 'book', 20],
-      ['Valor_run1', 6, 2, 'run', 10, 'Quick Step I (Valor)'],
+      ['Valor_run1', 6, 2, 'run', 10, 'Body Boost Lv. 1: SPD (Valor)'],
       ['Valor_rn_30', 7, 2, 'run', 30],
       ['Valor_dg_30', 8, 2, 'digi_pixel', 30],
 
       ['Valor_sw_20', 2, 3, 'sword', 20],
       ['Valor_sw_10', 3, 3, 'sword', 10],
-      ['Valor_sh1', 6, 3, 'shield', 10, 'DEF Guard I (Valor)'],
+      ['Valor_sh1', 6, 3, 'shield', 10, 'Body Boost Lv. 1: DEF (Valor)'],
       ['Valor_st1', 7, 3, 'stairs', 40, '1ª Digivolution of Valor (-20%)'],
       ['Valor_sh_30', 8, 3, 'shield', 30],
 
@@ -3317,7 +3363,7 @@
       ['Philanthropy_sp_30', 3, 1, 'sp_wave', 30],
       ['Philanthropy_sr_15', 4, 1, 'star', 15],
       ['Philanthropy_sr_30', 5, 1, 'star', 30],
-      ['Philanthropy_cp_r1', 6, 1, 'cp_c', 10, 'CP Efficiency I (Philanthropy)'],
+      ['Philanthropy_cp_r1', 6, 1, 'cp_c', 10, 'Study of Philanthropy I'],
       ['Philanthropy_st1', 7, 1, 'stairs', 40, '1ª Digivolution of Philanthropy (-20%)'],
       ['Philanthropy_bd_r1', 8, 1, 'bond_phil', 50],
 
@@ -3325,8 +3371,8 @@
       ['Philanthropy_sw_30', 1, 2, 'sword', 30],
       ['Philanthropy_dg_50', 2, 2, 'digi_pixel', 50],
       ['Philanthropy_sw_15', 3, 2, 'sword', 15],
-      ['Philanthropy_cr1', 6, 2, 'crit', 10, 'Focus I (Philanthropy)'],
-      ['Philanthropy_cr2', 7, 2, 'crit', 10, 'Focus II (Philanthropy)'],
+      ['Philanthropy_cr1', 6, 2, 'crit', 10, 'Body Boost Lv. 1: SPI (Philanthropy)'],
+      ['Philanthropy_cr2', 7, 2, 'crit', 10, 'Body Boost Lv. 2: SPI (Philanthropy)'],
       ['Philanthropy_dg_30', 8, 2, 'digi_pixel', 30],
 
       ['Philanthropy_dg_70', 0, 3, 'digi_pixel', 70],
@@ -3384,7 +3430,7 @@
       ['Amicability_bk_20', 1, 3, 'book', 20],
       ['Amicability_dg_80l', 2, 3, 'digi_pixel', 80],
       ['Amicability_sr_20', 3, 3, 'star', 20],
-      ['Amicability_run1', 6, 3, 'run', 10, 'Quick Step I (Amicability)'],
+      ['Amicability_run1', 6, 3, 'run', 10, 'Body Boost Lv. 1: SPD (Amicability)'],
       ['Amicability_dg_80r', 7, 3, 'digi_pixel', 80],
       ['Amicability_bk_40', 8, 3, 'book', 40],
 
@@ -3393,7 +3439,7 @@
       ['Amicability_sr_40', 3, 4, 'star', 40],
       ['Amicability_hp_15', 4, 4, 'heart', 15],
       ['Amicability_dg_30', 5, 4, 'digi_pixel', 30],
-      ['Amicability_run2', 6, 4, 'run', 10, 'Quick Step II (Amicability)'],
+      ['Amicability_run2', 6, 4, 'run', 10, 'Body Boost Lv. 2: SPD (Amicability)'],
       ['Amicability_rn_30', 7, 4, 'run', 30],
       ['Amicability_bd_br', 8, 4, 'bond_amic', 50],
       ['Amicability_perf3', 9, 4, 'up_arrow', 100, 'Friendly Perfection (Amicability)'],
@@ -3429,16 +3475,16 @@
       ['Wisdom_bd_ml', 1, 2, 'bond_wis', 50],
       ['Wisdom_dg_80l', 2, 2, 'digi_pixel', 80],
       ['Wisdom_sp_10', 3, 2, 'sp_wave', 10],
-      ['Wisdom_run1', 6, 2, 'run', 5, 'Quick Step I (Wisdom)'],
+      ['Wisdom_run1', 6, 2, 'run', 5, 'Body Boost Lv. 1: SPD (Wisdom)'],
       ['Wisdom_rn_30', 7, 2, 'run', 30],
       ['Wisdom_st2', 8, 2, 'stairs', 40, '2ª Digivolution of Wisdom (-20%)'],
 
       ['Wisdom_perf3', 0, 3, 'up_arrow', 100, 'Strategic Perfection (Wisdom)'],
       ['Wisdom_sr_30', 1, 3, 'star', 30],
       ['Wisdom_sr_20', 2, 3, 'star', 20],
-      ['Wisdom_star1', 3, 3, 'star', 5, 'Talent Spark I (Wisdom)'],
-      ['Wisdom_hp1', 6, 3, 'heart', 5, 'Vitality I (Wisdom)'],
-      ['Wisdom_cp_r1', 7, 3, 'cp_c', 10, 'CP Efficiency I (Wisdom)'],
+      ['Wisdom_star1', 3, 3, 'star', 5, 'Body Boost Lv. 1: SP (Wisdom)'],
+      ['Wisdom_hp1', 6, 3, 'heart', 5, 'Body Boost Lv. 1: HP (Wisdom)'],
+      ['Wisdom_cp_r1', 7, 3, 'cp_c', 10, 'Study of Wisdom I'],
       ['Wisdom_sp_30', 8, 3, 'sp_wave', 30],
       ['Wisdom_dg_80r', 9, 3, 'digi_pixel', 80],
 
@@ -3446,7 +3492,7 @@
       ['Wisdom_cp_bl', 1, 4, 'cp_c', 20],
       ['Wisdom_cr_30', 2, 4, 'crit', 30],
       ['Wisdom_cr_15', 3, 4, 'crit', 15],
-      ['Wisdom_book1', 4, 4, 'book', 5, 'Study of Wisdom I'],
+      ['Wisdom_book1', 4, 4, 'book', 5, 'Body Boost Lv. 1: INT (Wisdom)'],
       ['Wisdom_dg_30', 5, 4, 'digi_pixel', 30],
       ['Wisdom_st1', 6, 4, 'stairs', 40, '1ª Digivolution of Wisdom (-20%)'],
       ['Wisdom_hp_30', 7, 4, 'heart', 30],
@@ -3532,19 +3578,20 @@
     ],
     Wisdom: [
       ['CENTER', 'Wisdom_sp_10'], ['CENTER', 'Wisdom_star1'], ['CENTER', 'Wisdom_book1'], ['CENTER', 'Wisdom_dg_30'], ['CENTER', 'Wisdom_run1'], ['CENTER', 'Wisdom_hp1'],
-      ['Wisdom_sp_10', 'Wisdom_sh_20'], ['Wisdom_sh_20', 'Wisdom_sh_40'], ['Wisdom_sh_40', 'Wisdom_sh_60'], ['Wisdom_sh_60', 'Wisdom_bd_t'], ['Wisdom_bd_t', 'Wisdom_perf1'],
-      ['Wisdom_sh_20', 'Wisdom_st3'], ['Wisdom_st3', 'Wisdom_cp_t'], ['Wisdom_cp_t', 'Wisdom_bd_t'],
-      ['Wisdom_sh_20', 'Wisdom_sw_40'], ['Wisdom_sw_40', 'Wisdom_cp_tl'], ['Wisdom_cp_tl', 'Wisdom_bd_ml'], ['Wisdom_sp_10', 'Wisdom_dg_80l'], ['Wisdom_dg_80l', 'Wisdom_bd_ml'],
+      ['Wisdom_sp_10', 'Wisdom_sh_20'], ['Wisdom_sh_20', 'Wisdom_st3'], ['Wisdom_sh_20', 'Wisdom_sh_40'], ['Wisdom_sh_40', 'Wisdom_sh_60'], ['Wisdom_sh_60', 'Wisdom_perf1'],
+      ['Wisdom_sh_40', 'Wisdom_cp_t'], ['Wisdom_cp_t', 'Wisdom_bd_t'], ['Wisdom_bd_t', 'Wisdom_perf1'],
       ['Wisdom_star1', 'Wisdom_sr_20'], ['Wisdom_sr_20', 'Wisdom_sr_30'], ['Wisdom_sr_30', 'Wisdom_perf3'],
-      ['Wisdom_book1', 'Wisdom_cr_15'], ['Wisdom_cr_15', 'Wisdom_cr_30'], ['Wisdom_cr_30', 'Wisdom_cp_bl'], ['Wisdom_cp_bl', 'Wisdom_cr_45'], ['Wisdom_cr_45', 'Wisdom_perf3'], ['Wisdom_cr_45', 'Wisdom_perf4'],
-      ['Wisdom_cr_30', 'Wisdom_st4'], ['Wisdom_cr_15', 'Wisdom_sw_20'], ['Wisdom_sw_20', 'Wisdom_st4'], ['Wisdom_st4', 'Wisdom_bd_bl'], ['Wisdom_cp_bl', 'Wisdom_bd_bl'], ['Wisdom_bd_bl', 'Wisdom_perf4'],
+      ['Wisdom_sr_30', 'Wisdom_bd_ml'], ['Wisdom_bd_ml', 'Wisdom_cp_tl'], ['Wisdom_cp_tl', 'Wisdom_sw_40'], ['Wisdom_bd_ml', 'Wisdom_dg_80l'],
+      ['Wisdom_book1', 'Wisdom_cr_15'], ['Wisdom_cr_15', 'Wisdom_sw_20'], ['Wisdom_cr_15', 'Wisdom_cr_30'], ['Wisdom_cr_30', 'Wisdom_st4'],
+      ['Wisdom_cr_30', 'Wisdom_cp_bl'], ['Wisdom_cp_bl', 'Wisdom_cr_45'], ['Wisdom_cr_45', 'Wisdom_perf3'], ['Wisdom_cr_45', 'Wisdom_perf4'],
+      ['Wisdom_cp_bl', 'Wisdom_bd_bl'], ['Wisdom_bd_bl', 'Wisdom_perf4'],
       ['Wisdom_book1', 'Wisdom_bk_20'], ['Wisdom_bk_20', 'Wisdom_bk_30'], ['Wisdom_bk_30', 'Wisdom_perf4'], ['Wisdom_bk_30', 'Wisdom_perf2'],
       ['Wisdom_dg_30', 'Wisdom_dg_90'], ['Wisdom_dg_90', 'Wisdom_dg_50'], ['Wisdom_dg_50', 'Wisdom_perf2'],
-      ['Wisdom_run1', 'Wisdom_rn_30'], ['Wisdom_rn_30', 'Wisdom_rn_45'], ['Wisdom_rn_45', 'Wisdom_dg_70'], ['Wisdom_dg_70', 'Wisdom_perf1'], ['Wisdom_rn_30', 'Wisdom_st2'], ['Wisdom_st2', 'Wisdom_dg_70'],
+      ['Wisdom_run1', 'Wisdom_rn_30'], ['Wisdom_rn_30', 'Wisdom_st2'], ['Wisdom_rn_30', 'Wisdom_rn_45'], ['Wisdom_rn_45', 'Wisdom_perf1'], ['Wisdom_rn_45', 'Wisdom_dg_70'],
       ['Wisdom_hp1', 'Wisdom_cp_r1'], ['Wisdom_hp1', 'Wisdom_st1'],
-      ['Wisdom_cp_r1', 'Wisdom_sp_30'], ['Wisdom_sp_30', 'Wisdom_dg_80r'], ['Wisdom_dg_80r', 'Wisdom_sw_60'], ['Wisdom_sw_60', 'Wisdom_hp_30'],
+      ['Wisdom_cp_r1', 'Wisdom_sp_30'], ['Wisdom_sp_30', 'Wisdom_dg_80r'],
       ['Wisdom_cp_r1', 'Wisdom_hp_30'], ['Wisdom_st1', 'Wisdom_hp_30'], ['Wisdom_st1', 'Wisdom_dg_50'],
-      ['Wisdom_hp_30', 'Wisdom_hp_45'], ['Wisdom_dg_50', 'Wisdom_hp_45'], ['Wisdom_hp_45', 'Wisdom_bd_br'], ['Wisdom_bd_br', 'Wisdom_perf2']
+      ['Wisdom_hp_30', 'Wisdom_sw_60'], ['Wisdom_hp_30', 'Wisdom_hp_45'], ['Wisdom_hp_45', 'Wisdom_bd_br'], ['Wisdom_bd_br', 'Wisdom_perf2']
     ]
   };
 
@@ -3581,40 +3628,31 @@
     S.initAP = 270;
   };
 
-  // Map the 208 real in-game Agent Skill IDs (from 0x1055e0) onto our exact 1:1 board nodes
+  // Map ONLY verified in-game Agent Skill IDs (from 0x1055e0) — NEVER guess/fill unmapped IDs onto random nodes!
+  const CORE_SKILL_IDS = new Set([1, 51, 101, 151, 201]);
   const SAVE_SKILL_TO_NODE = (() => {
     const map = {};
-    const bindTree = (tr, startId, unlockedPairs, availPairs) => {
-      const usedSaveIds = new Set([startId]); // Core ID
-      const usedNodes = new Set();
-      unlockedPairs.forEach(([sid, nid]) => { map[sid] = nid; usedSaveIds.add(sid); usedNodes.add(nid); });
-      availPairs.forEach(([sid, nid]) => { map[sid] = nid; usedSaveIds.add(sid); usedNodes.add(nid); });
-      const remNodes = TREES[tr].map(n => n.id).filter(id => !usedNodes.has(id));
-      const totalCount = TREE_META[tr].totalWithCore;
-      let idx = 0;
-      for (let sid = startId + 1; sid < startId + totalCount; sid++) {
-        if (!usedSaveIds.has(sid) && idx < remNodes.length) {
-          map[sid] = remNodes[idx++];
-        }
-      }
+    const bindVerified = (unlockedPairs, availPairs) => {
+      unlockedPairs.forEach(([sid, nid]) => { map[sid] = nid; });
+      availPairs.forEach(([sid, nid]) => { map[sid] = nid; });
     };
-    bindTree('Valor', 1,
+    bindVerified(
       [[2,'Valor_run1'],[5,'Valor_cp_r1'],[15,'Valor_sh1'],[18,'Valor_st1']],
       [[3,'Valor_rn_30'],[8,'Valor_sr_15'],[16,'Valor_bk_20'],[19,'Valor_sw_10'],[20,'Valor_hp_10'],[23,'Valor_sh_30'],[31,'Valor_sp_30'],[38,'Valor_cp_20']]
     );
-    bindTree('Philanthropy', 51,
+    bindVerified(
       [[52,'Philanthropy_cr1'],[53,'Philanthropy_cr2'],[54,'Philanthropy_cp_r1'],[56,'Philanthropy_st1']],
       [[55,'Philanthropy_sr_15'],[57,'Philanthropy_sr_30'],[59,'Philanthropy_sw_15'],[69,'Philanthropy_bk_15'],[70,'Philanthropy_sh_10'],[73,'Philanthropy_bd_r1'],[87,'Philanthropy_dg_30']]
     );
-    bindTree('Amicability', 101,
+    bindVerified(
       [[108,'Amicability_run1'],[111,'Amicability_run2']],
       [[102,'Amicability_cr_15'],[109,'Amicability_sw_15'],[112,'Amicability_sr_20'],[113,'Amicability_hp_15'],[118,'Amicability_dg_30'],[124,'Amicability_sh_10'],[127,'Amicability_dg_80r'],[130,'Amicability_rn_30'],[140,'Amicability_st1']]
     );
-    bindTree('Wisdom', 151,
-      [[153,'Wisdom_star1'],[154,'Wisdom_book1'],[157,'Wisdom_run1'],[158,'Wisdom_rn_30'],[160,'Wisdom_st2'],[162,'Wisdom_hp1'],[168,'Wisdom_cp_r1'],[181,'Wisdom_st1']],
-      [[152,'Wisdom_sp_10'],[155,'Wisdom_dg_30'],[159,'Wisdom_rn_45'],[163,'Wisdom_sr_20'],[164,'Wisdom_bk_20'],[169,'Wisdom_cr_15'],[170,'Wisdom_sp_30'],[173,'Wisdom_hp_30'],[182,'Wisdom_dg_50'],[189,'Wisdom_cp_bl']]
+    bindVerified(
+      [[153,'Wisdom_star1'],[154,'Wisdom_book1'],[157,'Wisdom_run1'],[158,'Wisdom_rn_30'],[160,'Wisdom_st2'],[162,'Wisdom_hp1'],[168,'Wisdom_cp_r1'],[173,'Wisdom_cr_15'],[181,'Wisdom_st1'],[189,'Wisdom_sp_10'],[190,'Wisdom_sh_20'],[194,'Wisdom_st3']],
+      [[155,'Wisdom_dg_30'],[159,'Wisdom_rn_45'],[163,'Wisdom_sr_20'],[164,'Wisdom_bk_20'],[169,'Wisdom_hp_30'],[170,'Wisdom_sp_30'],[174,'Wisdom_cr_30'],[175,'Wisdom_sw_20'],[182,'Wisdom_dg_50'],[191,'Wisdom_sh_40']]
     );
-    bindTree('Loyalty', 201,
+    bindVerified(
       [[202,'ca_burst'],[204,'l_cp_a'],[205,'l_cp_b'],[206,'l_cp_c'],[207,'l_cp_d'],[212,'ca_aura']],
       [[203,'l_ring10'],[208,'ca_fieldplus'],[209,'l_ring30'],[214,'l_edu5'],[215,'l_edu1'],[216,'l_edu2'],[217,'l_cp_30'],[221,'ca_heal'],[222,'ca_revive']]
     );
@@ -3757,6 +3795,7 @@
     // 208 Agent Skills at 0x1055e0 (stride 12 bytes)
     const unlockedSkillIds = [];
     const unlockedNodeIds = [];
+    const unmappedBoughtSkills = [];
     const treeCounts = { Valor: 0, Philanthropy: 0, Amicability: 0, Wisdom: 0, Loyalty: 0 };
     const trNames = { 1: 'Valor', 2: 'Philanthropy', 3: 'Amicability', 4: 'Wisdom', 5: 'Loyalty' };
     for (let o = 0x1055e0; o < 0x1055e0 + 208 * 12; o += 12) {
@@ -3769,12 +3808,13 @@
         if (trNames[tid]) treeCounts[trNames[tid]]++;
         const nid = SAVE_SKILL_TO_NODE[sid];
         if (nid) unlockedNodeIds.push(nid);
+        else if (!CORE_SKILL_IDS.has(sid)) unmappedBoughtSkills.push({ sid, tree: trNames[tid] || `T${tid}` });
       }
     }
 
     return {
       playerName, playtimeSec, saveDate, storyId, currentMission, agentRank, cumulAp, yen, apHeld,
-      fieldGuideCount, scans, digimons, unlockedSkillIds, unlockedNodeIds, treeCounts,
+      fieldGuideCount, scans, digimons, unlockedSkillIds, unlockedNodeIds, unmappedBoughtSkills, treeCounts,
       completedMainMissions, completedQuestIds, completedSideQuestIds, activeSideQuestIds, allSideMissionsDone, discoveredSeries, outerRegisteredInTheater
     };
   };
@@ -3940,7 +3980,7 @@
         ['Training Set: Punching Bag A', 'Steel Maze — em baú de exploração (e craftável no Zudomon)', 'Sobe ATK e puxa personalidade para Valor (ideal p/ Veemon → ExVeemon em Zealous!).'],
         ['Rusty Iron Texture', 'Steel Maze / caminho à direita da entrada de Factorial Area (ou Wendigomon nos esgotos)', 'Item obrigatório da side quest "The Blacksmith\'s Request" na M15 (+50 AP!).']
       ],
-      tip: 'Concluir a M14 rende +80 AP (levando você a 380 AP totais)! ONDE GASTAR OS +80 AP AGORA (combo exato 40 + 40 = 80 AP): 1) "2ª Digivolution of Wisdom (-20%)" (40 AP, já destravada ao lado do Quick Step II → sobe Wisdom para -40% pros seus 2 Devimons, Kyubimon e Palmon→Pumpkinmon!) + 2) "Cross Art: Aura" (40 AP na Loyalty → cura o time inteiro + imunidade a status/debuffs p/ enfrentar Vulcanusmon na M15!).'
+      tip: 'Concluir a M14 rende +80 AP (levando você a 540 AP acumulados)! ONDE GASTAR OS +80 AP AGORA (combo exato 40 + 40 = 80 AP): 1) "2ª Digivolution of Wisdom (-20%)" (40 AP, já destravada ao lado do Body Boost Lv. 2: SPD → sobe Wisdom para -40% pros seus 2 Devimons, Kyubimon e Palmon→Pumpkinmon!) + 2) "Cross Art: Aura" (40 AP na Loyalty → cura o time inteiro + imunidade a status/debuffs p/ enfrentar Vulcanusmon na M15!).'
     },
     {
       n: 15, act: 'act1', t: 'Incoming Conflict', mainAp: 0,
@@ -4286,7 +4326,7 @@
     13: {
       confirmed: true, phase: 'rush', mainAp: 30,
       skills: ['Wisdom_rn_30'],
-      note: '30 AP reais da M13 → Quick Step II (Wisdom, 30 AP): destravou a 2ª Escada de Wisdom!'
+      note: '30 AP reais da M13 → Body Boost Lv. 2: SPD (Wisdom, 30 AP): destravou a 2ª Escada de Wisdom!'
     },
     14: {
       confirmed: true, phase: 'rush', mainAp: 80,
@@ -4295,36 +4335,36 @@
     },
     15: {
       confirmed: true, phase: 'rush', mainAp: 100,
-      skills: ['Wisdom_sp_10', 'Wisdom_sh_20', 'Wisdom_st3', 'Wisdom_cr_15', 'Wisdom_sw_20', 'Wisdom_st4', 'Philanthropy_sh_10', 'Philanthropy_sh_20', 'Philanthropy_sp_10', 'Philanthropy_st4'],
-      note: 'Renda real M15: +100 AP (Principal) + 135 AP (Sides) = +235 AP! Gaste 225 AP (sobram 10 AP): fecha WISDOM -80% TETO MÁXIMO (145 AP) + PHILANTHROPY -40% (80 AP)! Acumulado: 775/960 AP.'
+      skills: ['Wisdom_sp_10', 'Wisdom_sh_20', 'Wisdom_st3', 'Wisdom_cr_15', 'Wisdom_cr_30', 'Wisdom_st4', 'l_ring10', 'Philanthropy_sh_10', 'Philanthropy_sh_20', 'Philanthropy_sp_10'],
+      note: 'Renda real M15: +100 AP (Principal) + 135 AP (Sides) = +235 AP! Gaste 205 AP (sobram 30 AP p/ M16): fecha WISDOM -80% TETO MÁXIMO (155 AP — caminho real SPI Lv.1 15 → SPI Lv.2 30 → 4ª Escada 40!) + STRATEGIC CP APPLICATION (10 AP — Meta #1: começa toda luta com +40 CP!) + caminho Philanthropy -40% (40 AP)! Acumulado: 775/960 AP.'
     },
     16: {
       confirmed: true, phase: 'rush', mainAp: 10,
-      skills: ['Philanthropy_bk_15', 'Philanthropy_bk_30', 'Philanthropy_st3', 'l_ring10', 'Valor_hp_10', 'Valor_st4', 'Valor_sr_15', 'Valor_sp_tl', 'Philanthropy_sr_15'],
-      note: 'Renda real M16: +10 AP (Principal) + 170 AP (Sides) + 10 AP sobra = 190 AP! Gaste 185 AP (sobram 5 AP): fecha PHILANTHROPY -60% (85 AP) + Strategic CP (10 AP) + VALOR -40% (50 AP) + pré-requisitos p/ -60% Valor e -80% Philanthropy! Acumulado: 955/960 AP (só 5 AP p/ Rank 5!).'
+      skills: ['Philanthropy_st4', 'Philanthropy_bk_15', 'Philanthropy_bk_30', 'Philanthropy_st3', 'Valor_hp_10', 'Valor_st4', 'Valor_sr_15', 'Valor_sp_tl'],
+      note: 'Renda real M16: +10 AP (Principal) + 170 AP (Sides) + 30 sobra = 210 AP! Gaste 200 AP (sobram 10 AP): fecha PHILANTHROPY -40% e -60% (125 AP) + VALOR -40% (50 AP) + pré-requisitos p/ -60% Valor (25 AP)! Acumulado: 955/960 AP (só 5 AP p/ Rank 5!).'
     },
     17: {
       confirmed: true, phase: 'rush', mainAp: 80,
-      skills: ['Valor_st2', 'Valor_cp_t1', 'Valor_st3', 'Philanthropy_sp_30', 'ca_heal'],
-      note: '★ BATE AGENT RANK 5 (960 AP — ULTIMATES LIBERADOS!) logo na 1ª side em Downtown! Renda real M17: +80 AP (Principal) + 95 AP (Sides) + 5 AP sobra = 180 AP exatos → fecha VALOR -80% TETO MÁXIMO (100 AP) + caminho Philanthropy -80% (30 AP) + Cross Art: Heal (50 AP)!'
+      skills: ['Valor_st2', 'Valor_cp_t1', 'Valor_st3', 'ca_strike', 'Philanthropy_sr_15', 'Philanthropy_sp_30'],
+      note: '★ BATE AGENT RANK 5 (960 AP — ULTIMATES LIBERADOS!) logo na 1ª side em Downtown! Renda real M17: +80 AP + 95 AP (Sides) + 10 sobra = 185 AP EXATOS → fecha VALOR -80% TETO MÁXIMO (100 AP) + CROSS ART: STRIKE (40 AP — Meta #1 Boss Nuke e abre Break→High Field!) + Crash Course in Philanthropy (45 AP — -50% tempo DigiFarm)!'
     },
     18: {
       confirmed: true, phase: 'rush', mainAp: 50,
-      skills: ['Philanthropy_rn_60', 'Philanthropy_st2', 'ca_reverse', 'ca_break', 'ca_highfield'],
-      note: 'Renda real M18: +50 AP (Principal) + 240 AP (Sides) = 290 AP exatos! Fecha PHILANTHROPY -80% TETO MÁXIMO (100 AP — TODAS as 3 árvores principais em -80% ainda no Ato I!!) + Cross Art: Reverse/Break (90 AP) + CROSS ART: HIGH FIELD (100 AP)!'
+      skills: ['Philanthropy_rn_60', 'Philanthropy_st2', 'ca_break', 'ca_highfield'],
+      note: 'Renda real M18: +50 AP + 240 AP (Sides) = 290 AP! Gaste 250 AP (sobram 40 AP): fecha PHILANTHROPY -80% TETO MÁXIMO (100 AP — TODAS as 3 árvores principais em -80% ainda no Ato I!) + CROSS ART: BREAK & HIGH FIELD (150 AP — Meta #1 Endgame!)!'
     },
     19: {
       confirmed: true, phase: 'opt', mainAp: 80,
-      skills: ['ca_revive', 'l_cp_30', 'l_edu3'],
-      note: 'Renda real M19: +80 AP (Principal) + 65 AP (Side) = +145 AP! Compra Cross Art: Revive (50 AP) + CP Overcharge (30 AP) + Education: Ultimate (50 AP) = 130 AP (sobram 15 AP).'
+      skills: ['ca_revive', 'l_cp_30', 'l_edu3', 'Wisdom_bk_20'],
+      note: 'Renda real M19: +80 AP (Principal) + 65 AP (Side) + 40 sobra = 185 AP! Compra Cross Art: Revive (50 AP) + Complete Education (30 AP, +3% EXP/Rank) + Body Boost: Ultimate & Hybrid (50 AP — +200 HP/SP e +25 ALL STATS/Rank!) + Body Boost Lv.2 INT Wisdom (20 AP, +25% INT) = 150 AP (sobram 35 AP).'
     },
 
-    // ✓ ATO II — FASE 2: OTIMIZAÇÃO + CAMINHO P/ RANK 6 & RANK 7
-    20: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: 'Transição narrativa (+10 AP guardados para a M21).' },
+    // ✓ ATO II — FASE 2: OTIMIZAÇÃO META (BODY BOOST MEGA+ & AMICABILITY -80%)
+    20: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: 'Transição narrativa (+10 AP → 45 AP guardados para a M21).' },
     21: {
       confirmed: true, phase: 'opt', mainAp: 120,
       skills: ['l_edu5', 'Amicability_st1', 'Amicability_cr_15', 'Amicability_st2'],
-      note: 'Renda real M21: +120 AP (+25 AP guardados de M19–M20 = 145 AP exatos)! Compra Education: Mega & Mega+ (50 AP) + 1ª e 2ª Escadas de Amicability (95 AP)!'
+      note: 'Renda real M21: +120 AP (+45 AP guardados de M19–M20 = 165 AP)! Compra Body Boost: Mega & Mega+ (50 AP — +200 HP/SP e +25 ALL STATS/Rank pros seus Megas!) + 1ª e 2ª Escadas de Amicability (95 AP) = 145 AP (sobram 20 AP)!'
     },
     22: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: '+10 AP (transição narrativa).' },
     23: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: '+10 AP (bate Agent Rank 6 com as sides extras do Ato II!).' },
@@ -4334,38 +4374,74 @@
     27: {
       confirmed: true, phase: 'opt', mainAp: 50,
       skills: ['Amicability_cr_45', 'Amicability_st3'],
-      note: 'Renda real M27: +50 AP (+50 AP acumulados de M22–M26 = 100 AP) → fecha 3ª Escada de Amicability (85 AP, sobram 15 AP)!'
+      note: 'Renda real M27: +50 AP (+70 AP acumulados de M21–M26 = 120 AP) → fecha 3ª Escada de Amicability (85 AP, sobram 35 AP)!'
     },
 
-    // ✓ ATO III — RANK 6 · AMICABILITY -80% & PREPARAÇÃO PRÉ-MEGA
-    28: { confirmed: true, phase: 'opt', mainAp: 80, skills: ['Amicability_sr_20', 'Amicability_sr_40'], note: 'Renda real M28: +80 AP (+15 AP sobra = 95 AP) → 60 AP no caminho da 4ª Escada de Amicability (sobram 35 AP p/ fechar na M29!).' },
-    29: { confirmed: true, phase: 'opt', mainAp: 10, skills: ['Amicability_st4'], note: 'Renda real M29: +10 AP (+35 AP sobra = 45 AP) → fecha 4ª Escada de Amicability (40 AP) = -80% em TODAS as 4 árvores de personalidade!' },
-    30: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: 'Renda real M30: +10 AP (Principal) + 75 AP (Side) = +85 AP → guarde/invista nos caminhos para os Capstones Perfection (100 AP)!' },
-    31: { confirmed: true, phase: 'opt', mainAp: 80, skills: [], note: 'Renda real M31: +80 AP → avance rumo a Astute Perfection (Wisdom) e Overprotective Perfection (Philanthropy).' },
-    32: { confirmed: true, phase: 'opt', mainAp: 40, skills: [], note: 'Renda real M32: +40 AP (Principal) + 115 AP (Sides) = +155 AP → avance pelos nós de stats de Wisdom e Philanthropy rumo ao Rank 7.' },
-    33: { confirmed: true, phase: 'opt', mainAp: 80, skills: [], note: 'Renda real M33: +80 AP → preparação final pré-OMNI Carnival.' },
+    // ✓ ATO III — RANK 6 · AMICABILITY -80% & CAPSTONES ENDGAME
+    28: { confirmed: true, phase: 'opt', mainAp: 80, skills: ['Amicability_sr_20', 'Amicability_sr_40'], note: 'Renda real M28: +80 AP (+35 AP sobra = 115 AP) → 60 AP no caminho da 4ª Escada de Amicability (sobram 55 AP p/ fechar na M29!).' },
+    29: { confirmed: true, phase: 'opt', mainAp: 10, skills: ['Amicability_st4'], note: 'Renda real M29: +10 AP (+55 AP sobra = 65 AP) → fecha 4ª Escada de Amicability (40 AP) = -80% em TODAS as 4 árvores de personalidade! (sobram 25 AP).' },
+    30: {
+      confirmed: true, phase: 'opt', mainAp: 10,
+      skills: ['Wisdom_rn_45', 'Wisdom_sr_20'],
+      note: 'Renda real M30: +10 AP + 75 AP (Side) + 25 sobra = 110 AP! Compra Body Boost Lv. 3: SPD Wisdom (45 AP — +30% SPD e já abre Astute Perfection!) + Body Boost Lv. 2: SP Wisdom (20 AP, +25% SP) — sobram 45 AP!'
+    },
+    31: {
+      confirmed: true, phase: 'opt', mainAp: 80,
+      skills: ['Wisdom_perf1'],
+      note: 'Renda real M31: +80 AP (+45 AP sobra = 125 AP) → FECHA ASTUTE PERFECTION (100 AP — +25% stats p/ Mastemon, Lilithmon e Lotosmon! Sobram 25 AP)!'
+    },
+    32: {
+      confirmed: true, phase: 'opt', mainAp: 40,
+      skills: ['Philanthropy_bd_r1', 'Philanthropy_cr_30', 'ca_heal', 'Wisdom_sr_30'],
+      note: 'Renda real M32: +40 AP + 115 AP (Sides) + 25 sobra = 180 AP → abre Overprotective Perfection (80 AP) + Cross Art: Heal (50 AP) + Body Boost Lv. 3: SP Wisdom (30 AP, +30% SP e abre Strategic Perfection) — sobram 20 AP!'
+    },
+    33: {
+      confirmed: true, phase: 'opt', mainAp: 80,
+      skills: ['Valor_rn_30', 'Valor_dg_30', 'Wisdom_bk_30'],
+      note: 'Renda real M33: +80 AP + 20 sobra = 100 AP → caminho mais curto de Valor rumo a Daring Perfection (60 AP) + Body Boost Lv. 3: INT Wisdom (30 AP → +75% INT acumulado!) — sobram 10 AP!'
+    },
 
     // ✓ ATO IV — RANK 7 PÓS-M37, RANK 8+ NA M41 & 100% DAS ÁRVORES
     34: {
       confirmed: true, phase: 'opt', mainAp: 10,
-      skills: ['Wisdom_perf1', 'Philanthropy_perf1'],
-      note: 'Renda real M34: +10 AP (Principal) + 315 AP (Sides + OMNI Carnival!) = +325 AP! Compre Astute Perfection & Overprotective Perfection já agora (e guarde a Omni Blade p/ o Rank 8 na M41)!'
+      skills: ['Philanthropy_perf1', 'Valor_bd_tr', 'Valor_perf1', 'Wisdom_hp_30', 'Wisdom_hp_45'],
+      note: 'Renda real M34: +10 AP + 315 AP (Sides + OMNI Carnival!) + 10 sobra = 335 AP! Fecha OVERPROTECTIVE PERFECTION (Venusmon, 100 AP) + DARING PERFECTION (Valor, 150 AP) + Body Boost Lv.2 & Lv.3 HP Wisdom (75 AP, +75% HP acumulado!) — sobram 10 AP! (Guarde a Omni Blade p/ Rank 8 na M41!)'
     },
-    35: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: '+10 AP (guarde a Omni Blade na mochila — Megas liberam pós-M37 e Paladin Mode no Rank 8 na M41!).' },
-    36: { confirmed: true, phase: 'opt', mainAp: 50, skills: [], note: 'Renda real M36: +50 AP → caminho de Valor p/ Capstone Perfection.' },
+    35: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: '+10 AP (+10 sobra = 20 AP guardados — guarde a Omni Blade na mochila: Megas liberam pós-M37 e Paladin Mode no Rank 8 na M41!).' },
+    36: {
+      confirmed: true, phase: 'opt', mainAp: 50,
+      skills: ['Wisdom_dg_50'],
+      note: 'Renda real M36: +50 AP (+20 AP sobra = 70 AP) → Skill Boost Wisdom (50 AP — abre Enlightened Perfection; sobram 20 AP)!'
+    },
     37: {
       confirmed: true, phase: 'opt', mainAp: 120,
-      skills: ['Valor_perf1'],
-      note: '★ BATE AGENT RANK 7 (2.710 AP — MEGAS LIBERADOS! Acumulado: 2.935 AP)! Renda real M37: +120 AP (Principal) + 145 AP (Sides) = +265 AP → ativa Capstone Perfection de Valor (100 AP)!'
+      skills: ['Wisdom_perf3', 'Amicability_perf4', 'Amicability_cr_30', 'Wisdom_dg_30'],
+      note: '★ BATE AGENT RANK 7 (2.710 AP — MEGAS LIBERADOS! Acumulado: 2.935 AP)! Renda real M37: +120 AP + 145 AP (Sides) + 20 sobra = 285 AP → fecha STRATEGIC PERFECTION (Apocalymon, 100 AP) + OPPORTUNISTIC PERFECTION (100 AP) + Peerless Perception Wisdom (30 AP) + Body Boost SPI Amicability (30 AP) — sobram 25 AP!'
     },
-    38: { confirmed: true, phase: 'opt', mainAp: 50, skills: [], note: 'Renda real M38: +50 AP (estreia do seu Trio Mega!).' },
-    39: { confirmed: true, phase: 'opt', mainAp: 100, skills: [], note: 'Renda real M39: +100 AP → fortaleça passivas de Wisdom p/ Apocalymon e Lotosmon.' },
-    40: { confirmed: true, phase: 'opt', mainAp: 100, skills: [], note: 'Renda real M40: +100 AP → feche os últimos nós de ataque/defesa antes da M41.' },
-    41: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: '★ BATE AGENT RANK 8 (3.960 AP — MEGA+ LIBERADO!) com a viagem livre no tempo + onda final de side quests pré-M42 (+10 AP da principal)!' },
+    38: {
+      confirmed: true, phase: 'opt', mainAp: 50,
+      skills: ['Wisdom_sp_30', 'l_ring30'],
+      note: 'Renda real M38: +50 AP (+25 sobra = 75 AP) → Crash Course in Wisdom (30 AP — corta em 50% o tempo de treino no DigiFarm p/ rolar Combo Magic / Great Embrace / Planning Ahead!) + CP Gauge Boost II (30 AP) — sobram 15 AP!'
+    },
+    39: {
+      confirmed: true, phase: 'opt', mainAp: 100,
+      skills: ['Wisdom_perf2'],
+      note: 'Renda real M39: +100 AP → Enlightened Perfection (Wisdom, 100 AP)!'
+    },
+    40: {
+      confirmed: true, phase: 'opt', mainAp: 100,
+      skills: ['Philanthropy_perf3'],
+      note: 'Renda real M40: +100 AP → Tolerant Perfection (Philanthropy, 100 AP)!'
+    },
+    41: {
+      confirmed: true, phase: 'opt', mainAp: 10,
+      skills: [],
+      note: '★ BATE AGENT RANK 8 (3.960 AP — MEGA+ LIBERADO!) com a viagem livre no tempo + onda final de side quests pré-M42! (+10 AP principal guardados p/ M42).'
+    },
     42: {
       confirmed: true, phase: 'opt', mainAp: 150,
-      skills: ['Amicability_perf1'],
-      note: 'Chefe final Chronomon rende +150 AP (+300 AP das sides pós-jogo = últimos pontos para fechar 8.610 AP / Agent Rank 10 e 100% das 5 árvores!).'
+      skills: ['Amicability_perf1', 'Valor_cp_20', 'Valor_bd_br', 'Valor_sh_45', 'Valor_perf4', 'Wisdom_dg_80r', 'Wisdom_dg_70'],
+      note: 'Chefe final Chronomon (+150 AP) + sides pós-jogo (+300 AP) → fecha SOCIABLE PERFECTION + ZEALOUS PERFECTION (Paladin Mode!) + EXTRA STRIKES TECH WISDOM (+50% dano Extra Strikes!) + Sagacious Study Wisdom (e os demais APs das sides livres fecham 8.610 AP / Rank 10 e 100% das 5 árvores!).'
     }
   };
 
@@ -4657,42 +4733,43 @@
         { type: 'side', area: 'Abyss Sanctuary (Nordeste) — Side Quest (+75 AP)', s: [0] },
         { type: 'explore', area: 'Gear Forest Village → Forest Sanctuary', hint: 'Use seu esquadrão Ultimate + Cross Art: High Field para avançar com tranquilidade.' },
         { type: 'boss', area: 'Forest Sanctuary — Chefes', b: [0, 1] },
-        { type: 'theater', area: 'In-Between Theater — Economia p/ Capstones Perfection', skills: true }
+        { type: 'theater', area: 'In-Between Theater — Abre Astute Perfection (45 AP)', skills: true }
       ],
       31: [
         { type: 'explore', area: 'Gear Forest Village → World of Dreams', sc: true },
-        { type: 'boss', area: 'Forest Sanctuary — Chefes', b: [0, 1] }
+        { type: 'boss', area: 'Forest Sanctuary — Chefes', b: [0, 1] },
+        { type: 'theater', area: 'In-Between Theater — Fecha Astute Perfection (100 AP!)', skills: true }
       ],
       32: [
         { type: 'side', area: 'Gear Forest & Floating Rock Islands — Side Quests (+115 AP)', s: [0, 1] },
         { type: 'explore', area: 'Rebellion Village → Factorial Town → Shinjuku: Kabukicho', hint: 'Siga pelos hubs até chegar à Underground Arena e Vision Square.' },
         { type: 'boss', area: 'Underground Arena & Vision Square — Chefes', b: [0, 1, 2] },
-        { type: 'theater', area: 'In-Between Theater — Rumo aos Capstones & Rank 7', pers: true, skills: true }
+        { type: 'theater', area: 'In-Between Theater — Fecha Overprotective Perfection (180 AP exatos!)', pers: true, skills: true }
       ],
       33: [
         { type: 'explore', area: 'Underground Arena → Factorial Town → Paradise Colosseum', hint: 'Vença Speed is Victory 4 no Colosseum p/ pegar MagnaGarurumon Lv 40 grátis e fechar a série de corridas!', items: [0], od: ['od_speed_4'] },
         { type: 'boss', area: 'Arena Paradise Colosseum — Chave do Torneio', b: [0, 1] },
-        { type: 'theater', area: 'In-Between Theater — Preparação pré-OMNI Carnival', skills: true }
+        { type: 'theater', area: 'In-Between Theater — Caminho Valor p/ Daring Perfection', skills: true }
       ],
       34: [
         { type: 'side', area: 'Rebellion Village & Paradise Colosseum — Side Quests (+315 AP + Omni Blade!)', hint: 'Vença "The Greatest OMNI Carnival" para ganhar +200 AP e a Omni Blade obrigatória do Paladin Mode (guarde p/ o Rank 8 na M41)!', s: [0, 1, 2], items: [0] },
-        { type: 'theater', area: 'In-Between Theater — Perfection Skills (100 AP)', pers: true, skills: true }
+        { type: 'theater', area: 'In-Between Theater — Daring & Enlightened Perfection + Study of Wisdom!', pers: true, skills: true }
       ],
       37: [
         { type: 'side', area: 'Central Town & Shinjuku — Side Quests (+145 AP)', s: [0, 1] },
         { type: 'explore', area: 'Dark Castle → Portão do Submundo', hint: 'No lado leste do Dark Castle, registre/faça Protect the Giant Digimeat 3!', od: ['od_meat_3'] },
         { type: 'boss', area: 'Salão do Trono Infernal — Chefe', b: [0] },
-        { type: 'theater', area: 'In-Between Theater — ★ BATE AGENT RANK 7 (2.710 AP · MEGAS!) & Valor Perfection', pers: true, skills: true }
+        { type: 'theater', area: 'In-Between Theater — ★ BATE AGENT RANK 7 (2.710 AP · MEGAS!) & Strategic/Opportunistic Perfection', pers: true, skills: true }
       ],
       38: [
         { type: 'explore', area: 'Rebellion Village → Government Building → Underground Base', hint: 'Estreie seu Trio Mega (Mastemon + Venusmon + Lilithmon + Lotosmon) recém-evoluído no Portão do Rank 7!' },
         { type: 'boss', area: 'Underground Base — Chefe (Power Loader)', b: [0] },
-        { type: 'theater', area: 'In-Between Theater & DigiFarm — Personality Skills do Trio Mega!', pers: true }
+        { type: 'theater', area: 'In-Between Theater & DigiFarm — Personality Skills do Trio Mega + Body Boost HP!', pers: true, skills: true }
       ],
       39: [
         { type: 'explore', area: 'Cosmic Terminal → Heat Cosmic & Chill Cosmic', hint: 'Quebre pedras em Heat Cosmic (oeste) e explore atrás do trono / passarela nordeste em Chill Cosmic p/ fechar os 3 cristais finais de Outer Dungeons! Escaneie Piedmon aqui!', items: [0], od: ['od_survive_4', 'od_meat_4', 'od_ult_4'], sc: true },
         { type: 'boss', area: 'Santuários Cósmicos — Apollomon & Dianamon', b: [0, 1] },
-        { type: 'theater', area: 'In-Between Theater & DigiFarm — Preparar Apocalymon (p/ Rank 8 na M41)', pers: true }
+        { type: 'theater', area: 'In-Between Theater & DigiFarm — Preparar Apocalymon & Sociable Perfection', pers: true, skills: true }
       ],
       40: [
         { type: 'explore', area: 'Terminal Otherside — Labirinto Gamma/Alpha/Beta', hint: 'Pegue os dois Augment Chips III (SPI e HP) nos baús do labirinto antes da sala do trono.', items: [0, 1], sc: true },
@@ -5351,7 +5428,13 @@
                 <path d="M17.5,9.5 V14.5 M17.5,23.5 V28.5 M8,19 H13 M22,19 H27" stroke="${color}" stroke-width="2.4" stroke-linecap="round"/>
                 <circle cx="17.5" cy="19" r="2.2" fill="${color}"/>${up}`;
       case 'sp_wave':
-        return `<path d="M10,16 C12,10 21,10 22,17 C22.5,20.5 19,22.5 16.5,20.5 C19,19.5 18.5,15.5 15,16 C12.5,16.5 11.5,20.5 14,24 C16,26.5 21,26.5 23.5,24.5" fill="none" stroke="${color}" stroke-width="2.7" stroke-linecap="round"/>${plus}`;
+        // Authentic DigiFarm Palm Tree + icon (Farm Adaptation / Crash Course!)
+        return `<path d="M16.5,27 C17.5,22 17.5,18.5 16,15.5" fill="none" stroke="${color}" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M11,27.5 H22" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M16,15.5 C12.5,12.5 8.5,13.5 7.5,17 C10.5,15.5 13,15.8 16,15.5 Z" fill="${color}"/>
+                <path d="M16,15.5 C13,11 15.5,8.5 19.5,10 C17.5,11.5 16.8,13.5 16,15.5 Z" fill="${color}"/>
+                <path d="M16,15.5 C19.5,12.5 23.5,13.8 24.5,17.5 C21.8,15.5 19,15.5 16,15.5 Z" fill="${color}"/>
+                <path d="M16,15.5 C11,14 9,17.5 10.5,20.5 C12,18 13.8,16.8 16,15.5 Z" fill="${color}"/>${plus}`;
       case 'digi_pixel':
         // Authentic pixelated Digimon head silhouette + spiky aura from the game screenshots!
         return `<path d="M11,12 h3 v-2 h4 v2 h3 v2 h2 v5 h-3 v2 h3 v3 h-4 v2 h-7 v-2 h-2 v-3 h2 v-2 h-2 v-5 h1 z" fill="${color}"/>
@@ -5428,7 +5511,8 @@
     const boughtCount = nodes.filter(n => isOn('n:' + n.id)).length;
     const spentTree = nodes.filter(n => isOn('n:' + n.id)).reduce((a, n) => a + n.cost, 0);
     const totalTreeAP = nodes.reduce((a, n) => a + n.cost, 0);
-    $('activeTreeCount').textContent = `${boughtCount + 1}/${meta.totalWithCore} nós · ${spentTree}/${totalTreeAP} AP`;
+    const unmappedThisTree = (LIVE_SAVE?.unmappedBoughtSkills || []).filter(x => x.tree === currentTree);
+    $('activeTreeCount').textContent = `${boughtCount + 1 + unmappedThisTree.length}/${meta.totalWithCore} nós · ${spentTree}/${totalTreeAP} AP${unmappedThisTree.length ? ` · ⚠ ${unmappedThisTree.length} ID(s) novos no save: #${unmappedThisTree.map(x => x.sid).join(', #')}` : ''}`;
 
     const isLoyalty = currentTree === 'Loyalty';
     const minCol = isLoyalty ? 1 : 0;
@@ -5492,15 +5576,26 @@
       else if (treeFilter === 'stairs') matchFilter = !!n.isStair;
       else if (treeFilter === 'special') matchFilter = !!(n.isCross || n.isApex);
 
+      const canAfford = bal >= n.cost;
       let stateCls = 'state-locked';
       let fill = '#0D1320', stroke = '#2A364F', iconCol = '#8D9EB8', upCol = '#8D9EB8', costCol = '#E57A8C';
       if (avail) {
-        stateCls = 'state-avail';
-        fill = 'url(#availGrad)';
-        stroke = bal >= n.cost ? '#8CE0FF' : '#94AEE0';
-        iconCol = '#FFFFFF';
-        upCol = '#E0F7FF';
-        costCol = bal >= n.cost ? '#FDE68A' : '#FDA4AF';
+        if (canAfford) {
+          stateCls = 'state-avail';
+          fill = 'url(#availGrad)';
+          stroke = '#8CE0FF';
+          iconCol = '#FFFFFF';
+          upCol = '#E0F7FF';
+          costCol = '#FDE68A';
+        } else {
+          // Unlocked in tree, but AP held < cost (matches real game dimmed tile!)
+          stateCls = 'state-avail-poor';
+          fill = '#182236';
+          stroke = '#526A8E';
+          iconCol = '#A6B8D4';
+          upCol = '#94A9C7';
+          costCol = '#FDA4AF';
+        }
       }
       if (bought) {
         stateCls = 'state-bought';
@@ -5511,13 +5606,13 @@
         costCol = '#FEF08A';
       }
       if (n.isApex && !bought) {
-        stroke = avail ? '#F8DF9D' : '#9A7D3D';
+        stroke = (avail && canAfford) ? '#F8DF9D' : '#9A7D3D';
       }
       if (sel) stroke = '#FFFFFF';
 
       return `<g class="skill-node-g ${stateCls}${matchFilter ? '' : ' dimmed'}" data-node="${n.id}">
-        ${n.isApex ? `<rect x="${x - 3.5}" y="${y - 3.5}" width="${w + 7}" height="${h + 7}" rx="4" fill="none" stroke="${bought ? '#FCE596' : '#C79E44'}" stroke-width="1.4" stroke-opacity="${avail || bought ? '0.95' : '0.6'}"/>` : ''}
-        ${avail ? `<rect x="${x - 2}" y="${y - 2}" width="${w + 4}" height="${h + 4}" rx="4" fill="none" stroke="#67E8F9" stroke-opacity="0.32" stroke-width="3"/>` : ''}
+        ${n.isApex ? `<rect x="${x - 3.5}" y="${y - 3.5}" width="${w + 7}" height="${h + 7}" rx="4" fill="none" stroke="${bought ? '#FCE596' : '#C79E44'}" stroke-width="1.4" stroke-opacity="${(avail && canAfford) || bought ? '0.95' : '0.6'}"/>` : ''}
+        ${(avail && canAfford) ? `<rect x="${x - 2}" y="${y - 2}" width="${w + 4}" height="${h + 4}" rx="4" fill="none" stroke="#67E8F9" stroke-opacity="0.32" stroke-width="3"/>` : ''}
         ${sel ? `<rect x="${x - 4}" y="${y - 4}" width="${w + 8}" height="${h + 8}" rx="5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="4 3"/>` : ''}
         <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="${sel ? 2.2 : (avail || bought ? 1.8 : 1.1)}"/>
         <rect x="${x + 2.5}" y="${y + 2.5}" width="${w - 5}" height="${h - 5}" rx="1.5" fill="none" stroke="${bought ? 'rgba(255,255,255,0.34)' : (avail ? 'rgba(205,235,255,0.28)' : 'rgba(148,163,184,0.12)')}" stroke-width="0.9"/>
