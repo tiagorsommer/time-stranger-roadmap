@@ -3127,6 +3127,7 @@
     Loyalty: {
       name: 'Bonds of Loyalty (Agent Skills & Cross Arts)',
       short: 'LOYALTY',
+      coreIcon: 'core_loyalty',
       totalWithCore: 24,
       color: '#6C7D96',
       coreBg1: '#7B8CA4',
@@ -3138,6 +3139,7 @@
     Valor: {
       name: 'Bonds of Valor (Brave · Zealous · Daring · Reckless)',
       short: 'VALOR',
+      coreIcon: 'core_valor',
       totalWithCore: 46,
       color: '#D98E1B',
       coreBg1: '#E8A528',
@@ -3149,6 +3151,7 @@
     Philanthropy: {
       name: 'Bonds of Philanthropy (Adoring · Devoted · Tolerant · Overprotective)',
       short: 'PHILANTHROPY',
+      coreIcon: 'core_phil',
       totalWithCore: 46,
       color: '#D64564',
       coreBg1: '#E05170',
@@ -3160,6 +3163,7 @@
     Amicability: {
       name: 'Bonds of Amicability (Compassionate · Sociable · Friendly · Opportunistic)',
       short: 'AMICABILITY',
+      coreIcon: 'core_amic',
       totalWithCore: 46,
       color: '#19A7C2',
       coreBg1: '#28C0DC',
@@ -3171,6 +3175,7 @@
     Wisdom: {
       name: 'Bonds of Wisdom (Astute · Strategic · Enlightened · Sly)',
       short: 'WISDOM',
+      coreIcon: 'core_wis',
       totalWithCore: 46,
       color: '#8842D5',
       coreBg1: '#9C54EC',
@@ -5214,95 +5219,19 @@
     return visited.size - 1 === boughtSet.size;
   };
 
-  // Authentic Digimon Story: Time Stranger skill tile icons (36x36 internal coordinate box)
-  const getTileIcon = (type, color, upCol = color) => {
-    const up = `<path d="M29,11 V5 M26.5,7.5 L29,5 L31.5,7.5" fill="none" stroke="${upCol}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`;
-    const plus = `<path d="M29,5 V11 M26,8 H32" stroke="${upCol}" stroke-width="2" stroke-linecap="round"/>`;
-    switch (type) {
-      case 'cp_c':
-        return `<path d="M23,11 H12 C9.8,11 8,12.8 8,15 V23 C8,25.2 9.8,27 12,27 H23 V22.5 H13.5 V15.5 H23 Z" fill="${color}"/>
-                <rect x="17" y="17.2" width="7.5" height="3.6" rx="1.6" fill="${color}"/>${plus}`;
-      case 'up_arrow':
-        return `<path d="M6,26 L13,18 L18,21 L27,10" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M20,10 H27 V17" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M9,27 L15,21 L19,23.5 L27,15" fill="none" stroke="${color}" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>${up}`;
-      case 'cross_sword':
-        return `<circle cx="17" cy="19" r="8.5" fill="none" stroke="${color}" stroke-width="2.6"/>
-                <path d="M9.5,11.5 L24.5,26.5 M24.5,11.5 L9.5,26.5" stroke="${color}" stroke-width="2.3" stroke-linecap="round"/>
-                <path d="M26,11 L31.5,5.5 M27.5,7 L30,9.5" stroke="${upCol}" stroke-width="1.9" stroke-linecap="round"/>`;
-      case 'cross_plus':
-        return `<circle cx="17" cy="19" r="8.5" fill="none" stroke="${color}" stroke-width="2.6"/>
-                <path d="M9.5,11.5 L24.5,26.5 M24.5,11.5 L9.5,26.5" stroke="${color}" stroke-width="2.3" stroke-linecap="round"/>${plus}`;
-      case 'cross_heart':
-        return `<circle cx="17" cy="19" r="8.5" fill="none" stroke="${color}" stroke-width="2.6"/>
-                <path d="M9.5,11.5 L24.5,26.5 M24.5,11.5 L9.5,26.5" stroke="${color}" stroke-width="2.3" stroke-linecap="round"/>
-                <path d="M29,11.5 C26.5,9.5 25.5,7.2 27.2,6.2 C28.1,5.7 29,6.8 29,6.8 C29,6.8 29.9,5.7 30.8,6.2 C32.5,7.2 31.5,9.5 29,11.5 Z" fill="${upCol}"/>`;
-      case 'cross_double':
-        return `<circle cx="17" cy="19" r="8.5" fill="none" stroke="${color}" stroke-width="2.6"/>
-                <path d="M9.5,11.5 L24.5,26.5 M24.5,11.5 L9.5,26.5" stroke="${color}" stroke-width="2.3" stroke-linecap="round"/>
-                <path d="M29,5 V12 M27,7 L29,5 L31,7 M27,10 L29,12 L31,10" fill="none" stroke="${upCol}" stroke-width="1.7" stroke-linecap="round"/>`;
-      case 'cp_ring':
-        return `<circle cx="17.5" cy="19.5" r="8.5" fill="none" stroke="${color}" stroke-width="3.6" stroke-dasharray="4.2 2.5"/>${plus}`;
-      case 'stairs':
-        return `<path d="M8,26 H14 V21 H19 V16 H25" fill="none" stroke="${color}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M9,19 C11,13 17,10 24,10" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M20.5,7.5 L24.8,10 L21.5,13.5" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>${up}`;
-      case 'sword':
-        return `<path d="M9,11 L13,9 L24,20 L21,23 Z" fill="${color}"/>
-                <path d="M18,24 L25,17 M22.5,21.5 L26.5,25.5" stroke="${color}" stroke-width="2.6" stroke-linecap="round"/>${up}`;
-      case 'shield':
-        return `<path d="M10,11 H24 V19.5 C24,24.5 17,27.5 17,27.5 C17,27.5 10,24.5 10,19.5 Z" fill="none" stroke="${color}" stroke-width="2.4"/>
-                <path d="M17,11.5 H23.5 V19.3 C23.5,23.6 17,26.6 17,26.6 Z" fill="${color}"/>${up}`;
-      case 'heart':
-        return `<path d="M17,27 C9.5,21.2 7.5,14.5 12,11.8 C14.8,10.2 17,13.2 17,13.2 C17,13.2 19.2,10.2 22,11.8 C26.5,14.5 24.5,21.2 17,27 Z" fill="${color}"/>${up}`;
-      case 'star':
-        return `<polygon points="17.5,9 20.3,15.2 27,15.8 21.8,20.2 23.4,26.8 17.5,23.3 11.6,26.8 13.2,20.2 8,15.8 14.7,15.2" fill="${color}"/>${up}`;
-      case 'run':
-        return `<circle cx="16.5" cy="11.5" r="2.7" fill="${color}"/>
-                <path d="M11,17.5 L16,15.5 L21,17.5 M16,15.5 L14.5,21.5 L10.5,26 M15.5,20.5 L20,22 L21.5,26.5" fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M21,21 H26.5 M20,24.5 H26.5" stroke="${color}" stroke-width="2" stroke-linecap="round"/>${up}`;
-      case 'book':
-        return `<path d="M8.5,12 H15.8 C16.6,12 17.2,12.6 17.2,13.4 V25.5 H8.5 Z" fill="${color}"/>
-                <path d="M18.8,13.4 C18.8,12.6 19.4,12 20.2,12 H27.5 V25.5 H18.8 Z" fill="${color}"/>
-                <line x1="10.5" y1="15.5" x2="15" y2="15.5" stroke="#0B1325" stroke-width="1.3"/>
-                <line x1="10.5" y1="19" x2="15" y2="19" stroke="#0B1325" stroke-width="1.3"/>
-                <line x1="21" y1="15.5" x2="25.5" y2="15.5" stroke="#0B1325" stroke-width="1.3"/>
-                <line x1="21" y1="19" x2="25.5" y2="19" stroke="#0B1325" stroke-width="1.3"/>${up}`;
-      case 'crit':
-        return `<circle cx="17.5" cy="19" r="7.5" fill="none" stroke="${color}" stroke-width="2.3"/>
-                <path d="M17.5,9.5 V14.5 M17.5,23.5 V28.5 M8,19 H13 M22,19 H27" stroke="${color}" stroke-width="2.4" stroke-linecap="round"/>
-                <circle cx="17.5" cy="19" r="2.2" fill="${color}"/>${up}`;
-      case 'sp_wave':
-        // Authentic DigiFarm Palm Tree + icon (Farm Adaptation / Crash Course!)
-        return `<path d="M16.5,27 C17.5,22 17.5,18.5 16,15.5" fill="none" stroke="${color}" stroke-width="2.8" stroke-linecap="round"/>
-                <path d="M11,27.5 H22" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M16,15.5 C12.5,12.5 8.5,13.5 7.5,17 C10.5,15.5 13,15.8 16,15.5 Z" fill="${color}"/>
-                <path d="M16,15.5 C13,11 15.5,8.5 19.5,10 C17.5,11.5 16.8,13.5 16,15.5 Z" fill="${color}"/>
-                <path d="M16,15.5 C19.5,12.5 23.5,13.8 24.5,17.5 C21.8,15.5 19,15.5 16,15.5 Z" fill="${color}"/>
-                <path d="M16,15.5 C11,14 9,17.5 10.5,20.5 C12,18 13.8,16.8 16,15.5 Z" fill="${color}"/>${plus}`;
-      case 'digi_pixel':
-        // Authentic pixelated Digimon head silhouette + spiky aura from the game screenshots!
-        return `<path d="M11,12 h3 v-2 h4 v2 h3 v2 h2 v5 h-3 v2 h3 v3 h-4 v2 h-7 v-2 h-2 v-3 h2 v-2 h-2 v-5 h1 z" fill="${color}"/>
-                <rect x="14.5" y="14" width="2.2" height="2.2" fill="#0B1325"/>
-                <rect x="19" y="14" width="2" height="2" fill="#0B1325"/>
-                <rect x="15" y="19" width="5.5" height="1.6" fill="#0B1325"/>
-                <path d="M7,14 L9,15 M25,13 L27,12 M7,22 L9,21 M24,23 L26.5,24" stroke="${color}" stroke-width="1.6" stroke-linecap="round"/>${up}`;
-      case 'bond_valor':
-        return `<circle cx="17" cy="19.5" r="4.8" fill="none" stroke="${color}" stroke-width="2.4"/>
-                <path d="M17,10.5 V13 M17,26 V28.5 M8,19.5 H10.5 M23.5,19.5 H26 M10.8,13.3 L12.5,15 M21.5,24 L23.2,25.7 M23.2,13.3 L21.5,15 M12.5,24 L10.8,25.7" stroke="${color}" stroke-width="2.1" stroke-linecap="round"/>${plus}`;
-      case 'bond_phil':
-        return `<path d="M17,27 C10,21.5 8,15.2 12.2,12.5 C14.8,11 17,13.8 17,13.8 C17,13.8 19.2,11 21.8,12.5 C26,15.2 24,21.5 17,27 Z" fill="${color}"/>
-                <line x1="17" y1="13.8" x2="17" y2="26.5" stroke="#0B1325" stroke-width="1.6"/>${plus}`;
-      case 'bond_amic':
-        return `<rect x="8.5" y="14.5" width="7.5" height="10" rx="2" fill="${color}"/>
-                <rect x="18" y="14.5" width="7.5" height="10" rx="2" fill="${color}"/>
-                <circle cx="17" cy="19.5" r="4.8" fill="${color}"/>
-                <path d="M13.5,19.5 H20.5" stroke="#0B1325" stroke-width="1.8" stroke-linecap="round"/>${plus}`;
-      case 'bond_wis':
-        return `<path d="M12.5,16 C9.5,16 8,18.2 9.2,20.5 C10.4,22.8 13.5,22.8 15.2,20.8 L18.8,16.8 C20.5,14.8 23.6,14.8 24.8,17.1 C26,19.4 24.5,21.6 21.5,21.6 C19.5,21.6 18,20.2 17,18.8 C16,17.4 14.5,16 12.5,16 Z" fill="none" stroke="${color}" stroke-width="2.8" stroke-linecap="round"/>${plus}`;
-      default:
-        return `<circle cx="17.5" cy="19" r="6" fill="none" stroke="${color}" stroke-width="2.4"/>${up}`;
-    }
+  // Authentic Digimon Story: Time Stranger skill icons (Nano Banana transparent PNG set)
+  const SKILL_ICON_URL = icon => `assets/skill-icons/${icon || 'up_arrow'}.png?v=2`;
+  const renderSkillIconBadge = (n, bought, avail, canAfford, size = 40) => {
+    const bg = bought
+      ? 'linear-gradient(135deg,#EAA221,#B96C0B)'
+      : (avail && canAfford)
+        ? 'linear-gradient(135deg,#4A6B99,#283F63)'
+        : avail
+          ? '#182236'
+          : '#0D1320';
+    const border = bought ? '#FCE596' : (avail && canAfford) ? '#8CE0FF' : avail ? '#526A8E' : '#2A364F';
+    const op = bought ? 1 : (avail && canAfford) ? 0.98 : avail ? 0.68 : 0.45;
+    return `<span style="display:inline-flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;min-width:${size}px;border-radius:6px;background:${bg};border:1.5px solid ${border};box-shadow:${bought ? '0 0 12px rgba(234,162,33,0.35)' : (avail && canAfford) ? '0 0 10px rgba(103,232,249,0.28)' : 'none'}"><img src="${SKILL_ICON_URL(n.icon)}" alt="" style="width:${Math.round(size * 0.78)}px;height:${Math.round(size * 0.78)}px;object-fit:contain;opacity:${op};filter:drop-shadow(0 1px 1.5px rgba(0,0,0,0.55))"></span>`;
   };
 
   const getNodeKindLabel = n => {
@@ -5339,8 +5268,13 @@
         <span class="ap-badge">${n.cost} AP</span>
         ${stateBadge}
       </div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);margin-bottom:4px">${getNodeKindLabel(n)}</div>
-      <h3 style="font-size:18px;margin-bottom:6px">${esc(n.name)}</h3>
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px">
+        ${renderSkillIconBadge(n, bought, avail, canAfford, 46)}
+        <div style="min-width:0">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);margin-bottom:2px">${getNodeKindLabel(n)}</div>
+          <h3 style="font-size:17px;margin:0;line-height:1.25">${esc(n.name)}</h3>
+        </div>
+      </div>
       <p style="font-size:13.5px;color:var(--ink-sub);margin:0 0 14px">${esc(n.desc)}</p>
       <button type="button" class="btn ${bought ? 'danger' : (avail && canAfford ? 'gold' : '')}" style="width:100%;${btnDisabled ? 'opacity:0.55;cursor:not-allowed' : ''}" ${btnDisabled ? 'disabled' : ''} onclick="toggleSkillNode('${nid}')">
         ${btnText}
@@ -5423,22 +5357,21 @@
 
       const canAfford = bal >= n.cost;
       let stateCls = 'state-locked';
-      let fill = '#0D1320', stroke = '#2A364F', iconCol = '#8D9EB8', upCol = '#8D9EB8', costCol = '#E57A8C';
+      let fill = '#0D1320', stroke = '#2A364F', iconOp = 0.36, useShadow = false, costCol = '#E57A8C';
       if (avail) {
         if (canAfford) {
           stateCls = 'state-avail';
           fill = 'url(#availGrad)';
           stroke = '#8CE0FF';
-          iconCol = '#FFFFFF';
-          upCol = '#E0F7FF';
+          iconOp = 0.98;
+          useShadow = true;
           costCol = '#FDE68A';
         } else {
           // Unlocked in tree, but AP held < cost (matches real game dimmed tile!)
           stateCls = 'state-avail-poor';
           fill = '#182236';
           stroke = '#526A8E';
-          iconCol = '#A6B8D4';
-          upCol = '#94A9C7';
+          iconOp = 0.64;
           costCol = '#FDA4AF';
         }
       }
@@ -5446,8 +5379,8 @@
         stateCls = 'state-bought';
         fill = 'url(#boughtGrad)';
         stroke = '#FCE596';
-        iconCol = '#FFFFFF';
-        upCol = '#FEF08A';
+        iconOp = 1;
+        useShadow = true;
         costCol = '#FEF08A';
       }
       if (n.isApex && !bought) {
@@ -5461,7 +5394,7 @@
         ${sel ? `<rect x="${x - 4}" y="${y - 4}" width="${w + 8}" height="${h + 8}" rx="5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="4 3"/>` : ''}
         <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="${sel ? 2.2 : (avail || bought ? 1.8 : 1.1)}"/>
         <rect x="${x + 2.5}" y="${y + 2.5}" width="${w - 5}" height="${h - 5}" rx="1.5" fill="none" stroke="${bought ? 'rgba(255,255,255,0.34)' : (avail ? 'rgba(205,235,255,0.28)' : 'rgba(148,163,184,0.12)')}" stroke-width="0.9"/>
-        <g transform="translate(${x + 4}, ${y + 3})">${getTileIcon(n.icon, iconCol, upCol)}</g>
+        <image href="${SKILL_ICON_URL(n.icon)}" x="${x + 4}" y="${y + 3.5}" width="36" height="36" preserveAspectRatio="xMidYMid meet" opacity="${iconOp}"${useShadow ? ' filter="url(#iconShadow)"' : ''}/>
         ${n.isStair ? `<rect x="${x + 2}" y="${y - 6}" width="24" height="10" rx="2.5" fill="#0A1224" stroke="#F4CE74" stroke-width="0.9"/><text x="${x + 14}" y="${y + 1.5}" text-anchor="middle" fill="#F9E3A6" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700">-20%</text>` : ''}
         ${!bought ? `<text x="${x + w - 3.5}" y="${y + h - 3.5}" text-anchor="end" fill="${costCol}" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" stroke="#080E1B" stroke-width="2.2" paint-order="stroke">${n.cost}</text>` : ''}
       </g>`;
@@ -5490,6 +5423,9 @@
             <stop offset="0%" stop-color="#4A6B99"/>
             <stop offset="100%" stop-color="#283F63"/>
           </linearGradient>
+          <filter id="iconShadow" x="-15%" y="-15%" width="130%" height="130%">
+            <feDropShadow dx="0" dy="1" stdDeviation="0.85" flood-color="#050A14" flood-opacity="0.62"/>
+          </filter>
           <linearGradient id="coreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="${meta.coreBg1}"/>
             <stop offset="100%" stop-color="${meta.coreBg2}"/>
@@ -5506,7 +5442,7 @@
           <rect x="${cx - 5}" y="${cy - 5}" width="${cw + 10}" height="${ch + 10}" rx="6" fill="none" stroke="${meta.glow}" stroke-opacity="0.45" stroke-width="1.5"/>
           <rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" rx="4" fill="url(#coreGrad)" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="2"/>
           <rect x="${cx + 5}" y="${cy + 5}" width="${cw - 10}" height="${ch - 10}" rx="2" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
-          <g transform="translate(${centerX}, ${centerY - 4})">${meta.crest}</g>
+          <image href="${SKILL_ICON_URL(meta.coreIcon)}" x="${centerX - 31}" y="${centerY - 36}" width="62" height="62" preserveAspectRatio="xMidYMid meet" filter="url(#iconShadow)"/>
           <text x="${centerX}" y="${cy + ch - 9}" text-anchor="middle" fill="rgba(255,255,255,0.88)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" letter-spacing="1.1">${meta.short}</text>
         </g>
       </svg>`;
@@ -5550,7 +5486,7 @@
         <span class="tt-kind">${getNodeKindLabel(n)}</span>
         <span class="tt-cost">${n.cost} AP</span>
       </div>
-      <h4>${esc(n.name)}</h4>
+      <div style="display:flex;gap:10px;align-items:center;margin:4px 0 6px">${renderSkillIconBadge(n, bought, avail, diff >= 0, 38)}<h4 style="margin:0">${esc(n.name)}</h4></div>
       <p>${esc(n.desc)}</p>
       <div class="tt-status ${statusCls}">${statusTxt}</div>
     `;
