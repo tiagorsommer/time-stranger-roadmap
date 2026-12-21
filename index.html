@@ -2537,10 +2537,10 @@
       <div class="act-pills" id="actPills">
         <button type="button" class="pill-btn active" data-act="all">Todos os Atos</button>
         <button type="button" class="pill-btn" data-act="act0">Ato 0 (M1–M12 ✓)</button>
-        <button type="button" class="pill-btn" data-act="act1">Ato I (M13–M19)</button>
-        <button type="button" class="pill-btn" data-act="act2">Rank 5 &amp; M20–M27</button>
-        <button type="button" class="pill-btn" data-act="act3">Rank 7 &amp; M28–M33</button>
-        <button type="button" class="pill-btn" data-act="act4">Rank 8+ &amp; M34–M42</button>
+        <button type="button" class="pill-btn" data-act="act1">Ato I · Rank 3→5 (M13–M19)</button>
+        <button type="button" class="pill-btn" data-act="act2">Ato II · Ultimates (M20–M27)</button>
+        <button type="button" class="pill-btn" data-act="act3">Ato III · Rank 6 (M28–M33)</button>
+        <button type="button" class="pill-btn" data-act="act4">Ato IV · Rank 7 &amp; 8+ (M34–M42)</button>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
         <button type="button" class="ornate-pill-btn" id="btnJumpCurrent" title="Rolar direto para sua próxima missão pendente">▸ Missão Atual</button>
@@ -3944,7 +3944,7 @@
         ['Forja do Zudomon (Training Sets A/B)', 'Entrada de Central Town (próximo ao dirigível/entrada dos esgotos)', 'Após completar "The Blacksmith\'s Request" (+50 AP), use o Zudomon para craftar Training Sets melhores!'],
         ['Pena / Drops de Factorial & Vendedores', 'Vademon e Dinohumon perto da entrada de Central Town', 'Vendem materiais para melhorar seus Training Sets do DigiFarm.']
       ],
-      tip: '+135 AP em side quests aqui (levando você a 515 AP acumulados — quase no Rank 5!). Compre Strategic CP Application (10 AP) e avance o caminho na Philanthropy rumo à 2ª Escada (-40%). Faça as 2 corridas Speed is Victory 1 e 2 em Factorial (não dependem de nível e dão Witchmon Lv 25 + 15.000 Yen!).'
+      tip: 'Renda real de +235 AP (+100 Principal + 135 Sides), levando você a 775 / 960 AP acumulados! Fecha WISDOM -80% TETO MÁXIMO + Philanthropy -40% aqui mesmo. Faça as 2 corridas Speed is Victory 1 e 2 em Factorial (não dependem de nível e dão Witchmon Lv 25 + 15.000 Yen!).'
     },
     {
       n: 16, act: 'act1', t: 'Audience With An Oracle', mainAp: 0,
@@ -3955,14 +3955,15 @@
       ev: [],
       skills: ['Philanthropy_st2'],
       pers: [
-        [['Gatomon'], 'Tolerant', 'Philanthropy', 'Conferir que segue Tolerant · treinar INT/SPI no DigiFarm', 'Com a 2ª escada de Philanthropy (-40%) comprada aqui, Angewomon (Rank 5) já cai de 970/910 → 582 INT / 546 SPI!'],
-        [['Palmon', 'Togemon'], 'Sly', 'Wisdom', 'Manter Palmon/Togemon em Sly (Wisdom)!', 'ATENÇÃO: Base Personality do Pumpkinmon (Rank 5, rota real p/ Lotosmon!) é Sly (Wisdom) — você ganha desconto de Wisdom direto!']
+        [['Gatomon'], 'Tolerant', 'Philanthropy', 'Conferir que segue Tolerant · treinar INT/SPI no DigiFarm', 'Com Philanthropy -60% fechado aqui, Angewomon (Rank 5 na próxima missão!) já cai de 970/910 → apenas 388 INT / 364 SPI!'],
+        [['Palmon', 'Togemon'], 'Sly', 'Wisdom', 'Manter Palmon/Togemon em Sly (Wisdom)!', 'ATENÇÃO: Base Personality do Pumpkinmon (Rank 5, rota real p/ Lotosmon!) é Sly (Wisdom) — com Wisdom -80% já fechado na M15, cai p/ só 322 HP / 212 INT!']
       ],
       items: [
         ['Pena do Parrotmon (Quest Item)', 'Drop da luta contra Parrotmon (M14)', 'Entregue ao Solarmon no Guardian Terminal para concluir "The Trial" (+35 AP).']
       ],
-      tip: '+170 AP fáceis sem nenhum chefe! Excelente parada para fechar Philanthropy -40% e deixar seus Digimons treinando no DigiFarm antes de ir para Abyss Beach.'
+      tip: '+180 AP fáceis sem nenhum chefe (+10 Principal + 170 Sides), levando você a 955 / 960 AP (faltam só 5 AP pro Rank 5!). Fecha Philanthropy -60% e Valor -40% antes do Portão do Rank 5!'
     },
+    { g: 'Agent Rank 5 — Desbloqueio dos Ultimates (960 AP · Início da M17!)', act: 'act1', id: 'gate-r5', gt: 'Dispara logo no início da M17 ao concluir a 1ª side quest em Downtown (+45 AP → 1.000 / 960 AP = Agent Rank 5!). Evolua seu núcleo para Ultimate ANTES de descer para o Sharkmon: Gatomon (Tolerant ✓) → Angewomon, 2× Devimon (Enlightened ✓) → 2× LadyDevimon, Kyubimon → Taomon, ExVeemon+Stingmon → Paildramon e Togemon (Sly ✓) → Pumpkinmon (rota da Lotosmon!).', ev: ['angewomon', 'ladydevimon', 'taomon', 'paildramon', 'pumpkinmon'] },
     {
       n: 17, act: 'act1', t: 'On the Shores of Another World', mainAp: 0,
       a: ['Abyss Beach', 'Casa do Shellmon', 'Fundo do Mar', 'Corrente do Sharkmon', 'Vila em Ruínas'],
@@ -3973,13 +3974,13 @@
       skills: ['l_edu3', 'ca_heal'],
       od: ['od_speed_3'],
       pers: [
-        [['Devimon'], 'Enlightened', 'Wisdom', 'Colocar ambos os Devimons em Enlightened (Classroom A) para preparar LadyDevimon #1 e #2', 'Com Wisdom -40% e Enlightened, LadyDevimon (Rank 5) pede só 774 HP / 462 INT / 498 SPD — e Lilithmon (Rank 7) TAMBÉM tem Base Personality Enlightened!']
+        [['Devimon', 'LadyDevimon'], 'Enlightened', 'Wisdom', 'Confirmar Enlightened — com Wisdom -80% fechado na M15, evolua ambos para LadyDevimon #1 e #2 logo após bater Rank 5 em Downtown!', 'Com Wisdom -80% e Enlightened, LadyDevimon cai para só 258 HP / 154 INT / 166 SPD — e Lilithmon (Rank 7) TAMBÉM é Enlightened!']
       ],
       items: [
-        ['Training Set: Classroom A', 'Abyss Surface (área da superfície antes do fundo do mar) — em baú', 'ESSENCIAL! Acelera muito o INT da Gatomon (→ Angewomon), Devimon (→ LadyDevimon) e Kyubimon (→ Taomon), além de puxar para Wisdom!'],
+        ['Training Set: Classroom A', 'Abyss Surface (área da superfície antes do fundo do mar) — em baú', 'ESSENCIAL! Acelera muito o INT de Angewomon, LadyDevimon e Taomon, além de puxar para Wisdom!'],
         ['Concha do Whamon (p/ M18)', 'Abyss Beach / Abyss Depths', 'Guarde para chamar Whamon na side quest "Divermon\'s Woes" na M18 (+55 AP).']
       ],
-      tip: 'Pegue Classroom A em Abyss Surface antes de descer para o Sharkmon! Em Abyss Beach (Passado), vença Speed is Victory 3 (Wingdramon Lv 30 grátis!). Obs.: Time Attack 2 só aparece quando você voltar a Abyss Beach no PRESENTE (M27).'
+      tip: '★ AGENT RANK 5 LIBERADO logo na 1ª side em Downtown (+45 AP → 1.000 AP)! Evolua seus Ultimates no Teatro ANTES de enfrentar o Sharkmon, pegue Classroom A em Abyss Surface, feche VALOR -80% e vença Speed is Victory 3 (Wingdramon Lv 30 grátis!). (Obs.: Time Attack 2 só aparece no PRESENTE na M27.)'
     },
     {
       n: 18, act: 'act1', t: "The World Tree's Cry", mainAp: 0,
@@ -3991,13 +3992,13 @@
       skills: ['Wisdom_st3'],
       od: ['od_meat_1', 'od_ult_2', 'od_time_4'],
       pers: [
-        [['Devimon'], 'Enlightened', 'Wisdom', 'Confirmar Enlightened — com a 3ª escada de Wisdom (-60%) aqui, LadyDevimon #1 e #2 ficam quase de graça!', 'Em -60%, os requisitos de LadyDevimon caem para 516 HP / 308 INT / 332 SPD!'],
-        [['Togemon', 'Palmon'], 'Sly', 'Wisdom', 'Manter em Sly (Wisdom)!', 'Com Wisdom -60%, Pumpkinmon (Base Personality: Sly — rota real p/ Lotosmon!) cai de 1610 HP / 1060 INT → apenas 644 HP / 424 INT no Rank 5!']
+        [['LadyDevimon', 'Devimon'], 'Enlightened', 'Wisdom', 'Manter AMBAS em Enlightened (Wisdom -80% já fechado!)', '#1 exige Enlightened p/ DNA da Mastemon e #2 já fica pronta com -80% para Lilithmon no Rank 7!'],
+        [['Togemon', 'Pumpkinmon'], 'Sly', 'Wisdom', 'Evoluir Togemon (Sly) → Pumpkinmon com Wisdom -80% (só 322 HP / 212 INT!)', 'Depois que já for Pumpkinmon, você poderá trocar p/ Enlightened visando Lotosmon (-80% Wisdom) no Rank 7!']
       ],
       items: [
         ['Mysterious Device / Drops de Gear Forest', 'Gear Forest Village & Shade Tree Pier (baús e Protect DigiMeat 1)', 'Vencer Protect DigiMeat 1 atrás do pilar da vila dá Wizardmon Lv 15 + 5.000 Yen + Friendship S!']
       ],
-      tip: '+240 AP em side quests! Limpe TODAS as 5 antes de avançar para a guerra na M19. Em Gear Forest, vença Protect DigiMeat 1 agora e apenas toque nos cristais da Ultimate Battle 2 e Time Attack 4 para registrar.'
+      tip: '+290 AP totais (+50 Principal + 240 Sides)! Fecha PHILANTHROPY -80% (TODAS as 3 árvores principais em -80% ainda no Ato I!) + CROSS ART: HIGH FIELD! Limpe TODAS as 5 sides antes da M19, vença Protect DigiMeat 1 e toque nos cristais da Ultimate Battle 2 e Time Attack 4 para registrar.'
     },
     {
       n: 19, act: 'act1', t: 'War!', mainAp: 0,
@@ -4008,24 +4009,23 @@
       ev: [],
       skills: ['Philanthropy_st3', 'ca_break'],
       pers: [
-        [['Gatomon'], 'Tolerant', 'Philanthropy', 'Confirmar Tolerant antes do Portão Rank 5!', 'Com a 3ª escada de Philanthropy (-60%) aqui, Angewomon cai para 388 INT / 364 SPI — evolução instantânea ao bater Rank 5!'],
-        [['ExVeemon', 'Veemon'], 'Zealous', 'Valor', 'Finalizar ExVeemon em Zealous + Stingmon em Tolerant antes do Rank 5', 'Requisitos exatos da DNA do Paildramon no Portão Rank 5 logo abaixo.']
+        [['Angewomon', 'Gatomon'], 'Tolerant', 'Philanthropy', 'Confirmar Angewomon em Tolerant (NÃO mexer até a DNA da Mastemon no Rank 7!)', 'Com Philanthropy -80% fechado na M18, se ainda estiver em Gatomon a evolução p/ Angewomon custa apenas 194 INT / 182 SPI!'],
+        [['Paildramon', 'ExVeemon'], 'Zealous', 'Valor', 'Confirmar Paildramon (ou ExVeemon Zealous + Stingmon Tolerant p/ DNA) em Zealous!', 'Valor -80% já está fechado desde a M17 — Paildramon é seu tanque físico até Imperialdramon!']
       ],
       items: [
         ['Pré-requisito de Cadeia: The Mighty Bearmon Brothers', 'Perto da Locomon Station (antes do confronto final do Ato I)', 'Faça cedo (+65 AP e destrava "Message from Beyond Time" +60 AP na M32). Se passar reto, ainda dá pra voltar no arco final via viagem no tempo!']
       ],
-      tip: 'Compre Philanthropy -60% e Cross Art: Break (reduz DEF/SPI dos chefes). Logo após esta missão você atravessa o Portão do Rank 5 e libera todos os seus Ultimates!'
+      tip: '+145 AP totais (+80 Principal + 65 Side)! Compre Cross Art: Revive (50 AP), CP Overcharge (30 AP) e Education: Ultimate (50 AP) — seu esquadrão Ultimate + High Field atropela o desfecho do Ato I!'
     },
-    { g: 'Agent Rank 5 — Desbloqueio dos Ultimates', act: 'act2', id: 'gate-r5', gt: 'Evolua seu núcleo para Ultimate: Gatomon (Tolerant ✓) → Angewomon, 2× Devimon (Enlightened ✓) → 2× LadyDevimon, Kyubimon → Taomon, ExVeemon+Stingmon → Paildramon e Togemon (Sly ✓) → Pumpkinmon (rota da Lotosmon!).', ev: ['angewomon', 'ladydevimon', 'taomon', 'paildramon', 'pumpkinmon'] },
     {
       n: 20, act: 'act2', t: 'The Beginning of the End', mainAp: 0,
       a: ['In-Between Theater', 'Shinjuku em Colapso'],
       b: [], s: [], sc: [], ev: [], skills: [],
       pers: [
         [['Angewomon'], 'Tolerant', 'Philanthropy', 'Checklist obrigatório: confirmar Tolerant (NÃO mexer até a DNA no Rank 7!)', 'Se trocar antes da DNA da Mastemon, bloqueia a fusão.'],
-        [['LadyDevimon'], 'Enlightened', 'Wisdom', 'Manter AMBAS as LadyDevimon em Enlightened!', '#1 exige Enlightened p/ DNA da Mastemon e #2 ganha até -80% de desconto na Lilithmon (Base Personality: Enlightened)!']
+        [['LadyDevimon'], 'Enlightened', 'Wisdom', 'Manter AMBAS as LadyDevimon em Enlightened!', '#1 exige Enlightened p/ DNA da Mastemon e #2 já aproveita Wisdom -80% na Lilithmon (Base Personality: Enlightened)!']
       ],
-      tip: 'Momento de revisão no In-Between Theater: equipe seus novos Ultimates (Angewomon, LadyDevimon, Taomon, Paildramon, Pumpkinmon) e confira as personalidades antes da batalha de Shinjuku.'
+      tip: 'Momento de revisão no In-Between Theater: confira seu esquadrão Ultimate (Angewomon, 2× LadyDevimon, Taomon, Paildramon, Pumpkinmon) e as personalidades antes da batalha de Shinjuku.'
     },
     {
       n: 21, act: 'act2', t: 'The Defense of Nishi-Shinjuku', mainAp: 0,
@@ -4033,13 +4033,13 @@
       b: [['Titamon', 'Virus', 'Fogo,Luz', 'Duas batalhas seguidas (Normal + Berserk; resiste Terra/Trevas — cuidado com Konpaku Shingeki!)']],
       s: [], sc: ['Coredramon'], ev: [], skills: ['Wisdom_st4'],
       pers: [
-        [['LadyDevimon'], 'Enlightened', 'Wisdom', 'Manter LadyDevimon #2 em Enlightened (Wisdom)!', 'Com a 4ª escada de Wisdom comprada aqui (-80%!), Lilithmon (Base: Enlightened) cai de 1300 SP / 2180 INT / 1860 SPD → apenas 260 SP / 436 INT / 372 SPD!'],
+        [['LadyDevimon'], 'Enlightened', 'Wisdom', 'Manter LadyDevimon #2 em Enlightened (Wisdom -80% já ativo!)', 'Com Wisdom -80%, Lilithmon (Base: Enlightened) cai de 1300 SP / 2180 INT / 1860 SPD → apenas 260 SP / 436 INT / 372 SPD!'],
         [['Pumpkinmon'], 'Enlightened', 'Wisdom', 'Ajustar Pumpkinmon de Sly → Enlightened (Wisdom)', 'Com Wisdom -80%, Lotosmon (Base: Enlightened) cai de 2380 HP / 1100 SP / 1980 INT → apenas 476 HP / 220 SP / 396 INT!']
       ],
       items: [
         ['Reacesso a Shinjuku (Outer Dungeons do Ato 0)', 'Shinjuku Back Alleys / Marunonaka Line / East Shopping District', 'Aproveite o retorno a Shinjuku para visitar os cristais vermelhos que ficaram pendentes no Ato 0 (Survive 2, Time Attack 1 e 3)!']
       ],
-      tip: 'Com a 4ª escada de Wisdom comprada, você atinge o teto de -80% de desconto para Lilithmon e Lotosmon! Use Angewomon (Luz) para derreter as duas formas do Titamon.'
+      tip: '+120 AP da missão principal (bate Agent Rank 6 logo à frente no Ato II!). Compre Education: Mega & Mega+ e comece Amicability (-40%). Use Angewomon (Luz) + Cross Art: High Field para derreter as duas formas do Titamon!'
     },
     {
       n: 22, act: 'act2', t: 'Revelation in the White Light', mainAp: 0,
@@ -4055,9 +4055,9 @@
       a: ['In-Between Theater', 'Fenda Temporal'],
       b: [], s: [], sc: [], ev: [], skills: ['Valor_st2', 'Valor_st3'],
       pers: [
-        [['Paildramon'], 'Zealous', 'Valor', 'Manter Paildramon em Zealous (Valor)', 'Base Personality de Paildramon e Imperialdramon Paladin Mode é Zealous! Com Valor -60%, a linha física fica muito mais barata no Rank 7–8!']
+        [['Paildramon'], 'Zealous', 'Valor', 'Manter Paildramon em Zealous (Valor -80% já fechado!)', 'Base Personality de Paildramon e Imperialdramon Paladin Mode é Zealous! Quando liberar Rank 7–8, a evolução física sai quase de graça!']
       ],
-      tip: 'Avance as escadas de Valor preparando Paildramon → Imperialdramon Fighter Mode (sua linha física Anti-Reflect).'
+      tip: 'Bate Agent Rank 6 (1.710 AP) aqui no Ato II! Mantenha Paildramon em Zealous preparando a linha física Anti-Reflect.'
     },
     {
       n: 24, act: 'act2', t: '8 Years', mainAp: 0,
@@ -4073,18 +4073,18 @@
       a: ['In-Between Theater', 'DigiFarm'],
       b: [], s: [], sc: [], ev: [], skills: ['Philanthropy_st4'],
       pers: [
-        [['Taomon'], 'Tolerant', 'Philanthropy', 'Confirmar Taomon em Tolerant (Philanthropy) para o desconto máximo!', 'Com a 4ª escada de Philanthropy (-80%!) + Tolerant (Base da Venusmon), Venusmon cai de 1170 SP / 2040 SPI → apenas 234 SP / 408 SPI! Depois que virar Venusmon, troque p/ Overprotective (Great Embrace).']
+        [['Taomon'], 'Tolerant', 'Philanthropy', 'Confirmar Taomon em Tolerant (Philanthropy -80% já ativo!)', 'Com Philanthropy -80% + Tolerant (Base da Venusmon), Venusmon cai de 1170 SP / 2040 SPI → apenas 234 SP / 408 SPI! Depois que virar Venusmon no Rank 7, troque p/ Overprotective (Great Embrace).']
       ],
-      tip: 'Fecha o teto de -80% em Philanthropy! Garanta Taomon em Tolerant agora para evoluir para Venusmon no instante em que bater Rank 7.'
+      tip: 'Passagem curta pelo In-Between Theater — confirme Taomon em Tolerant e continue acumulando AP rumo ao Ato III.'
     },
     {
       n: 26, act: 'act2', t: 'Metamorphosis', mainAp: 0,
       a: ['In-Between Theater'],
       b: [], s: [], sc: [], ev: [], skills: ['l_edu5'],
       pers: [
-        [['Angewomon'], 'Tolerant', 'Philanthropy', 'Última checagem pré-Rank 7: Angewomon Tolerant + LadyDevimon #1 Enlightened!', 'Garante a DNA imediata da Mastemon assim que derrotar o chefe da M27.']
+        [['Angewomon'], 'Tolerant', 'Philanthropy', 'Checklist de rotina: confirmar Angewomon Tolerant + LadyDevimon #1 Enlightened!', 'Mantendo ambas alinhadas desde já, a DNA da Mastemon dispara no instante em que bater Rank 7 (pós-M37).']
       ],
-      tip: 'Ative Education: Mega & Mega+ (50 AP na Bonds of Loyalty) antes de destravar o Rank 7 para seus novos Megas já subirem de nível voando!'
+      tip: 'Transição curta no Teatro — prepare o esquadrão Ultimate para o retorno a Abyss Beach no Presente (M27).'
     },
     {
       n: 27, act: 'act2', t: 'Red Seas and Regret', mainAp: 0,
@@ -4093,26 +4093,21 @@
       s: [], sc: [], ev: [], skills: ['ca_revive'],
       od: ['od_time_2'],
       items: [
-        ['Cristal Time Attack 2 (se ainda não fez)', 'Abyss Beach (Presente) — suba as escadas e atravesse a caverna', 'Agora no fim do Ato II você já tem nível para limpar Time Attack 2 com facilidade!']
+        ['Cristal Time Attack 2 (se ainda não fez)', 'Abyss Beach (Presente) — suba as escadas e atravesse a caverna', 'Agora no Presente (Rank 6) você já desbloqueia e limpa Time Attack 2 com facilidade!']
       ],
-      tip: 'Paildramon (físico na cauda) + Angewomon (Luz mágica no corpo) + Cross Art: Revive resolvem as duas fases do SkullSeadramon. Logo após, você libera o Rank 7!'
+      tip: 'Paildramon (físico na cauda) + Angewomon (Luz mágica no corpo) + Cross Art: High Field / Revive resolvem as duas fases do SkullSeadramon. Fecha a 3ª Escada de Amicability (-60%)!'
     },
-    { g: 'Agent Rank 7 — Desbloqueio dos Megas (Núcleo Titular Online!)', act: 'act3', id: 'gate-r7', gt: 'Hora de formar o trio invencível: Mastemon (fundir, passar por Sly p/ rolar Combo Magic e depois Astute!), Venusmon (evoluir em Tolerant -80% → mudar p/ Overprotective p/ Great Embrace!) e Lilithmon (evoluir em Enlightened -80% → passar por Opportunistic p/ Planning Ahead → Astute!).', ev: ['mastemon', 'venusmon', 'lilithmon', 'lotosmon'] },
     {
       n: 28, act: 'act3', t: 'A Promise on a Scarf', mainAp: 0,
       a: ['Abyss Beach', 'MasterBlimpmon', 'Abyss Sanctuary'],
       b: [['Lanamon', 'Data', 'Elétrico,Planta'], ['Calmaramon', 'Data', 'Elétrico']],
       s: [], sc: ['Plesiomon', 'Zudomon'], ev: [], skills: [],
       od: ['od_survive_3'],
-      pers: [
-        [['Mastemon'], 'Sly', 'Wisdom', 'TROCA PÓS-DNA: mover Mastemon para Sly (Wisdom) até rolar "Combo Magic" (depois pode ir p/ Astute mantendo a skill!)', 'Combo Magic vem da personalidade Sly (Wisdom)! Como manter a Personality Skill é sempre opcional ao mudar de personalidade, você pode levar Combo Magic pra Astute depois.'],
-        [['Venusmon'], 'Overprotective', 'Philanthropy', 'TROCA PÓS-EVOLUÇÃO: mover Venusmon de Tolerant → Overprotective (Philanthropy) para pegar "Great Embrace"!', 'Great Embrace dobra o HP máximo do time inteiro via Overheal (200% HP) — base do combo Endgame!']
-      ],
       items: [
-        ['SPI Augment Chip II', 'Abyss Sanctuary — baú de exploração nas câmaras internas', 'Equipe na Venusmon (amplia cura/Overheal) ou na Lotosmon.'],
+        ['SPI Augment Chip II', 'Abyss Sanctuary — baú de exploração nas câmaras internas', 'Guarde para equipar na Venusmon (amplia cura/Overheal) ou na Lotosmon assim que bater Rank 7!'],
         ['ATK Augment Chip II', 'Abyss Sanctuary — baú de exploração', 'Guarde para Imperialdramon: Paladin Mode (Anti-Reflect físico).']
       ],
-      tip: 'Pegue os dois Augment Chips II e vença Survive Until the End 3 (lado leste do Abyss Sanctuary → Whamon grátis!) usando o Overheal da Venusmon.'
+      tip: 'Pegue os dois Augment Chips II e registre/vença Survive Until the End 3 (lado leste do Abyss Sanctuary → Whamon grátis!) usando seus Ultimates + Cross Art: High Field & Heal!'
     },
     {
       n: 29, act: 'act3', t: 'Class-S Anomalies', mainAp: 0,
@@ -4122,7 +4117,7 @@
       items: [
         ['Base do Zudomon & Lojas em Rebellion Town', 'Rebellion Town (hub central liberado nesta missão)', 'Zudomon fica disponível aqui para fabricar Training Sets de tier superior e equipamentos de Endgame!']
       ],
-      tip: 'Libera Rebellion Town e o acesso a Central Town no PRESENTE! Quebre a caixa na passarela superior de Central Town: Downtown para desbloquear Fight the Ultimate Digimon 3 (só existe no Presente!).'
+      tip: 'Libera Rebellion Town, fecha AMICABILITY -80% (todas as 4 árvores de personalidade no teto!) e abre Central Town no PRESENTE! Quebre a caixa na passarela superior de Downtown para liberar Fight the Ultimate Digimon 3 (só existe no Presente!).'
     },
     {
       n: 30, act: 'act3', t: 'Too Late', mainAp: 0,
@@ -4131,14 +4126,14 @@
       s: [['Listen to the Voice', 75, 'JumboGamemon, cela no nordeste do Abyss Sanctuary.']],
       sc: [], ev: [], skills: ['Amicability_st1', 'Amicability_st2'],
       od: [],
-      tip: '75 AP fáceis no Abyss Sanctuary! Com o trio Mega pronto, já dá para encarar Time Attack 4 (registrada na M18 em Gear Forest) direto no Teatro.'
+      tip: '+85 AP fáceis (+10 Principal + 75 Side no Abyss Sanctuary)! Guarde/invista rumo aos Capstones Perfection (100 AP). Com seu esquadrão Ultimate + Cross Art: High Field, você já consegue encarar várias Outer Dungeons antigas no Teatro.'
     },
     {
       n: 31, act: 'act3', t: "The Titans' Grudge", mainAp: 0,
       a: ['Gear Forest Village', 'World of Dreams', 'Forest Sanctuary'],
-      b: [['Witchmon', 'Data', 'Planta,Terra', 'Lilithmon derrete com Virus/Veneno'], ['TyrantKabuterimon', 'Virus', 'Água,Gelo', 'Mastemon + Venusmon dominam']],
+      b: [['Witchmon', 'Data', 'Planta,Terra', 'LadyDevimon derrete com Virus/Veneno'], ['TyrantKabuterimon', 'Virus', 'Água,Gelo', 'Angewomon + Taomon + High Field dominam']],
       s: [], sc: ['Garudamon', 'Etemon'], ev: [], skills: [],
-      tip: 'Teste o combo principal do Endgame: Venusmon (LOVE YOU) → Lilithmon (Spell Boost / Deadly Poison) → Mastemon (Astute + Combo Magic).'
+      tip: '+80 AP da missão principal! Combine Cross Art: High Field com Angewomon, Taomon e LadyDevimon para derrubar Witchmon e TyrantKabuterimon com folga.'
     },
     {
       n: 32, act: 'act3', t: 'The Destruction of All Order', mainAp: 0,
@@ -4147,9 +4142,9 @@
       s: [['Hidden Honey Base Strikes Back', 55, 'Peckmon, sul de Gear Forest Village.'], ['Message from Beyond Time', 60, 'Irmãos Drimogemon, Floating Rock Islands (requer Bearmon Brothers da M19).']],
       sc: [], ev: [], skills: ['Valor_st4'],
       pers: [
-        [['Paildramon', 'Imperialdramon_FM'], 'Zealous', 'Valor', 'Manter Zealous — aqui você fecha 80% de desconto em Valor!', 'Com Valor -80% + Zealous (Base Personality real do Paladin Mode!), Imperialdramon: Paladin Mode cai de 4680 HP / 2740 SPD → apenas 936 HP / 548 SPD!']
+        [['Paildramon', 'Imperialdramon_FM'], 'Zealous', 'Valor', 'Manter Zealous (Valor -80% já ativo desde a M17!)', 'Com Valor -80% + Zealous (Base Personality real do Paladin Mode!), Imperialdramon: Paladin Mode cai de 4680 HP / 2740 SPD → apenas 936 HP / 548 SPD no Rank 8!']
       ],
-      tip: '+115 AP em side quests; fecha o desconto máximo (-80%) em Valor para o Rank 8.'
+      tip: '+155 AP totais (+40 Principal + 115 Sides)! Continue avançando pelos nós de stats de Wisdom e Philanthropy rumo aos Capstones Perfection e ao Rank 7!'
     },
     {
       n: 33, act: 'act3', t: 'The Paradise Colosseum', mainAp: 0,
@@ -4158,11 +4153,10 @@
       s: [], sc: [], ev: [], skills: ['ca_highfield'],
       od: ['od_speed_4'],
       items: [
-        ['Arena Paradise Colosseum (Desbloqueio)', 'Factorial Town / Paradise Colosseum', 'Libera as chaves do torneio onde você pegará a Omni Blade na M34 (+ Speed is Victory 4 com MagnaGarurumon Lv 40 grátis!).']
+        ['Arena Paradise Colosseum (Desbloqueio)', 'Factorial Town / Paradise Colosseum', 'Libera as chaves do torneio onde você pegará a Omni Blade + 200 AP na M34 (+ Speed is Victory 4 com MagnaGarurumon Lv 40 grátis!).']
       ],
-      tip: 'Priorize comprar Cross Art: High Field (100 AP) para o Ato IV e vença Speed is Victory 4 no Paradise Colosseum para fechar as 4 corridas e ganhar o Mysterious Device (Gold)!'
+      tip: '+80 AP da missão principal! Vença Speed is Victory 4 no Paradise Colosseum para fechar as 4 corridas e ganhar o Mysterious Device (Gold) + MagnaGarurumon Lv 40 de graça!'
     },
-    { g: 'Agent Rank 8+ — Mega+ & Reserva Tática Completa', act: 'act4', id: 'gate-r8', gt: 'Finalize Imperialdramon: Paladin Mode (com a Omni Blade do OMNI Carnival na M34) e Apocalymon para cobertura absoluta contra os 7 Demon Lords e NG+.', ev: ['paladin', 'apocalymon'] },
     {
       n: 34, act: 'act4', t: 'The Violence of Humans', mainAp: 0,
       a: ['Rebellion Village', 'Quarto do Dr. Simmons', 'Paradise Colosseum'],
@@ -4170,26 +4164,26 @@
       s: [['The Greatest OMNI Carnival', 200, 'Volcanomon, Paradise Colosseum em Factorial Town (+200 AP + Omni Blade!).'], ['How to Cheer Up a Warrior', 70, 'Marsmon, Paradise Colosseum.'], ['Stuck in the Restroom', 45, 'Rebellion Village.']],
       sc: [], ev: [], skills: ['Wisdom_perf1', 'Philanthropy_perf1'],
       pers: [
-        [['Mastemon', 'Lilithmon', 'Lotosmon'], 'Astute', 'Wisdom', 'Confirmar Astute para ativar "Astute Perfection" (+25% stats!)', 'Nó ápice de 100 AP na árvore de Wisdom — buff absurdo no seu trio mágico!'],
-        [['Venusmon'], 'Overprotective', 'Philanthropy', 'Confirmar Overprotective para ativar "Overprotective Perfection" (+25% stats!)', 'Nó ápice de 100 AP na árvore de Philanthropy — deixa o Overheal da Venusmon imbatível.']
+        [['LadyDevimon', 'Pumpkinmon'], 'Enlightened', 'Wisdom', 'Mantenha Enlightened até evoluir p/ Lilithmon & Lotosmon pós-M37 (só depois mude p/ Astute p/ ativar Astute Perfection +25%!)', 'Você já compra Astute Perfection (100 AP) agora — mas NÃO tire Enlightened antes de evoluir no Rank 7 ou perde o -80% de desconto!'],
+        [['Taomon'], 'Tolerant', 'Philanthropy', 'Mantenha Tolerant até evoluir p/ Venusmon pós-M37 (só depois mude p/ Overprotective p/ ativar Great Embrace + Overprotective Perfection +25%!)', 'Você já compra Overprotective Perfection (100 AP) agora — ele entra em ação total assim que Venusmon evoluir pós-M37!']
       ],
       items: [
-        ['Omni Blade (OBRIGATÓRIO p/ Paladin Mode!)', 'Paradise Colosseum — vença Imperialdramon: Paladin Mode na chave do "The Greatest OMNI Carnival"', 'Drop garantido ao vencer a luta dele no torneio! Item exigido para evoluir seu Imperialdramon → Paladin Mode (Rank 8).']
+        ['Omni Blade (GUARDE p/ Paladin Mode no Rank 8!)', 'Paradise Colosseum — vença Imperialdramon: Paladin Mode na chave do "The Greatest OMNI Carnival"', 'Drop garantido ao vencer a luta dele no torneio! Guarde na mochila: item obrigatório para evoluir Imperialdramon → Paladin Mode no Rank 8 (M41).']
       ],
-      tip: '+315 AP em side quests + Omni Blade! Ative Astute Perfection e Overprotective Perfection agora.'
+      tip: '+325 AP totais (+10 Principal + 315 Sides) + Omni Blade! Já compre Astute Perfection e Overprotective Perfection agora (e guarde a Omni Blade para o Rank 8 na M41). Falta muito pouco para o Rank 7!'
     },
     {
       n: 35, act: 'act4', t: 'Where Did the Ribbon Go?', mainAp: 0,
       a: ['Rebellion Village', 'In-Between Theater'],
       b: [], s: [], sc: [], ev: [], skills: [],
-      tip: 'Transição narrativa — aproveite para evoluir seu Imperialdramon: Paladin Mode assim que estiver com a Omni Blade!'
+      tip: 'Transição narrativa — guarde a Omni Blade na mochila para o Rank 8 (M41). Seus Megas (Rank 7) destravam já logo após a M37!'
     },
     {
       n: 36, act: 'act4', t: "The God of Speed's Wish", mainAp: 0,
       a: ['In-Between Theater', 'Rebellion Village', 'Central Town'],
       b: [['Volcanomon', 'Data', 'Elétrico,Luz'], ['VenomMyotismon', 'Virus', 'Elétrico,Luz'], ['Kimeramon', 'Data', 'Água,Terra']],
       s: [], sc: [], ev: [], skills: [],
-      tip: 'Mastemon com Holy Desire + Thunder Fall III limpa todas as lutas desta etapa.'
+      tip: '+50 AP da missão principal! Angewomon (Luz) + Taomon + Cross Art: High Field limpam rapidamente as lutas desta etapa — falta só a M37 para liberar o Rank 7!'
     },
     {
       n: 37, act: 'act4', t: 'Throne of the Underworld', mainAp: 0,
@@ -4199,16 +4193,23 @@
       sc: [], ev: [], skills: ['Valor_perf1'],
       od: ['od_meat_3'],
       pers: [
-        [['Imperialdramon: Paladin Mode', 'Paildramon'], 'Daring', 'Valor', 'Confirmar Daring para ativar "Daring Perfection" (+25% stats!)', 'Nó ápice de 100 AP em Valor — potencializa seu principal atacante físico.']
+        [['Angewomon'], 'Tolerant', 'Philanthropy', 'Checklist final pré-Rank 7: Angewomon Tolerant + LadyDevimon #1 Enlightened!', 'Garante a DNA imediata da Mastemon assim que derrotar ZombiePlutomon e bater 2.710 AP!'],
+        [['Taomon'], 'Tolerant', 'Philanthropy', 'Confirmar Taomon em Tolerant (-80% Philanthropy p/ Venusmon) + LadyDevimon #2 & Pumpkinmon em Enlightened (-80% Wisdom p/ Lilithmon & Lotosmon)!', 'Todas as 4 evoluções Mega disparam com desconto máximo de -80% no Portão do Rank 7 logo abaixo!']
       ],
-      tip: 'Lilithmon aplica Injury/Deadly Poison contra ZombiePlutomon (bloqueia autocura) enquanto Mastemon finaliza com Luz. Pegue Protect DigiMeat 3 no lado leste do Dark Castle!'
+      tip: '★ MARCO HISTÓRICO: +265 AP totais (+120 Principal + 145 Sides) cruzam 2.710 AP (2.935 AP acumulados) = PRIMEIRO MOMENTO POSSÍVEL DE AGENT RANK 7 NO JOGO! Derrote ZombiePlutomon com Angewomon (Luz) + Cross Art: High Field, pegue Protect DigiMeat 3 no lado leste do Dark Castle e atravesse o Portão do Rank 7 logo abaixo!'
     },
+    { g: 'Agent Rank 7 — Desbloqueio dos Megas (2.710 AP · Pós-M37!)', act: 'act4', id: 'gate-r7', gt: 'Primeiro ponto possível no jogo para bater 2.710 AP (2.935 AP acumulados pós-M37)! Evolua seu trio invencível com -80% de desconto: Mastemon (DNA Angewomon Tolerant + LadyDevimon #1 Enlightened → Sly p/ Combo Magic → Astute!), Venusmon (Taomon Tolerant -80% → Overprotective p/ Great Embrace!), Lilithmon (LadyDevimon #2 Enlightened -80% → Opportunistic p/ Planning Ahead → Astute!) e Lotosmon (Pumpkinmon Enlightened -80% → Astute!).', ev: ['mastemon', 'venusmon', 'lilithmon', 'lotosmon'] },
     {
       n: 38, act: 'act4', t: 'No Cure for Stupidity', mainAp: 0,
       a: ['Rebellion Village', 'Government Building', 'Underground Base'],
       b: [['Chronomon', 'Unknown', '', 'Dr. Kuga (Power Loader) — sem fraqueza elemental']],
       s: [], sc: [], ev: [], skills: [],
-      tip: 'Use Cross Art: High Field + Darkness Zone do Apocalymon (se já tiver) ou combo Mastemon + Lilithmon para derreter o HP.'
+      pers: [
+        [['Mastemon'], 'Sly', 'Wisdom', 'TROCA PÓS-DNA: mover Mastemon para Sly (Wisdom) até rolar "Combo Magic" — depois mover p/ Astute mantendo a skill (ativa Astute Perfection +25%!)', 'Combo Magic vem de Sly (Wisdom)! Como manter a Personality Skill ao trocar de personalidade é opcional, você leva Combo Magic para Astute!'],
+        [['Venusmon'], 'Overprotective', 'Philanthropy', 'TROCA PÓS-EVOLUÇÃO: mover Venusmon de Tolerant → Overprotective (Philanthropy) para pegar "Great Embrace" + ativar Overprotective Perfection (+25%)!', 'Great Embrace dobra o HP máximo do time inteiro via Overheal (200% HP) — base do combo Endgame!'],
+        [['Lilithmon'], 'Opportunistic', 'Amicability', 'TROCA PÓS-EVOLUÇÃO: passar por Opportunistic (Amicability) p/ pegar "Planning Ahead" e depois voltar p/ Astute (Wisdom) mantendo a skill!', 'Planning Ahead aplica debuff automático na entrada do combate + Astute Perfection (+25% stats)!']
+      ],
+      tip: '★ ESTREIA DO SEU TRIO MEGA! Teste o combo Endgame completo aqui: Venusmon (LOVE YOU + Overheal) → Lilithmon (Spell Boost / Deadly Poison) → Mastemon (Combo Magic) + Cross Art: High Field para derreter o Power Loader!'
     },
     {
       n: 39, act: 'act4', t: 'Fire and Ice at War', mainAp: 0,
@@ -4217,12 +4218,12 @@
       s: [], sc: ['Piedmon*'], ev: [], skills: [],
       od: ['od_survive_4', 'od_meat_4', 'od_ult_4'],
       pers: [
-        [['Piedmon'], 'Strategic', 'Wisdom', 'Capture Piedmon aqui e alinhe para Strategic (Wisdom)', 'Base Personality real do Apocalymon é Strategic (Wisdom) — com Wisdom -80%, cai de 2660 SP / 3100 INT → apenas 532 SP / 620 INT!']
+        [['Piedmon'], 'Strategic', 'Wisdom', 'Capture Piedmon aqui e alinhe para Strategic (Wisdom)', 'Base Personality real do Apocalymon é Strategic (Wisdom) — com Wisdom -80%, cai de 2660 SP / 3100 INT → apenas 532 SP / 620 INT no Rank 8 (M41)!']
       ],
       items: [
         ['3 Cristais Finais de Outer Dungeon', 'Heat Cosmic (oeste, quebre pedras) + Chill Cosmic (atrás do trono e passarela nordeste)', 'Fecham as séries Survive, Protect DigiMeat (Mysterious Device White) e Ultimate Battle (Mysterious Device Black)!']
       ],
-      tip: 'Lotosmon brilha contra Apollomon! Escaneie Piedmon aqui para evoluir direto em Apocalymon (Strategic + Wisdom -80%) antes dos 7 Demon Lords.'
+      tip: 'Lotosmon brilha contra Apollomon! Escaneie Piedmon aqui e deixe em Strategic (Wisdom) para evoluir direto em Apocalymon assim que bater Rank 8 na M41 (antes dos 7 Demon Lords)!'
     },
     {
       n: 40, act: 'act4', t: 'The Mad Oracle', mainAp: 0,
@@ -4239,11 +4240,17 @@
       n: 41, act: 'act4', t: 'The Cycle of Time', mainAp: 0,
       a: ['In-Between Theater', 'Convergência Temporal'],
       b: [], s: [], sc: [], ev: [], skills: [],
+      pers: [
+        [['Imperialdramon_FM', 'Paildramon'], 'Zealous', 'Valor', 'Confirmar Zealous (Valor -80%) p/ evoluir Imperialdramon: Paladin Mode com a Omni Blade — depois mude p/ Daring p/ ativar Valor Perfection (+25%)!', 'Em Valor -80% + Zealous, Paladin Mode cai de 4680 HP / 2740 SPD → apenas 936 HP / 548 SPD!'],
+        [['Piedmon'], 'Strategic', 'Wisdom', 'Confirmar Piedmon em Strategic (Wisdom -80%) para evoluir direto em Apocalymon ao bater Rank 8!', 'Em Wisdom -80% + Strategic, Apocalymon cai para apenas 532 SP / 620 INT!']
+      ],
       items: [
+        ['Onda Final de Side Quests & Viagem Livre no Tempo (→ Rank 8+!)', 'In-Between Theater (acesso livre a Passado/Presente + todas as sides pré-chefe final + Colosseum)', 'É AQUI na M41 que libera a enxurrada final de side quests & lutas opcionais para cruzar 3.960 AP (Agent Rank 8 — e até Rank 9!) antes de entrar na M42!'],
         ['Checklist Final pré-Demon Lords', 'In-Between Theater (todas as 20 Outer Dungeons + DigiFarm)', 'Antes de entrar na M42, limpe todas as Outer Dungeons pendentes no Teatro, maximize Bond% e equipe Status Barrier / Multiwall!']
       ],
-      tip: 'Última parada antes da maratona dos 7 Demon Lords — revise as builds na Aba 2 e feche as Outer Dungeons pendentes na Aba 4!'
+      tip: '★ GRANDE VIRADA PRÉ-ENDGAME: a M41 libera viagem livre no tempo e a grande onda de side quests pré-chefe final para você cruzar Agent Rank 8 (3.960 AP)! Evolua Paladin Mode (com a Omni Blade da M34) + Apocalymon no Portão abaixo antes de enfrentar os 7 Demon Lords!'
     },
+    { g: 'Agent Rank 8+ — Mega+ & Reserva Tática Completa (3.960 AP · Pós-M41!)', act: 'act4', id: 'gate-r8', gt: 'Liberado na M41 com a viagem livre no tempo + onda final de side quests pré-chefe final! Evolua Imperialdramon: Paladin Mode (com a Omni Blade da M34 + Valor -80%) e Apocalymon (Piedmon Strategic + Wisdom -80%) para cobertura absoluta contra os 7 Great Demon Lords e Chronomon na M42!', ev: ['paladin', 'apocalymon'] },
     {
       n: 42, act: 'act4', t: 'The Final Battle over the Natural Order', mainAp: 0,
       a: ['Central Town', 'Casa Misono', 'Factorial Area', 'Shinjuku'],
@@ -4308,38 +4315,38 @@
     23: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: '+10 AP (bate Agent Rank 6 com as sides extras do Ato II!).' },
     24: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: '+10 AP (salto temporal de 8 anos).' },
     25: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: '+10 AP.' },
-    26: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: '+10 AP (guardando para o Rank 7 pós-M27).' },
+    26: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: '+10 AP (guardando p/ fechar 3ª Escada de Amicability na M27).' },
     27: {
       confirmed: true, phase: 'opt', mainAp: 50,
       skills: ['Amicability_cr_45', 'Amicability_st3'],
       note: 'Renda real M27: +50 AP (+50 AP acumulados de M22–M26 = 100 AP) → fecha 3ª Escada de Amicability (85 AP, sobram 15 AP)!'
     },
 
-    // ✓ ATO III — TRIO MEGA ONLINE & CAPSTONES
+    // ✓ ATO III — RANK 6 · AMICABILITY -80% & PREPARAÇÃO PRÉ-MEGA
     28: { confirmed: true, phase: 'opt', mainAp: 80, skills: ['Amicability_sr_20', 'Amicability_sr_40'], note: 'Renda real M28: +80 AP (+15 AP sobra = 95 AP) → 60 AP no caminho da 4ª Escada de Amicability (sobram 35 AP p/ fechar na M29!).' },
     29: { confirmed: true, phase: 'opt', mainAp: 10, skills: ['Amicability_st4'], note: 'Renda real M29: +10 AP (+35 AP sobra = 45 AP) → fecha 4ª Escada de Amicability (40 AP) = -80% em TODAS as 4 árvores de personalidade!' },
     30: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: 'Renda real M30: +10 AP (Principal) + 75 AP (Side) = +85 AP → guarde/invista nos caminhos para os Capstones Perfection (100 AP)!' },
     31: { confirmed: true, phase: 'opt', mainAp: 80, skills: [], note: 'Renda real M31: +80 AP → avance rumo a Astute Perfection (Wisdom) e Overprotective Perfection (Philanthropy).' },
-    32: { confirmed: true, phase: 'opt', mainAp: 40, skills: [], note: 'Renda real M32: +40 AP (Principal) + 115 AP (Sides) = +155 AP → avance pelos nós de stats de Wisdom e Philanthropy.' },
+    32: { confirmed: true, phase: 'opt', mainAp: 40, skills: [], note: 'Renda real M32: +40 AP (Principal) + 115 AP (Sides) = +155 AP → avance pelos nós de stats de Wisdom e Philanthropy rumo ao Rank 7.' },
     33: { confirmed: true, phase: 'opt', mainAp: 80, skills: [], note: 'Renda real M33: +80 AP → preparação final pré-OMNI Carnival.' },
 
-    // ✓ ATO IV — ENDGAME, OMNI CARNIVAL & 100% DAS ÁRVORES
+    // ✓ ATO IV — RANK 7 PÓS-M37, RANK 8+ NA M41 & 100% DAS ÁRVORES
     34: {
       confirmed: true, phase: 'opt', mainAp: 10,
       skills: ['Wisdom_perf1', 'Philanthropy_perf1'],
-      note: 'Renda real M34: +10 AP (Principal) + 315 AP (Sides + OMNI Carnival!) = +325 AP! Ative Astute Perfection (Mastemon/Lilithmon/Lotosmon) e Overprotective Perfection (Venusmon)!'
+      note: 'Renda real M34: +10 AP (Principal) + 315 AP (Sides + OMNI Carnival!) = +325 AP! Compre Astute Perfection & Overprotective Perfection já agora (e guarde a Omni Blade p/ o Rank 8 na M41)!'
     },
-    35: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: '+10 AP (evolua Imperialdramon: Paladin Mode com a Omni Blade!).' },
+    35: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: '+10 AP (guarde a Omni Blade na mochila — Megas liberam pós-M37 e Paladin Mode no Rank 8 na M41!).' },
     36: { confirmed: true, phase: 'opt', mainAp: 50, skills: [], note: 'Renda real M36: +50 AP → caminho de Valor p/ Capstone Perfection.' },
     37: {
       confirmed: true, phase: 'opt', mainAp: 120,
       skills: ['Valor_perf1'],
-      note: 'Renda real M37: +120 AP (Principal) + 145 AP (Sides) = +265 AP! Ative o Capstone Perfection de Valor (100 AP) para o Imperialdramon: Paladin Mode!'
+      note: '★ BATE AGENT RANK 7 (2.710 AP — MEGAS LIBERADOS! Acumulado: 2.935 AP)! Renda real M37: +120 AP (Principal) + 145 AP (Sides) = +265 AP → ativa Capstone Perfection de Valor (100 AP)!'
     },
-    38: { confirmed: true, phase: 'opt', mainAp: 50, skills: [], note: 'Renda real M38: +50 AP.' },
+    38: { confirmed: true, phase: 'opt', mainAp: 50, skills: [], note: 'Renda real M38: +50 AP (estreia do seu Trio Mega!).' },
     39: { confirmed: true, phase: 'opt', mainAp: 100, skills: [], note: 'Renda real M39: +100 AP → fortaleça passivas de Wisdom p/ Apocalymon e Lotosmon.' },
-    40: { confirmed: true, phase: 'opt', mainAp: 100, skills: [], note: 'Renda real M40: +100 AP → feche os últimos nós de ataque/defesa antes dos Demon Lords.' },
-    41: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: '+10 AP (preparação final pré-M42).' },
+    40: { confirmed: true, phase: 'opt', mainAp: 100, skills: [], note: 'Renda real M40: +100 AP → feche os últimos nós de ataque/defesa antes da M41.' },
+    41: { confirmed: true, phase: 'opt', mainAp: 10, skills: [], note: '★ BATE AGENT RANK 8 (3.960 AP — MEGA+ LIBERADO!) com a viagem livre no tempo + onda final de side quests pré-M42 (+10 AP da principal)!' },
     42: {
       confirmed: true, phase: 'opt', mainAp: 150,
       skills: ['Amicability_perf1'],
@@ -4559,10 +4566,10 @@
   const renderRoadmap = () => {
     const acts = [
       { id: 'act0', title: 'Ato 0 — Prólogo, Shinjuku & Akihabara (Missões 1 a 12)', sub: '100% Concluído · 270 AP reais (todas as side quests iniciais feitas ✓)' },
-      { id: 'act1', title: 'Ato I — Campeões & Farm Inicial (Missões 13 a 19)', sub: 'Rank 3 → 5 · +610 AP em side quests' },
-      { id: 'act2', title: 'Rank 5 & Ato II — Ultimates (Missões 20 a 27)', sub: 'Rank 5 → 7 · Conversão da Taomon e fechamento de descontos' },
-      { id: 'act3', title: 'Rank 7 & Ato III — Trio Titular Mega Online (Missões 28 a 33)', sub: 'Mastemon, Venusmon e Lilithmon em campo' },
-      { id: 'act4', title: 'Rank 8+ & Ato IV — Demon Lords & Pós-Jogo (Missões 34 a 42)', sub: 'Perfection Skills, OMNI Carnival (+200 AP) e 100% das Árvores' }
+      { id: 'act1', title: 'Ato I — Campeões, Rush Rank 5 & Ultimates (Missões 13 a 19)', sub: 'Rank 3 → 5 (início da M17!) · Fecha Wisdom, Valor e Philanthropy em -80%!' },
+      { id: 'act2', title: 'Ato II — Ultimates & Chegada ao Rank 6 (Missões 20 a 27)', sub: 'Rank 5 → 6 · Preparação de personalidades e 3ª Escada de Amicability' },
+      { id: 'act3', title: 'Ato III — Rank 6, Amicability -80% & Colosseum (Missões 28 a 33)', sub: 'Todas as 4 árvores em -80% · Preparação final rumo ao Rank 7' },
+      { id: 'act4', title: 'Ato IV — Rank 7 Megas (pós-M37), Rank 8+ (M41) & Endgame (M34–M42)', sub: 'OMNI Carnival (+200 AP + Omni Blade), Trio Mega pós-M37, Mega+ na M41 e Demon Lords' }
     ];
 
     const firstOpenMission = MISSIONS.find(m => m.n && !isOn('m:' + m.n));
@@ -4591,50 +4598,51 @@
       16: [
         { type: 'side', area: 'Guardian Terminal — Side Quests (+170 AP sem chefes!)', hint: 'Limpe todas as 4 side quests no Guardian Terminal antes de seguir para o palácio.', s: [0, 1, 2, 3], items: [0] },
         { type: 'explore', area: 'Guardian Palace → Sala de Junomon', hint: 'Avance a história falando com Junomon para liberar a rota de Abyss Beach.' },
-        { type: 'theater', area: 'DigiFarm & Agent Skills — Fechar Philanthropy -40%', pers: true, skills: true }
+        { type: 'theater', area: 'DigiFarm & Agent Skills — Philanthropy -60% & Valor -40% (955/960 AP!)', pers: true, skills: true }
       ],
       17: [
-        { type: 'side', area: 'Central Town (Downtown) — Side Quests Pré-Abyss', s: [0, 1] },
-        { type: 'explore', area: 'Abyss Beach (Passado) & Casa do Shellmon', hint: 'PEGUE Classroom A no baú de Abyss Surface antes de descer! Nade a oeste do Blimpmon p/ vencer Speed is Victory 3 (Wingdramon Lv 30 grátis!). (Obs.: Time Attack 2 só aparece no Presente, na M27!)', items: [0, 1], od: ['od_speed_3'], sc: true },
+        { type: 'side', area: 'Central Town (Downtown) — Side Quests Pré-Abyss (★ BATE RANK 5!)', s: [0, 1] },
+        { type: 'explore', area: 'Abyss Beach (Passado) & Casa do Shellmon', hint: 'Com o Rank 5 liberado em Downtown, evolua seus Ultimates no Teatro ANTES de descer! PEGUE Classroom A no baú de Abyss Surface e nade a oeste do Blimpmon p/ vencer Speed is Victory 3 (Wingdramon Lv 30 grátis!). (Obs.: Time Attack 2 só aparece no Presente, na M27!)', items: [0, 1], od: ['od_speed_3'], sc: true },
         { type: 'boss', area: 'Fundo do Mar → Corrente do Sharkmon (Chefe)', b: [0] },
-        { type: 'theater', area: 'Vila em Ruínas & In-Between Theater', pers: true, skills: true }
+        { type: 'theater', area: 'Vila em Ruínas & In-Between Theater — Valor -80% & Cross Art: Heal', pers: true, skills: true }
       ],
       18: [
         { type: 'side', area: 'Central Town, Abyss & Gear Forest — 5 Side Quests (+240 AP!)', hint: 'Limpe todas as 5 side quests (a da Muchomon fica em Shade Tree Pier) antes de avançar para a guerra na M19.', s: [0, 1, 2, 3, 4] },
         { type: 'explore', area: 'Gear Forest: Station → Gear Forest Village', hint: 'Atrás do pilar a noroeste da vila está Protect the Giant Digimeat 1 (fácil de vencer agora → Wizardmon Lv 15!).', od: ['od_meat_1'], items: [0] },
         { type: 'explore', area: 'Shade Tree Pier → Floating Island Plains', hint: 'Toque nos cristais de Ultimate Battle 2 (plataforma leste) e Time Attack 4 (entrada sul) p/ registrar no Teatro.', od: ['od_ult_2', 'od_time_4'], sc: true },
         { type: 'boss', area: 'Coração de Gear Forest — Chefes da Missão', b: [0, 1] },
-        { type: 'theater', area: 'In-Between Theater — Wisdom -60% & Evolução', pers: true, ev: true, skills: true }
+        { type: 'theater', area: 'In-Between Theater — Philanthropy -80% & Cross Art: High Field!', pers: true, ev: true, skills: true }
       ],
       19: [
         { type: 'side', area: 'Guardian Terminal & Locomon Station — Side Quest (+65 AP)', s: [0], items: [0] },
         { type: 'explore', area: 'Trem Locomon → Grand Terminal', hint: 'Prepare cura e itens antes de entrar na sequência de combates do final do Ato I.' },
         { type: 'boss', area: 'Sala do Trono — Sequência Final do Ato I', b: [0, 1, 2, 3] },
-        { type: 'theater', area: 'In-Between Theater — Pré-Portão Rank 5!', pers: true, skills: true }
+        { type: 'theater', area: 'In-Between Theater — Cross Art: Revive & Education: Ultimate', pers: true, skills: true }
       ],
       21: [
         { type: 'explore', area: 'Shinjuku Underground Waterway → Station → Waterfall Plaza', hint: 'Aproveite o retorno a Shinjuku para registrar/limpar os cristais pendentes do Ato 0 (Survive 2, Time Attack 1 e 3)!', items: [0], sc: true },
         { type: 'boss', area: 'Prédio do Governo — Chefe (2 Fases)', b: [0] },
-        { type: 'theater', area: 'In-Between Theater — Wisdom -80% Fechado!', pers: true, skills: true }
+        { type: 'theater', area: 'In-Between Theater — Education Mega+ & Amicability -40%', pers: true, skills: true }
       ],
       27: [
         { type: 'explore', area: 'Abyss Beach (Presente!) → Rota Submarina → Domínio do Neptunemon', hint: 'AGORA NO PRESENTE aparece o cristal de Time Attack Boss Battle 2! Suba as escadas de Abyss Beach e atravesse a caverna.', items: [0], od: ['od_time_2'] },
         { type: 'boss', area: 'Santuário da Venusmon — Chefe do Ato II', b: [0] },
-        { type: 'theater', area: 'Pós-Chefe — Desbloqueio do Agent Rank 7!', skills: true }
+        { type: 'theater', area: 'Pós-Chefe — 3ª Escada de Amicability (-60% · Rank 6)', skills: true }
       ],
       28: [
-        { type: 'explore', area: 'Abyss Beach → MasterBlimpmon → Abyss Sanctuary (Presente)', hint: 'Pegue os 2 Augment Chips II nos baús internos e vença Survive Until the End 3 (lado leste — só existe no Presente!) com o Overheal da Venusmon!', items: [0, 1], od: ['od_survive_3'], sc: true },
+        { type: 'explore', area: 'Abyss Beach → MasterBlimpmon → Abyss Sanctuary (Presente)', hint: 'Pegue os 2 Augment Chips II nos baús internos e registre/vença Survive Until the End 3 (lado leste — só existe no Presente!) usando seus Ultimates + Cross Art: High Field!', items: [0, 1], od: ['od_survive_3'], sc: true },
         { type: 'boss', area: 'Câmara do Santuário — Chefes', b: [0, 1] },
-        { type: 'theater', area: 'In-Between Theater & DigiFarm — Personality Skills do Trio Mega!', pers: true }
+        { type: 'theater', area: 'In-Between Theater — Caminho p/ Amicability -80%', skills: true }
       ],
       29: [
-        { type: 'explore', area: 'Central Town: Downtown (Presente!) & Rebellion Town', hint: 'AGORA NO PRESENTE aparece a caixa quebrável na passarela superior de Central Town: Downtown para Fight the Ultimate Digimon 3! Aproveite a forja do Zudomon em Rebellion Town.', items: [0], od: ['od_ult_3'] }
+        { type: 'explore', area: 'Central Town: Downtown (Presente!) & Rebellion Town', hint: 'AGORA NO PRESENTE aparece a caixa quebrável na passarela superior de Central Town: Downtown para Fight the Ultimate Digimon 3! Aproveite a forja do Zudomon em Rebellion Town.', items: [0], od: ['od_ult_3'] },
+        { type: 'theater', area: 'In-Between Theater — Amicability -80% (Todas as 4 Árvores em -80%!)', skills: true }
       ],
       30: [
         { type: 'side', area: 'Abyss Sanctuary (Nordeste) — Side Quest (+75 AP)', s: [0] },
-        { type: 'explore', area: 'Gear Forest Village → Forest Sanctuary', hint: 'Com seu trio Mega pronto, já dá para encarar Time Attack 4 (registrada na M18) direto no In-Between Theater!' },
+        { type: 'explore', area: 'Gear Forest Village → Forest Sanctuary', hint: 'Use seu esquadrão Ultimate + Cross Art: High Field para avançar com tranquilidade.' },
         { type: 'boss', area: 'Forest Sanctuary — Chefes', b: [0, 1] },
-        { type: 'theater', area: 'In-Between Theater — Escadas de Amicability', skills: true }
+        { type: 'theater', area: 'In-Between Theater — Economia p/ Capstones Perfection', skills: true }
       ],
       31: [
         { type: 'explore', area: 'Gear Forest Village → World of Dreams', sc: true },
@@ -4644,32 +4652,41 @@
         { type: 'side', area: 'Gear Forest & Floating Rock Islands — Side Quests (+115 AP)', s: [0, 1] },
         { type: 'explore', area: 'Rebellion Village → Factorial Town → Shinjuku: Kabukicho', hint: 'Siga pelos hubs até chegar à Underground Arena e Vision Square.' },
         { type: 'boss', area: 'Underground Arena & Vision Square — Chefes', b: [0, 1, 2] },
-        { type: 'theater', area: 'In-Between Theater — Valor -80% Fechado!', pers: true, skills: true }
+        { type: 'theater', area: 'In-Between Theater — Rumo aos Capstones & Rank 7', pers: true, skills: true }
       ],
       33: [
         { type: 'explore', area: 'Underground Arena → Factorial Town → Paradise Colosseum', hint: 'Vença Speed is Victory 4 no Colosseum p/ pegar MagnaGarurumon Lv 40 grátis e fechar a série de corridas!', items: [0], od: ['od_speed_4'] },
         { type: 'boss', area: 'Arena Paradise Colosseum — Chave do Torneio', b: [0, 1] },
-        { type: 'theater', area: 'In-Between Theater — Cross Art: High Field (100 AP)', skills: true }
+        { type: 'theater', area: 'In-Between Theater — Preparação pré-OMNI Carnival', skills: true }
       ],
       34: [
-        { type: 'side', area: 'Rebellion Village & Paradise Colosseum — Side Quests (+315 AP + Omni Blade!)', hint: 'Vença "The Greatest OMNI Carnival" para ganhar +200 AP e a Omni Blade obrigatória do Paladin Mode!', s: [0, 1, 2], items: [0] },
+        { type: 'side', area: 'Rebellion Village & Paradise Colosseum — Side Quests (+315 AP + Omni Blade!)', hint: 'Vença "The Greatest OMNI Carnival" para ganhar +200 AP e a Omni Blade obrigatória do Paladin Mode (guarde p/ o Rank 8 na M41)!', s: [0, 1, 2], items: [0] },
         { type: 'theater', area: 'In-Between Theater — Perfection Skills (100 AP)', pers: true, skills: true }
       ],
       37: [
         { type: 'side', area: 'Central Town & Shinjuku — Side Quests (+145 AP)', s: [0, 1] },
         { type: 'explore', area: 'Dark Castle → Portão do Submundo', hint: 'No lado leste do Dark Castle, registre/faça Protect the Giant Digimeat 3!', od: ['od_meat_3'] },
         { type: 'boss', area: 'Salão do Trono Infernal — Chefe', b: [0] },
-        { type: 'theater', area: 'In-Between Theater — Valor Perfection', pers: true, skills: true }
+        { type: 'theater', area: 'In-Between Theater — ★ BATE AGENT RANK 7 (2.710 AP · MEGAS!) & Valor Perfection', pers: true, skills: true }
+      ],
+      38: [
+        { type: 'explore', area: 'Rebellion Village → Government Building → Underground Base', hint: 'Estreie seu Trio Mega (Mastemon + Venusmon + Lilithmon + Lotosmon) recém-evoluído no Portão do Rank 7!' },
+        { type: 'boss', area: 'Underground Base — Chefe (Power Loader)', b: [0] },
+        { type: 'theater', area: 'In-Between Theater & DigiFarm — Personality Skills do Trio Mega!', pers: true }
       ],
       39: [
         { type: 'explore', area: 'Cosmic Terminal → Heat Cosmic & Chill Cosmic', hint: 'Quebre pedras em Heat Cosmic (oeste) e explore atrás do trono / passarela nordeste em Chill Cosmic p/ fechar os 3 cristais finais de Outer Dungeons! Escaneie Piedmon aqui!', items: [0], od: ['od_survive_4', 'od_meat_4', 'od_ult_4'], sc: true },
         { type: 'boss', area: 'Santuários Cósmicos — Apollomon & Dianamon', b: [0, 1] },
-        { type: 'theater', area: 'In-Between Theater & DigiFarm — Preparar Apocalymon', pers: true }
+        { type: 'theater', area: 'In-Between Theater & DigiFarm — Preparar Apocalymon (p/ Rank 8 na M41)', pers: true }
       ],
       40: [
         { type: 'explore', area: 'Terminal Otherside — Labirinto Gamma/Alpha/Beta', hint: 'Pegue os dois Augment Chips III (SPI e HP) nos baús do labirinto antes da sala do trono.', items: [0, 1], sc: true },
         { type: 'boss', area: 'Sala do Trono — ClavisAngemon & Junomon', b: [0, 1] },
-        { type: 'theater', area: 'In-Between Theater — Escadas Finais de Amicability', skills: true }
+        { type: 'theater', area: 'In-Between Theater — Passivas Finais pré-M41', skills: true }
+      ],
+      41: [
+        { type: 'explore', area: 'In-Between Theater & Convergência Temporal (Viagem Livre no Tempo!)', hint: 'A M41 libera viagem livre no tempo e a grande onda de side quests pré-chefe final para você cruzar 3.960 AP (Agent Rank 8 — Mega+!) antes da M42!', items: [0, 1] },
+        { type: 'theater', area: 'In-Between Theater — ★ BATE AGENT RANK 8+ (Paladin Mode & Apocalymon!)', pers: true, skills: true }
       ],
       42: [
         { type: 'boss', area: 'Maratona dos 7 Great Demon Lords', hint: 'Todos são Virus e fracos a Luz — Mastemon (Combo Magic) + Venusmon (Great Embrace) + Lilithmon (Planning Ahead) + Apocalymon dominam!', b: [0, 1, 2, 3, 4, 5, 6] },
@@ -5843,12 +5860,12 @@
       id: 'od_survive_3', cat: 'survive', catLabel: 'Survive Until End', name: 'Survive Until the End 3',
       mission: 28, era: 'Iliad — Somente Presente (M28)', eraType: 'present', saveQuestId: 982,
       location: 'Abyss Sanctuary (SOMENTE PRESENTE) — lado leste do santuário.',
-      revisit: 'Só existe no Presente — disponível a partir da M28 (Rank 7).',
+      revisit: 'Só existe no Presente — disponível a partir da M28 (Rank 6; ainda mais fácil com Venusmon pós-M37!).',
       recLv: 45, recLvLabel: 'Lv 40–50', mode: 'survive', preferAttrs: ['Vaccine', 'Data'],
       enemies: 'Ondas rápidas de inimigos aquáticos e elites em arena fechada.',
       bonus: 'Aguentar o cronômetro inteiro sem tomar preemptive strike.',
       reward: '15.000 Yen · Revival Capsule DX · Whamon', rewardDigi: 'Whamon',
-      tips: 'Com Venusmon (Great Embrace — Overheal de 200% HP!), seu time vira imortal dentro das arenas de sobrevivência.'
+      tips: 'Dá para vencer na M28 com Ultimates + Cross Art: High Field & Heal, ou voltar no Rank 7 (pós-M37) com Venusmon (Great Embrace — Overheal de 200% HP!) para virar imortal.'
     },
     {
       id: 'od_ult_3', cat: 'ultimate', catLabel: 'Ultimate Battle', name: 'Fight the Ultimate Digimon 3',
@@ -5859,7 +5876,7 @@
       enemies: 'Gauntlet avançado de 3 lutas de alto nível com escolhas de rota.',
       bonus: 'Coletar 30+ Marks of Mastery somados na série Ultimate.',
       reward: '15.000 Yen · Friendship S · CatchMamemon', rewardDigi: 'CatchMamemon',
-      tips: 'Quebre a caixa na passarela superior de Downtown no Presente (M29) e já enfrente com seu trio Mega (Rank 7)!'
+      tips: 'Quebre a caixa na passarela superior de Downtown no Presente (M29) p/ registrar — encare com Ultimates + High Field ou volte no Rank 7 (pós-M37) para atropelar com seu trio Mega!'
     },
     {
       id: 'od_speed_4', cat: 'speed', catLabel: 'Speed is Victory', name: 'Speed is Victory 4',
