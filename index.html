@@ -4747,15 +4747,21 @@
     `).join('')}</div>`;
 
     const renderOdInlineHtml = ods => `<div class="od-inline-list">${ods.map(od => {
-      const doneOd = LIVE_SAVE && od.saveQuestId && (LIVE_SAVE.completedQuestIds || []).includes(od.saveQuestId);
+      const clearedOd = LIVE_SAVE && od.saveQuestId && (LIVE_SAVE.completedSideQuestIds || []).includes(od.saveQuestId);
+      const regOd = !clearedOd && LIVE_SAVE && od.saveQuestId && (LIVE_SAVE.completedQuestIds || []).includes(od.saveQuestId);
       const eraBadge = od.eraType === 'present'
         ? '<span class="badge Wisdom" style="margin-left:4px">✦ Somente Presente</span>'
         : od.eraType === 'both'
           ? '<span class="badge cyan-tag" style="margin-left:4px">⏳ Passado &amp; Presente</span>'
           : '';
-      return `<div class="od-inline-row${od.cat === 'dlc' ? ' dlc' : ''}">
+      const statusBadge = clearedOd
+        ? ' <span class="badge ok-tag" style="margin-left:4px">✓ Concluída no Save</span>'
+        : regOd
+          ? ' <span class="badge gold-tag" style="margin-left:4px">◈ Registrada no Teatro</span>'
+          : '';
+      return `<div class="od-inline-row${od.cat === 'dlc' ? ' dlc' : ''}"${clearedOd ? ' style="opacity:.78;border-color:color-mix(in srgb, var(--emerald) 45%, var(--border))"' : ''}>
         <div class="od-inline-meta">
-          <strong>🌀 ${esc(od.name)}</strong> <span class="ap-badge" style="font-size:10.5px;padding:1px 7px;margin-left:5px">${esc(od.recLvLabel)}</span>${eraBadge}${doneOd ? ' <span class="badge ok-tag" style="margin-left:4px">✓ Registrada no Save</span>' : ''}
+          <strong${clearedOd ? ' style="text-decoration:line-through;color:var(--ink-sub)"' : ''}>🌀 ${esc(od.name)}</strong> <span class="ap-badge" style="font-size:10.5px;padding:1px 7px;margin-left:5px">${esc(od.recLvLabel)}</span>${eraBadge}${statusBadge}
           <div class="od-inline-loc"><b>📍 Onde encontrar:</b> ${esc(od.location)}</div>
           <div class="od-inline-loc"><b>🔁 Dica:</b> ${esc(od.revisit)}</div>
         </div>
@@ -5724,12 +5730,12 @@
       tips: 'Ótima para farmar peças de treino sem precisar esperar áreas de fim de jogo.'
     },
 
-    // --- EARLY HUMAN WORLD (M8–M9: 1 DISCOVERED + 3 PASSED BY, 100% REVISITÁVEIS!) ---
+    // --- EARLY HUMAN WORLD (M8–M9: 100% REVISITÁVEIS!) ---
     {
       id: 'od_survive_1', cat: 'survive', catLabel: 'Survive Until End', name: 'Survive Until the End 1',
-      mission: 8, era: 'Mundo Humano (Passado & Presente)', eraType: 'both', seriesHint: 1, saveQuestId: 980,
+      mission: 8, era: 'Mundo Humano (Passado & Presente)', eraType: 'both', saveQuestId: 920,
       location: 'Shinjuku: A Certain Back Alley — no fundo do beco (cristal vermelho).',
-      revisit: 'Descoberta no seu save (Series 1) — acessível direto no In-Between Theater ou ao voltar a Shinjuku!',
+      revisit: '100% revisitável quando o jogo reabre Shinjuku (Ato II/Pós-jogo) ou via In-Between Theater após tocar no cristal!',
       recLv: 12, recLvLabel: 'Lv 12–18', mode: 'survive', preferAttrs: ['Vaccine', 'Data'],
       enemies: 'Ondas contínuas na arena (Bubbmon, Numemon, Geremon, Scumon até PlatinumScumon gigante).',
       bonus: 'Não tomar ataque surpresa (preemptive strike) dos inimigos durante a contagem.',
@@ -5738,9 +5744,9 @@
     },
     {
       id: 'od_survive_2', cat: 'survive', catLabel: 'Survive Until End', name: 'Survive Until the End 2',
-      mission: 9, era: 'Mundo Humano (Passado & Presente)', eraType: 'both', saveQuestId: 981,
+      mission: 9, era: 'Mundo Humano (Passado & Presente)', eraType: 'both', saveQuestId: 921,
       location: 'Marunonaka Line: Shinjuku Station — no andar inferior da estação.',
-      revisit: 'Deixou passar em Shinjuku — 100% revisitável quando o jogo reabre o Mundo Humano (Ato II/Pós-jogo)!',
+      revisit: 'Acessível direto no In-Between Theater assim que registrada (ou revisitável em Shinjuku no Ato II/Pós-jogo)!',
       recLv: 22, recLvLabel: 'Lv 22–28', mode: 'survive', preferAttrs: ['Vaccine', 'Data'],
       enemies: 'Ondas intermediárias mais rápidas em arena compacta.',
       bonus: 'Sobreviver até o fim sem sofrer emboscada inicial.',
@@ -5749,7 +5755,7 @@
     },
     {
       id: 'od_time_1', cat: 'time', catLabel: 'Time Attack', name: 'Time Attack Boss Battle 1',
-      mission: 9, era: 'Mundo Humano (Passado & Presente)', eraType: 'both',
+      mission: 9, era: 'Mundo Humano (Passado & Presente)', eraType: 'both', saveQuestId: 945,
       location: 'Akihabara: A Certain Back Alley — logo ao sul do táxi.',
       revisit: 'Deixou passar em Akihabara — 100% revisitável mais tarde (e já era forte demais para o Ato 0!).',
       recLv: 28, recLvLabel: 'Lv 28–38', mode: 'time', preferAttrs: ['Vaccine', 'Data'],
@@ -5760,7 +5766,7 @@
     },
     {
       id: 'od_time_3', cat: 'time', catLabel: 'Time Attack', name: 'Time Attack Boss Battle 3',
-      mission: 8, era: 'Mundo Humano (Passado & Presente)', eraType: 'both',
+      mission: 8, era: 'Mundo Humano (Passado & Presente)', eraType: 'both', saveQuestId: 947,
       location: 'Shinjuku: East Shopping District — no beco ao lado da loja "Home".',
       revisit: 'Deixou passar em Shinjuku — 100% revisitável depois (e é desafio de nível 45–55+, nem dava para vencer no início!).',
       recLv: 48, recLvLabel: 'Lv 45–55', mode: 'time', preferAttrs: ['Vaccine', 'Virus'],
@@ -5773,9 +5779,9 @@
     // --- CENTRAL TOWN / M13 (PASSADO & PRESENTE!) ---
     {
       id: 'od_ult_1', cat: 'ultimate', catLabel: 'Ultimate Battle', name: 'Fight the Ultimate Digimon 1',
-      mission: 13, era: 'Iliad — Passado & Presente (M13)', eraType: 'both', seriesHint: 5, saveQuestId: 951,
+      mission: 13, era: 'Iliad — Passado & Presente (M13)', eraType: 'both', saveQuestId: 980,
       location: 'Central Town: Spiral Waterway (Passado & Presente) — bem perto da entrada dos esgotos!',
-      revisit: 'Disponível já no Passado (M13) e também no Presente! Concluída no seu save ✓.',
+      revisit: 'Disponível já no Passado (M13) e também no Presente!',
       recLv: 22, recLvLabel: 'Lv 20–30', mode: 'ultimate', preferAttrs: ['Vaccine', 'Data', 'Virus'],
       enemies: 'Gauntlet de 3 batalhas consecutivas onde você escolhe 1 de 2 rotas a cada estágio (inimigos dão Marks of Mastery).',
       bonus: 'Acumular 10+ Marks of Mastery vencendo rotas diferentes (rendendo Talent Awakening Booster).',
@@ -5784,7 +5790,7 @@
     },
     {
       id: 'od_meat_2', cat: 'meat', catLabel: 'Protect DigiMeat', name: 'Protect the Giant Digimeat 2',
-      mission: 13, era: 'Iliad — Passado & Presente (M13)', eraType: 'both', seriesHint: 4, saveQuestId: 921,
+      mission: 13, era: 'Iliad — Passado & Presente (M13)', eraType: 'both', saveQuestId: 951,
       location: 'Odd Underground Passage (Passado & Presente) — vire à esquerda na 1ª esquina e quebre as caixas/escombros com Digi-Attack (ou entre pelas escadas no extremo sul de Central Town).',
       revisit: 'Disponível já no Passado (M13) e também no Presente!',
       recLv: 15, recLvLabel: 'Lv 15–22 (Campo)', mode: 'meat', preferAttrs: ['Vaccine', 'Data', 'Virus'],
@@ -5797,7 +5803,7 @@
     // --- FACTORIAL / M15 (PASSADO & PRESENTE) ---
     {
       id: 'od_speed_1', cat: 'speed', catLabel: 'Speed is Victory', name: 'Speed is Victory 1',
-      mission: 15, era: 'Iliad — Passado & Presente (M15)', eraType: 'both',
+      mission: 15, era: 'Iliad — Passado & Presente (M15)', eraType: 'both', saveQuestId: 930,
       location: 'Factorial Area (Passado & Presente) — seção noroeste do mapa.',
       revisit: 'Disponível no Passado (M15) e Presente — pode vencer em qualquer nível!',
       recLv: 1, recLvLabel: 'Qualquer Lv (Corrida)', mode: 'speed', preferAttrs: [],
@@ -5808,7 +5814,7 @@
     },
     {
       id: 'od_speed_2', cat: 'speed', catLabel: 'Speed is Victory', name: 'Speed is Victory 2',
-      mission: 15, era: 'Iliad — Passado & Presente (M15)', eraType: 'both',
+      mission: 15, era: 'Iliad — Passado & Presente (M15)', eraType: 'both', saveQuestId: 931,
       location: 'Factorial Town (Passado & Presente) — perto da plataforma do Locomon, atrás de barris quebráveis (use Digi-Attack!).',
       revisit: 'Disponível no Passado (M15) e Presente — pode vencer na hora na M15!',
       recLv: 1, recLvLabel: 'Qualquer Lv (Corrida)', mode: 'speed', preferAttrs: [],
@@ -5821,7 +5827,7 @@
     // --- ABYSS BEACH / M17 (PASSADO & PRESENTE) ---
     {
       id: 'od_speed_3', cat: 'speed', catLabel: 'Speed is Victory', name: 'Speed is Victory 3',
-      mission: 17, era: 'Iliad — Passado & Presente (M17)', eraType: 'both',
+      mission: 17, era: 'Iliad — Passado & Presente (M17)', eraType: 'both', saveQuestId: 932,
       location: 'Abyss Beach (Passado & Presente) — nadando a oeste do Blimpmon.',
       revisit: 'Disponível no Passado (M17) e Presente — vença assim que chegar na M17!',
       recLv: 1, recLvLabel: 'Qualquer Lv (Corrida)', mode: 'speed', preferAttrs: [],
@@ -5834,7 +5840,7 @@
     // --- GEAR FOREST / M18 (PASSADO & PRESENTE) ---
     {
       id: 'od_meat_1', cat: 'meat', catLabel: 'Protect DigiMeat', name: 'Protect the Giant Digimeat 1',
-      mission: 18, era: 'Iliad — Passado & Presente (M18)', eraType: 'both', saveQuestId: 920,
+      mission: 18, era: 'Iliad — Passado & Presente (M18)', eraType: 'both', saveQuestId: 950,
       location: 'Gear Forest Village (Passado & Presente) — noroeste da vila, escondido atrás de um pilar.',
       revisit: 'Disponível já no Passado (M18) — fácil de vencer assim que entrar em Gear Forest!',
       recLv: 14, recLvLabel: 'Lv 12–18 (Campo)', mode: 'meat', preferAttrs: ['Vaccine', 'Data', 'Virus'],
@@ -5845,7 +5851,7 @@
     },
     {
       id: 'od_ult_2', cat: 'ultimate', catLabel: 'Ultimate Battle', name: 'Fight the Ultimate Digimon 2',
-      mission: 18, era: 'Iliad — Passado & Presente (M18)', eraType: 'both',
+      mission: 18, era: 'Iliad — Passado & Presente (M18)', eraType: 'both', saveQuestId: 981,
       location: 'Gear Forest: Shade Tree Pier (Passado & Presente) — na plataforma leste.',
       revisit: 'Registre no Passado (M18) e vença no Rank 5+ (Ultimates)!',
       recLv: 38, recLvLabel: 'Lv 35–45', mode: 'ultimate', preferAttrs: ['Vaccine', 'Virus', 'Data'],
@@ -5856,7 +5862,7 @@
     },
     {
       id: 'od_time_4', cat: 'time', catLabel: 'Time Attack', name: 'Time Attack Boss Battle 4',
-      mission: 18, era: 'Iliad — Passado & Presente (M18)', eraType: 'both',
+      mission: 18, era: 'Iliad — Passado & Presente (M18)', eraType: 'both', saveQuestId: 948,
       location: 'Gear Forest: Shaded Woods (Passado & Presente) — plataforma perto da entrada sul.',
       revisit: 'Registre no Passado (M18) e vença no Endgame (Rank 7–8+)!',
       recLv: 60, recLvLabel: 'Lv 55–65+', mode: 'time', preferAttrs: ['Vaccine', 'Virus', 'Data'],
@@ -5869,7 +5875,7 @@
     // --- SOMENTE PRESENTE (M27, M28, M29, M33, M37, M39) ---
     {
       id: 'od_time_2', cat: 'time', catLabel: 'Time Attack', name: 'Time Attack Boss Battle 2',
-      mission: 27, era: 'Iliad — Somente Presente (M27)', eraType: 'present',
+      mission: 27, era: 'Iliad — Somente Presente (M27)', eraType: 'present', saveQuestId: 946,
       location: 'Abyss Beach (SOMENTE PRESENTE) — suba as escadas e atravesse a caverna na 1ª área.',
       revisit: 'Só aparece quando você volta a Abyss Beach no PRESENTE (M27+)! Não existe no Passado (M17).',
       recLv: 42, recLvLabel: 'Lv 38–48', mode: 'time', preferAttrs: ['Vaccine', 'Virus'],
@@ -5880,7 +5886,7 @@
     },
     {
       id: 'od_survive_3', cat: 'survive', catLabel: 'Survive Until End', name: 'Survive Until the End 3',
-      mission: 28, era: 'Iliad — Somente Presente (M28)', eraType: 'present', saveQuestId: 982,
+      mission: 28, era: 'Iliad — Somente Presente (M28)', eraType: 'present', saveQuestId: 922,
       location: 'Abyss Sanctuary (SOMENTE PRESENTE) — lado leste do santuário.',
       revisit: 'Só existe no Presente — disponível a partir da M28 (Rank 6; ainda mais fácil com Venusmon pós-M37!).',
       recLv: 45, recLvLabel: 'Lv 40–50', mode: 'survive', preferAttrs: ['Vaccine', 'Data'],
@@ -5891,7 +5897,7 @@
     },
     {
       id: 'od_ult_3', cat: 'ultimate', catLabel: 'Ultimate Battle', name: 'Fight the Ultimate Digimon 3',
-      mission: 29, era: 'Iliad — Somente Presente (M29)', eraType: 'present',
+      mission: 29, era: 'Iliad — Somente Presente (M29)', eraType: 'present', saveQuestId: 982,
       location: 'Central Town: Downtown (SOMENTE PRESENTE) — na passarela superior, escondido atrás de uma caixa quebrável (use Digi-Attack!).',
       revisit: 'Só aparece quando você volta a Central Town no PRESENTE (M29+)! Não existe no Passado (M14).',
       recLv: 48, recLvLabel: 'Lv 45–55', mode: 'ultimate', preferAttrs: ['Vaccine', 'Virus', 'Data'],
@@ -5902,7 +5908,7 @@
     },
     {
       id: 'od_speed_4', cat: 'speed', catLabel: 'Speed is Victory', name: 'Speed is Victory 4',
-      mission: 33, era: 'Iliad — Somente Presente (M33)', eraType: 'present',
+      mission: 33, era: 'Iliad — Somente Presente (M33)', eraType: 'present', saveQuestId: 933,
       location: 'Paradise Colosseum / Factorial Area Coliseum (SOMENTE PRESENTE).',
       revisit: 'Só existe no Presente — disponível na M33, pode ser vencida imediatamente!',
       recLv: 1, recLvLabel: 'Qualquer Lv (Corrida)', mode: 'speed', preferAttrs: [],
@@ -5913,7 +5919,7 @@
     },
     {
       id: 'od_meat_3', cat: 'meat', catLabel: 'Protect DigiMeat', name: 'Protect the Giant Digimeat 3',
-      mission: 37, era: 'Iliad — Somente Presente (M37)', eraType: 'present', saveQuestId: 922,
+      mission: 37, era: 'Iliad — Somente Presente (M37)', eraType: 'present', saveQuestId: 952,
       location: 'Dark Castle (SOMENTE PRESENTE) — lado leste do castelo.',
       revisit: 'Só existe no Presente — disponível a partir da M37.',
       recLv: 45, recLvLabel: 'Lv 40–50 (Campo)', mode: 'meat', preferAttrs: ['Vaccine', 'Virus'],
@@ -5924,7 +5930,7 @@
     },
     {
       id: 'od_survive_4', cat: 'survive', catLabel: 'Survive Until End', name: 'Survive Until the End 4',
-      mission: 39, era: 'Iliad — Somente Presente (M39)', eraType: 'present', saveQuestId: 983,
+      mission: 39, era: 'Iliad — Somente Presente (M39)', eraType: 'present', saveQuestId: 923,
       location: 'Heat Cosmic: Yellowflame Area (SOMENTE PRESENTE) — passarela superior oeste (quebre as pedras no caminho!).',
       revisit: 'Só existe no Presente — disponível a partir da M39.',
       recLv: 60, recLvLabel: 'Lv 55–65', mode: 'survive', preferAttrs: ['Vaccine', 'Data'],
@@ -5935,7 +5941,7 @@
     },
     {
       id: 'od_meat_4', cat: 'meat', catLabel: 'Protect DigiMeat', name: 'Protect the Giant Digimeat 4',
-      mission: 39, era: 'Iliad — Somente Presente (M39)', eraType: 'present', saveQuestId: 923,
+      mission: 39, era: 'Iliad — Somente Presente (M39)', eraType: 'present', saveQuestId: 953,
       location: 'Chill Cosmic: Throne Room (SOMENTE PRESENTE) — escondido exatamente atrás do trono!',
       revisit: 'Só existe no Presente — disponível a partir da M39.',
       recLv: 55, recLvLabel: 'Lv 50–60 (Campo)', mode: 'meat', preferAttrs: ['Vaccine', 'Virus', 'Data'],
@@ -5946,7 +5952,7 @@
     },
     {
       id: 'od_ult_4', cat: 'ultimate', catLabel: 'Ultimate Battle', name: 'Fight the Ultimate Digimon 4',
-      mission: 39, era: 'Iliad — Somente Presente (M39)', eraType: 'present',
+      mission: 39, era: 'Iliad — Somente Presente (M39)', eraType: 'present', saveQuestId: 983,
       location: 'Chill Cosmic: Crescent Moon Area (SOMENTE PRESENTE) — passarela superior nordeste.',
       revisit: 'Só existe no Presente — desafio supremo das Outer Dungeons (Rank 8+ / Pós-Jogo)!',
       recLv: 70, recLvLabel: 'Lv 65–80+', mode: 'ultimate', preferAttrs: ['Vaccine', 'Virus', 'Data'],
@@ -6329,18 +6335,18 @@
 
   const getOdStatus = od => {
     const curM = LIVE_SAVE ? LIVE_SAVE.currentMission : 13;
-    const doneIds = new Set((LIVE_SAVE && LIVE_SAVE.completedQuestIds) || []);
-    const discSeries = new Set((LIVE_SAVE && LIVE_SAVE.discoveredSeries) || []);
+    const regIds = new Set((LIVE_SAVE && LIVE_SAVE.completedQuestIds) || []);
+    const clearedIds = new Set((LIVE_SAVE && LIVE_SAVE.completedSideQuestIds) || []);
     if (od.cat === 'dlc') {
-      return doneIds.has(od.saveQuestId)
-        ? { key: 'cleared', badgeCls: 'ok-tag', label: 'Liberada no Save (Teatro)' }
+      return regIds.has(od.saveQuestId)
+        ? { key: 'cleared', badgeCls: 'ok-tag', label: '✓ Liberada no Save (Teatro)' }
         : { key: 'now', badgeCls: 'gold-tag', label: 'Sala DLC (Teatro)' };
     }
-    if (od.saveQuestId && doneIds.has(od.saveQuestId)) {
-      return { key: 'cleared', badgeCls: 'ok-tag', label: '✓ Registrada no Save (Teatro)' };
+    if (od.saveQuestId && clearedIds.has(od.saveQuestId)) {
+      return { key: 'cleared', badgeCls: 'ok-tag', label: '✓ Concluída no Save!' };
     }
-    if (od.seriesHint && discSeries.has(od.seriesHint)) {
-      return { key: 'now', badgeCls: 'ok-tag', label: `Descoberta no Save (Series ${od.seriesHint})` };
+    if (od.saveQuestId && regIds.has(od.saveQuestId)) {
+      return { key: 'now', badgeCls: 'gold-tag', label: '◈ Registrada no Teatro (Pendente)' };
     }
     if (od.mission < curM && od.mission <= 9) {
       return { key: 'passed', badgeCls: 'gold-tag', label: 'Passou no Ato 0 (Volta depois)' };
