@@ -3661,13 +3661,28 @@
       }
     }
 
-    // Completed Side Quests & DLC/Outer flags at 0x2006b0 (108 entries, stride 8: [u32 id, u32 locked])
+    // Discovered Side Quests & DLC/Outer flags at 0x2006b0 (108 entries, stride 8: [u32 id, u32 locked])
     const completedQuestIds = [];
     for (let i = 0; i < 108; i++) {
       const o = 0x2006b0 + i * 8;
       const qid = dv.getUint32(o, true);
       const locked = dec[o + 4];
       if (qid > 0 && locked === 0) completedQuestIds.push(qid);
+    }
+
+    // Exact Side Quest & Outer Dungeon status table at 0x1cedc4 (108 entries, stride 0x23c):
+    // +0x00 = state (0=locked/unstarted, 1=active/in-progress, 2=COMPLETED!), +0x0c = qid*1000 + step
+    const completedSideQuestIds = [];
+    const activeSideQuestIds = [];
+    for (let i = 0; i < 108; i++) {
+      const o = 0x1cedc4 + i * 0x23c;
+      const state = dv.getUint32(o, true);
+      const fullId = dv.getUint32(o + 12, true);
+      const qid = Math.floor(fullId / 1000);
+      if (qid > 0) {
+        if (state === 2) completedSideQuestIds.push(qid);
+        else if (state === 1) activeSideQuestIds.push(qid);
+      }
     }
 
     // Scan Digiline & Outer Dungeon log buffer for official status confirmations
@@ -3760,7 +3775,7 @@
     return {
       playerName, playtimeSec, saveDate, storyId, currentMission, agentRank, cumulAp, yen, apHeld,
       fieldGuideCount, scans, digimons, unlockedSkillIds, unlockedNodeIds, treeCounts,
-      completedMainMissions, completedQuestIds, allSideMissionsDone, discoveredSeries, outerRegisteredInTheater
+      completedMainMissions, completedQuestIds, completedSideQuestIds, activeSideQuestIds, allSideMissionsDone, discoveredSeries, outerRegisteredInTheater
     };
   };
 
@@ -3803,17 +3818,17 @@
       spentAP += ALL_NODES[nid]?.cost || 0;
     });
     const doneMainSet = new Set(parsed.completedMainMissions || []);
-    const doneQuestSet = new Set(parsed.completedQuestIds || []);
+    const doneSideSet = new Set(parsed.completedSideQuestIds || []);
     const ownedNames = new Set(parsed.digimons.map(d => d.name.toLowerCase()));
     let countedPostM12Ap = 0;
-    // Mark missions prior to currentMission (or confirmed in 0x1ffbc0) + completed side quests & owned scans
+    // Mark missions prior to currentMission (or confirmed in 0x1ffbc0) + completed side quests (0x1cedc4 state===2) & owned scans
     MISSIONS.forEach(m => {
       if (m.n && (m.n < parsed.currentMission || doneMainSet.has(m.n))) {
         S['m:' + m.n] = true;
         countedPostM12Ap += m.mainAp || 0;
       }
       (m.s || []).forEach(q => {
-        if (q[3] && doneQuestSet.has(q[3])) {
+        if (q[3] && doneSideSet.has(q[3])) {
           S['q:' + q[0]] = true;
           if (!q[4]) countedPostM12Ap += q[1] || 0;
         }
@@ -3883,7 +3898,7 @@
     { n: 7, act: 'act0', preM13: true, t: 'Genius or Crackpot?', mainAp: 0, a: ['Shinjuku', 'Akihabara'], b: [], s: [], sc: [], ev: [], skills: [], tip: 'Concluída no seu save.' },
     { n: 8, act: 'act0', preM13: true, t: 'A Vow Made on a Starry Sky', mainAp: 0, a: ['Shinjuku East Shopping District', 'Bueiro Subterrâneo'], b: [['ZubaEagermon', 'Vaccine', 'Trevas,Terra', 'Chefe da 1ª side quest obrigatória']], s: [['Mystery of the Missing T-Shirt', 40, 'Hiroko / Escritório do pai da Inori (ID #1). 100% concluída no seu save ✓!', 1, true]], sc: [], ev: [], skills: [], od: ['od_survive_1', 'od_time_3'], tip: 'Você completou a famosa "armadilha da camiseta" (ID #1) — toda a cadeia de side quests de Shinjuku foi preservada!' },
     { n: 9, act: 'act0', preM13: true, t: 'Shinjuku Rhapsody', mainAp: 0, a: ['Shinjuku Park', 'Koshu-Kaido', 'Marunonaka Line', 'Akihabara Back Alleys'], b: [['Tuskmon', 'Virus', 'Gelo,Luz', 'Chefe DLC (The Targeted Cosplayer)']], s: [['Falta de Pessoal (Toudo / Energético)', 35, 'Electric Town South Exit (ID #72). Concluída no seu save ✓!', 72, true], ['The Secret Getaway (Mensagem Misteriosa)', 40, 'Hiroko / Escritório Misono (ID #2). Concluída no seu save ✓!', 2, true], ['Infinite Imagination', 40, 'Hiroko / Shinjuku Park Waterfall Plaza (ID #3). Concluída no seu save ✓!', 3, true], ['The Father of Shinjuku (Vidente)', 40, 'Cafeteria na Koshu-Kaido Intersection (ID #90). Concluída no seu save ✓!', 90, true], ['The Targeted Cosplayer (DLC Costume)', 0, 'Shinjuku Park com Chosen Children Outfit (ID #146). Concluída no seu save ✓!', 146, true], ['Anomalia nos Becos de Akihabara (DLC)', 0, 'Becos de Akihabara com traje DLC (ID #147). Concluída no seu save ✓!', 147, true]], sc: [], ev: [], skills: [], od: ['od_survive_2', 'od_time_1'], tip: 'Seu save registrou "All side missions have been completed for now"! As Outer Dungeons que você passou reto aqui voltam a ficar livres mais tarde (nada foi perdido).' },
-    { n: 10, act: 'act0', preM13: true, t: 'The In-Between', mainAp: 0, a: ['In-Between Theater', 'Elevador das Salas DLC'], b: [], s: [['Salas DLC (Halls of EXP / Gold / Materials)', 0, 'Elevador do In-Between Theater liberado pela Mirei (IDs #510–530 / #970–972) ✓!', 510, true]], sc: [], ev: [], skills: [], od: ['od_dlc_exp', 'od_dlc_gold', 'od_dlc_mat'], tip: 'As 3 Salas DLC (EXP, Gold e Materiais) já estão 100% liberadas no elevador do Teatro no seu save!' },
+    { n: 10, act: 'act0', preM13: true, t: 'The In-Between', mainAp: 0, a: ['In-Between Theater', 'Elevador das Salas DLC'], b: [], s: [['Salas DLC (Halls of EXP / Gold / Materials)', 0, 'Elevador do In-Between Theater liberado pela Mirei (IDs #500 / #510–530 / #970–972) ✓!', 500, true]], sc: [], ev: [], skills: [], od: ['od_dlc_exp', 'od_dlc_gold', 'od_dlc_mat'], tip: 'As 3 Salas DLC (EXP, Gold e Materiais) já estão 100% liberadas no elevador do Teatro no seu save!' },
     { n: 11, act: 'act0', preM13: true, t: 'Truth Born from an Egg', mainAp: 0, a: ['In-Between', 'Aegiomon'], b: [], s: [], sc: [], ev: [], skills: [], tip: 'Aegiomon (Guest Lv 11 · Tolerant) entrou no time.' },
     { n: 12, act: 'act0', preM13: true, t: 'To the Untrodden World', mainAp: 0, a: ['Digital World: Iliad', 'Central Town'], b: [], s: [], sc: [], ev: [], skills: [], tip: 'Chegada a Iliad com 100% das missões/sides iniciais feitas = exatamente 270 AP (Rank 3/10, faltam 30 AP para Rank 4).' },
 
@@ -3931,7 +3946,7 @@
       n: 15, act: 'act1', t: 'Incoming Conflict', mainAp: 0,
       a: ['Central Town', 'Factorial Area', 'Factorial Town', 'Câmara do Vulcanusmon', 'Central Town: Station'],
       b: [['UltimateBrachiomon', 'Data', 'Planta,Vento', 'Alterna resistência física e mágica'], ['Vulcanusmon', 'Data', 'Planta,Água', 'Divine Arms Ω: Braço Esq. = Virus, Braço Dir. = Vaccine (alta DEF física → use Magia em área + Character Reversal!)']],
-      s: [["The Blacksmith's Request", 50, 'Zudomon, forja na entrada de Central Town (entregue Rusty Iron Texture).'], ['A Delayed Return', 40, 'Hagurumon, oeste de Downtown.'], ['From Pegasusmon to the World', 45, 'Pegasusmon, oeste de Downtown.']],
+      s: [["The Blacksmith's Request", 50, 'Zudomon, forja na entrada de Central Town (entregue Rusty Iron Texture).', 38], ['A Delayed Return', 40, 'Hagurumon, oeste de Downtown.', 41], ['From Pegasusmon to the World', 45, 'Pegasusmon, oeste de Downtown.']],
       sc: ['Hagurumon', 'Guardromon', 'Clockmon'],
       ev: ['exveemon', 'stingmon'],
       skills: ['l_ring10', 'Philanthropy_st2'],
@@ -4698,10 +4713,17 @@
 
     const renderSideQuestsHtml = (m, qs) => qs.map(q => {
       const qk = 'q:' + q[0];
+      const isDoneInSave = isOn(qk) && LIVE_SAVE && q[3] && (LIVE_SAVE.completedSideQuestIds || []).includes(q[3]);
+      const isActiveInSave = !isOn(qk) && LIVE_SAVE && q[3] && (LIVE_SAVE.activeSideQuestIds || []).includes(q[3]);
+      const stateTag = isDoneInSave
+        ? ' <span class="badge ok-tag" style="margin-left:5px">✓ Concluída no Save</span>'
+        : isActiveInSave
+          ? ' <span class="badge gold-tag" style="margin-left:5px">▸ Em andamento no Save</span>'
+          : '';
       return `<label class="ck-row${isOn(qk) ? ' done' : ''}">
         <input type="checkbox" data-k="${qk}"${isOn(qk) ? ' checked' : ''}>
-        <span class="ck-text"><b>${esc(q[0])}</b><br><small style="color:var(--ink-sub)">${esc(q[2])}</small></span>
-        <span class="ap-badge">${q[4] ? (q[1] ? `+${q[1]} AP ✓` : 'DLC ✓') : '+' + q[1] + ' AP'}</span>
+        <span class="ck-text"><b>${esc(q[0])}</b>${stateTag}<br><small style="color:var(--ink-sub)">${esc(q[2])}</small></span>
+        <span class="ap-badge">${(q[4] || isDoneInSave) ? (q[1] ? `+${q[1]} AP ✓` : 'DLC ✓') : '+' + q[1] + ' AP'}</span>
       </label>`;
     }).join('');
 
@@ -6199,9 +6221,14 @@
     const RANK_THRESHOLDS = [0, 10, 160, 460, 960, 1710, 2710, 3960, 5460, 8610];
     const curRank = LIVE_SAVE.agentRank || 1;
     const cumulAp = LIVE_SAVE.cumulAp || (160 + spentAP);
+    const apHeldNow = LIVE_SAVE.apHeld || 0;
     const nextRankNeed = curRank < 10 ? RANK_THRESHOLDS[curRank] : 8610;
     const apToNextRank = Math.max(0, nextRankNeed - cumulAp);
+    const apNewNeeded = Math.max(0, apToNextRank - apHeldNow);
     const nextUnlockLbl = curRank === 4 ? ' (libera Ultimates!)' : (curRank === 6 ? ' (libera Megas!)' : (curRank === 7 ? ' (libera Mega+!)' : ''));
+    const mappedSideIds = new Set();
+    MISSIONS.forEach(m => (m.s || []).forEach(q => { if (q[3]) mappedSideIds.add(q[3]); }));
+    const unmappedDoneSides = (LIVE_SAVE.completedSideQuestIds || []).filter(id => id < 500 && !mappedSideIds.has(id));
     el.innerHTML = `<div class="save-plan-panel">
       <div class="panel-head" style="margin-bottom:10px">
         <span class="panel-title">◈ Plano Individual de Evolução &amp; Fusões DNA (Lido do seu 0000.bin · M${LIVE_SAVE.currentMission})</span>
@@ -6209,8 +6236,8 @@
       </div>
       <div class="ap-audit-callout">
         <div style="flex:1;min-width:260px">
-          <b>✓ Save Sincronizado — Agent Rank ${curRank}/10 (${cumulAp.toLocaleString('pt-BR')} / ${nextRankNeed.toLocaleString('pt-BR')} AP acumulados · ${LIVE_SAVE.apHeld || 0} AP livres):</b> ${curRank < 10 ? `Faltam exatos <b>${apToNextRank} AP</b> para o <b>Agent Rank ${curRank + 1}${nextUnlockLbl}</b>!` : '<b>Agent Rank 10 MÁXIMO (8.610 AP)!</b>'}<br>
-          <span style="color:var(--ink-sub);font-size:12px">Economia oficial do jogo: <b>8.610 AP totais</b> (1.780 AP das 42 Missões Principais + 6.830 AP das Side Quests) · <span style="color:var(--cyan)"><b>⤵</b> = De-digivolver</span> · <span style="color:var(--gold)"><b>→</b> = Digivolver</span>.</span>
+          <b>✓ Save Sincronizado — Agent Rank ${curRank}/10 (${cumulAp.toLocaleString('pt-BR')} / ${nextRankNeed.toLocaleString('pt-BR')} AP gastos no Rank · ${apHeldNow} AP livres):</b> ${curRank < 10 ? `Faltam <b>${apToNextRank} AP</b> gastos${apHeldNow > 0 ? ` (só <b>${apNewNeeded} AP novos</b> após gastar os ${apHeldNow} AP livres!)` : ''} para o <b>Agent Rank ${curRank + 1}${nextUnlockLbl}</b>!` : '<b>Agent Rank 10 MÁXIMO (8.610 AP)!</b>'}<br>
+          <span style="color:var(--ink-sub);font-size:12px">Economia oficial do jogo: <b>8.610 AP totais</b> (1.780 AP das 42 Missões Principais + 6.830 AP das Side Quests) · <span style="color:var(--cyan)"><b>⤵</b> = De-digivolver</span> · <span style="color:var(--gold)"><b>→</b> = Digivolver</span>.${unmappedDoneSides.length ? ` · <span style="color:var(--gold)"><b>ℹ Side(s) concluída(s) no save ainda não vinculadas:</b> ID #${unmappedDoneSides.join(', #')}</span>` : ''}</span>
         </div>
       </div>
       <div class="plan-grid">
