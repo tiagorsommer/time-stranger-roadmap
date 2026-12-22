@@ -2387,6 +2387,383 @@
     color: var(--ink-sub);
   }
   .footer-inner { max-width: 1340px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: center; }
+
+  /* ================= UPGRADED FULL-WIDTH TELEMETRY COMMAND STRIP ================= */
+  .telemetry-hero {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--surface) 94%, var(--gold-soft)) 0%, var(--surface) 55%, color-mix(in srgb, var(--surface-sub) 92%, var(--cyan-soft)) 100%);
+    border: 1px solid color-mix(in srgb, var(--gold) 42%, var(--border));
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .telemetry-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold-bright), var(--cyan), var(--violet), var(--gold-bright));
+  }
+  .telemetry-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: stretch;
+  }
+  @media (max-width: 960px) { .telemetry-grid { grid-template-columns: 1fr; } }
+  .rank-hero-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--surface-sub);
+    border: 1px solid color-mix(in srgb, var(--gold) 32%, var(--border));
+    border-radius: 13px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+  }
+  .rank-orb {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #21407A, #0E1B36);
+    border: 2px solid var(--gold-bright);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 16px rgba(228, 176, 74, 0.28);
+  }
+  .rank-orb small { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: var(--gold-bright); letter-spacing: 0.08em; line-height: 1; }
+  .rank-orb strong { font-family: 'Space Grotesk', sans-serif; font-size: 20px; color: #FFF; line-height: 1.05; }
+  .disc-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 12px;
+  }
+  @media (max-width: 520px) { .disc-cards-grid { grid-template-columns: 1fr; } }
+  .disc-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 11px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .disc-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+  .disc-crest-box {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.28);
+  }
+  .disc-crest-box img { width: 24px; height: 24px; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.45)); }
+  .disc-segs { display: flex; gap: 3px; margin-top: 4px; }
+  .disc-seg { flex: 1; height: 5px; border-radius: 99px; background: color-mix(in srgb, var(--ink-muted) 22%, transparent); }
+  .disc-seg.on { background: linear-gradient(90deg, var(--emerald), #34D399); box-shadow: 0 0 6px rgba(16, 185, 129, 0.45); }
+
+  /* ================= NEXT-STEP LIVE TACTICAL RIBBON ================= */
+  .next-step-ribbon {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 11px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 1080px) { .next-step-ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 580px) { .next-step-ribbon { grid-template-columns: 1fr; } }
+  .ns-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--cyan);
+    border-radius: 13px;
+    padding: 11px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    box-shadow: var(--shadow-sm);
+    color: inherit;
+    font-family: inherit;
+  }
+  .ns-card:hover { transform: translateY(-2px); border-color: var(--cyan); box-shadow: 0 8px 20px rgba(10, 20, 42, 0.16); }
+  .ns-card.ns-gold { border-left-color: var(--gold); }
+  .ns-card.ns-gold:hover { border-color: var(--gold); }
+  .ns-card.ns-violet { border-left-color: var(--violet); }
+  .ns-card.ns-violet:hover { border-color: var(--violet); }
+  .ns-card.ns-emerald { border-left-color: var(--emerald); }
+  .ns-card.ns-emerald:hover { border-color: var(--emerald); }
+  .ns-kicker { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .ns-main { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.25; display: flex; align-items: center; gap: 8px; }
+  .ns-sub { font-size: 11.8px; color: var(--ink-sub); line-height: 1.38; }
+
+  /* ================= GLOBAL SEARCH DROPDOWN & FOCUS MODE ================= */
+  .global-search-wrap { position: relative; flex: 0 1 280px; min-width: 200px; }
+  .global-search-wrap .search-input { width: 100%; padding-right: 30px; }
+  .gs-clear {
+    position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+    background: transparent; border: none; color: var(--ink-muted); cursor: pointer;
+    font-size: 13px; padding: 2px 5px; display: none;
+  }
+  .gs-clear.show { display: inline-block; }
+  .gs-dropdown {
+    position: absolute; top: calc(100% + 6px); right: 0; width: min(440px, 92vw);
+    max-height: 410px; overflow-y: auto; z-index: 90;
+    background: var(--surface); border: 1px solid color-mix(in srgb, var(--gold) 50%, var(--border));
+    border-radius: 13px; box-shadow: 0 16px 38px rgba(4, 10, 24, 0.45);
+    padding: 6px; display: none;
+  }
+  .gs-dropdown.open { display: block; }
+  .gs-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: 100%; text-align: left; background: transparent; border: none; color: var(--ink);
+    padding: 8px 10px; border-radius: 9px; cursor: pointer; font-family: inherit;
+    transition: background 0.12s ease;
+  }
+  .gs-item:hover { background: var(--surface-sub); }
+  .gs-item-title { font-weight: 700; font-size: 12.8px; display: block; }
+  .gs-item-sub { font-size: 11px; color: var(--ink-sub); display: block; margin-top: 1px; }
+  .gs-empty { padding: 14px; text-align: center; font-size: 12.5px; color: var(--ink-muted); }
+
+  .mission-card.focus-collapsed { padding-top: 10px; padding-bottom: 10px; opacity: 0.78; cursor: pointer; }
+  .mission-card.focus-collapsed:hover { opacity: 1; border-color: var(--cyan); }
+  .mission-card.focus-collapsed .mission-timeline,
+  .mission-card.focus-collapsed .tip-note,
+  .mission-card.focus-collapsed .mission-notes { display: none; }
+  .mission-card.focus-collapsed .m-top { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .focus-expand-hint { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--cyan); margin-left: 6px; }
+  .btn.focus-active {
+    background: linear-gradient(135deg, #1E3A6E, #0F234A);
+    color: #FDE68A;
+    border-color: var(--gold);
+    box-shadow: 0 0 12px rgba(228, 176, 74, 0.25);
+  }
+
+  /* ================= BOSS AUTO TEAM BUILDER ================= */
+  .boss-team-rec {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--surface-sub) 92%, var(--cyan-soft)), var(--surface-sub));
+    border: 1px solid color-mix(in srgb, var(--cyan) 34%, var(--border));
+  }
+  .boss-team-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+    font-family: 'Space Grotesk', sans-serif; font-size: 11.8px; font-weight: 700;
+    color: var(--cobalt); margin-bottom: 8px;
+  }
+  [data-theme="dark"] .boss-team-head { color: var(--cyan); }
+  .boss-picks-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 720px) { .boss-picks-row { grid-template-columns: 1fr; } }
+  .boss-pick-card {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 9px; padding: 6px 8px;
+  }
+  .boss-pick-card.best { border-color: color-mix(in srgb, var(--emerald) 55%, var(--border)); }
+  .boss-pick-meta { min-width: 0; flex: 1; }
+  .boss-pick-meta b { display: block; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .boss-pick-meta small { display: block; font-size: 10.5px; color: var(--ink-sub); }
+  .boss-reserves-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--border);
+    font-size: 11.2px; color: var(--ink-sub);
+  }
+  .boss-res-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 7px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border);
+    font-size: 11px; color: var(--ink);
+  }
+  .boss-warn-strip {
+    margin-top: 6px; font-size: 11.2px; color: #F59E0B; font-weight: 600;
+  }
+
+  /* ================= INTERACTIVE 4x4 PERSONALITY CROSS ================= */
+  .pers-cross-panel {
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--violet) 38%, var(--border));
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .pers-cross-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 20px;
+    align-items: start;
+    margin-top: 12px;
+  }
+  @media (max-width: 960px) { .pers-cross-layout { grid-template-columns: 1fr; } }
+  .pers-digi-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 6px; }
+  .pers-digi-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 10px; border-radius: 9px;
+    background: var(--surface-sub); border: 1px solid var(--border);
+    color: var(--ink); font-size: 12px; font-weight: 600; cursor: pointer;
+    font-family: inherit; transition: all 0.15s ease;
+  }
+  .pers-digi-pill:hover { border-color: var(--cyan); }
+  .pers-digi-pill.active {
+    background: linear-gradient(135deg, #1E3A6E, #12264D);
+    color: #FDE68A; border-color: var(--gold);
+  }
+  .pers-digi-pill.needs { border-color: color-mix(in srgb, var(--gold) 65%, var(--border)); }
+  .cross-board-wrap {
+    position: relative;
+    padding: 26px 34px;
+    background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--violet) 12%, var(--surface-sub)), var(--surface-sub));
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+  }
+  .cross-axis {
+    position: absolute; font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold);
+    pointer-events: none;
+  }
+  .cross-axis.top { top: 6px; left: 50%; transform: translateX(-50%); }
+  .cross-axis.bottom { bottom: 6px; left: 50%; transform: translateX(-50%); }
+  .cross-axis.left { left: 6px; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: center; }
+  .cross-axis.right { right: 6px; top: 50%; transform: translateY(-50%) rotate(90deg); transform-origin: center; }
+  .cross-grid-stage { position: relative; aspect-ratio: 1 / 1; width: 100%; max-width: 440px; margin: 0 auto; }
+  .cross-cells {
+    display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr);
+    gap: 5px; width: 100%; height: 100%;
+  }
+  .cross-cell {
+    position: relative; border-radius: 9px; padding: 6px 5px;
+    border: 1px solid var(--border); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    font-family: inherit; color: var(--ink);
+  }
+  .cross-cell:hover { transform: scale(1.03); z-index: 3; }
+  .cross-cell.q-Philanthropy { background: linear-gradient(135deg, rgba(236,72,153,0.16), rgba(236,72,153,0.06)); border-color: rgba(236,72,153,0.34); }
+  .cross-cell.q-Valor { background: linear-gradient(135deg, rgba(239,68,68,0.16), rgba(245,158,11,0.07)); border-color: rgba(239,68,68,0.34); }
+  .cross-cell.q-Wisdom { background: linear-gradient(135deg, rgba(139,92,246,0.18), rgba(139,92,246,0.06)); border-color: rgba(139,92,246,0.36); }
+  .cross-cell.q-Amicability { background: linear-gradient(135deg, rgba(14,165,233,0.16), rgba(14,165,233,0.06)); border-color: rgba(14,165,233,0.34); }
+  .cross-cell.is-cur { border: 2px solid #38D4FF; box-shadow: 0 0 14px rgba(56, 212, 255, 0.35); }
+  .cross-cell.is-target { border: 2px solid #F6C553; box-shadow: 0 0 16px rgba(246, 197, 83, 0.42); }
+  .cross-cell b { font-family: 'Space Grotesk', sans-serif; font-size: 11px; line-height: 1.15; }
+  .cross-cell small { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--ink-sub); margin-top: 2px; }
+  .cross-svg-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+  .cross-rx-card {
+    background: var(--surface-sub); border: 1px solid var(--border);
+    border-radius: 14px; padding: 15px 16px; display: flex; flex-direction: column; gap: 11px;
+  }
+  .cross-rx-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; font-size: 12.6px; line-height: 1.48;
+  }
+  .cross-rx-box.ok { border-color: color-mix(in srgb, var(--emerald) 55%, var(--border)); background: color-mix(in srgb, var(--emerald) 9%, var(--surface)); }
+  .cross-rx-box.go { border-color: color-mix(in srgb, var(--gold) 55%, var(--border)); background: color-mix(in srgb, var(--gold) 8%, var(--surface)); }
+  .cruz-mini-btn {
+    padding: 2px 8px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--violet) 55%, var(--border));
+    background: color-mix(in srgb, var(--violet) 14%, var(--surface));
+    color: var(--ink); font-size: 10.5px; font-weight: 700; cursor: pointer;
+    font-family: 'JetBrains Mono', monospace; transition: all 0.14s ease;
+  }
+  .cruz-mini-btn:hover { background: var(--violet); color: #FFF; }
+
+
+  /* ================= LIVE ADAPTIVE GPS PANEL ================= */
+  .gps-details {
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--cyan) 36%, var(--border));
+    border-radius: 14px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .gps-details.has-alerts {
+    border-color: color-mix(in srgb, var(--gold) 65%, var(--border));
+    background: linear-gradient(135deg, color-mix(in srgb, var(--gold-soft) 28%, var(--surface)), var(--surface));
+  }
+  .gps-details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 10px 15px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .gps-details > summary::-webkit-details-marker { display: none; }
+  .gps-body {
+    padding: 0 15px 14px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 820px) { .gps-body { grid-template-columns: 1fr; } }
+  .gps-card {
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 12px;
+    font-size: 12.2px;
+    line-height: 1.46;
+  }
+  .gps-card.warn { border-color: color-mix(in srgb, var(--gold) 60%, var(--border)); }
+  .gps-card.ok { border-color: color-mix(in srgb, var(--emerald) 48%, var(--border)); }
+  .gps-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 12.5px;
+  }
+  .gps-list { display: flex; flex-direction: column; gap: 5px; }
+  .gps-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 8px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 11.8px;
+  }
+  .gps-row.alert { border-color: color-mix(in srgb, var(--gold) 55%, var(--border)); }
+  .gps-row.shortcut { border-color: color-mix(in srgb, var(--cyan) 55%, var(--border)); }
+  .inv-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .inv-pill.have { background: rgba(16,185,129,0.16); color: #34D399; border: 1px solid rgba(16,185,129,0.45); }
+  .inv-pill.miss { background: rgba(245,158,11,0.16); color: #FBBF24; border: 1px solid rgba(245,158,11,0.48); }
+
 </style>
 </head>
 <body>
@@ -2462,78 +2839,51 @@
   </div>
 
   <section class="page-view active" id="page-roadmap">
-    <div class="dash-grid">
-      <div class="panel">
-        <div class="panel-head">
-          <span class="panel-title">◈ Time Endgame (Clique na arte para Zoom &amp; Build)</span>
-          <button type="button" class="btn" style="padding:4px 10px;min-height:28px;font-size:11.5px" onclick="switchPage('team')">Ver Builds Completas →</button>
-        </div>
-        <div class="mini-team-grid" id="miniTeamGrid"></div>
+    <div class="telemetry-hero">
+      <div class="panel-head" style="margin-bottom:12px">
+        <span class="panel-title">✦ Telemetria de Anomaly Points &amp; Descontos</span>
+        <label style="font-size:12px;color:var(--ink-sub);display:flex;align-items:center;gap:6px">
+          AP Base (M1–M12):
+          <input type="number" id="initApMain" min="0" style="width:74px;padding:3px 7px;border-radius:7px;border:1px solid var(--cobalt);background:var(--surface-sub);color:var(--cobalt);font-family:'JetBrains Mono',monospace;font-weight:700">
+        </label>
       </div>
-
-      <div class="panel">
-        <div class="panel-head">
-          <span class="panel-title">✦ Telemetria de Anomaly Points &amp; Descontos</span>
-          <label style="font-size:12px;color:var(--ink-sub);display:flex;align-items:center;gap:6px">
-            AP Inicial:
-            <input type="number" id="initApMain" min="0" style="width:72px;padding:3px 7px;border-radius:7px;border:1px solid var(--cobalt);background:var(--surface-sub);color:var(--cobalt);font-family:'JetBrains Mono',monospace;font-weight:700">
-          </label>
-        </div>
-        <div class="kpi-row">
-          <div class="kpi"><div class="val" id="kMis">12/42</div><div class="lbl">Missões</div></div>
-          <div class="kpi"><div class="val" id="kGain">270</div><div class="lbl">AP Ganhos</div></div>
-          <div class="kpi"><div class="val" id="kSpent">270</div><div class="lbl">AP Gastos</div></div>
-          <div class="kpi highlight"><div class="val" id="kBal">0</div><div class="lbl">Saldo Livre</div></div>
-        </div>
-        <div class="prog-bar-wrap">
-          <div class="prog-meta">
-            <span>Progresso 100% das 5 Árvores de Skills</span>
-            <strong class="font-mono" id="kTreePct">0%</strong>
+      <div class="telemetry-grid">
+        <div>
+          <div class="rank-hero-bar">
+            <div class="rank-orb">
+              <small>RANK</small>
+              <strong id="kRankNum">4</strong>
+            </div>
+            <div style="flex:1;min-width:0">
+              <div class="prog-meta" style="margin-bottom:5px">
+                <span id="kRankTitle"><strong>Agent Rank 4 / 10</strong> · Rumo aos Ultimates (Rank 5)</span>
+                <strong class="font-mono" id="kRankNums" style="color:var(--gold)">625 / 960 AP</strong>
+              </div>
+              <div class="prog-track"><div class="prog-fill" id="kRankBar" style="width:65%"></div></div>
+            </div>
           </div>
-          <div class="prog-track"><div class="prog-fill" id="kTreeBar" style="width:0%"></div></div>
+          <div class="kpi-row" style="margin-bottom:0">
+            <div class="kpi"><div class="val" id="kMis">12/42</div><div class="lbl">Missões</div></div>
+            <div class="kpi"><div class="val" id="kGain">430</div><div class="lbl">AP Ganhos</div></div>
+            <div class="kpi"><div class="val" id="kSpent">430</div><div class="lbl">AP Gastos</div></div>
+            <div class="kpi highlight"><div class="val" id="kBal">0</div><div class="lbl">Saldo Livre</div></div>
+          </div>
         </div>
-        <div class="disc-strip" id="discStrip"></div>
+        <div style="display:flex;flex-direction:column;justify-content:space-between">
+          <div class="prog-bar-wrap" style="margin-top:0">
+            <div class="prog-meta">
+              <span>Progresso 100% das 5 Árvores de Skills (<span id="kTreeNodes" class="font-mono">0/208</span>)</span>
+              <strong class="font-mono" id="kTreePct">0%</strong>
+            </div>
+            <div class="prog-track"><div class="prog-fill" id="kTreeBar" style="width:0%"></div></div>
+          </div>
+          <div class="disc-cards-grid" id="discStrip"></div>
+        </div>
       </div>
     </div>
 
-    <div id="savePlanPanel"></div>
-
-    <details class="guide-primer" id="guidePrimer">
-      <summary>
-        <span>📘 Manual Rápido de Mecânicas — Como funcionam Descontos, Troca de Personalidade, DigiFarm, DNA &amp; Outer Dungeons</span>
-        <span class="font-mono" style="font-size:11.5px;color:var(--cobalt)">Expandir / Recolher guia ▾</span>
-      </summary>
-      <div class="primer-grid">
-        <div class="primer-card gold-top">
-          <strong>1. Regra Exata dos Descontos (-20% a -80%)</strong>
-          Cada nó "escada" na árvore reduz <b>-20% dos stats exigidos</b> (até -80%), <b>MAS só ativa se a personalidade atual do Digimon for exatamente igual à Base Personality da evolução desejada</b>. Ex.: <b>Devimon</b> é <code>Enlightened</code> → <b>DemiDevimon (Enlightened)</b> ganha desconto, mas <b>Impmon (Astute)</b> não (0% desc.).
-        </div>
-        <div class="primer-card violet-top">
-          <strong>2. Como Trocar (ou NÃO Mudar!) a Personalidade</strong>
-          <b>Para TROCAR:</b> use <b>Training Sets</b> na DigiFarm (<i>Punching Bag</i> → Valor/ATK; <i>Boombox</i> → SP; <i>Classroom</i> → Wisdom/INT) + respostas com ícone colorido na Digiline.<br>
-          <b>Para TRAVAR (NÃO mudar):</b><br>
-          • <b>Conversas no campo/Digiline:</b> evite puxar conversa com o Digimon (ou escolha sempre a <b>resposta neutra — sem ícone colorido</b> — ou o ícone da mesma árvore).<br>
-          • <b>DigiFarm:</b> pode usar sim! Deixar parado na Farm ou upar em batalha <b>NUNCA</b> muda personalidade. Antes de treinar, aperte <b>"Check Personality"</b> e olhe as setas: só evite equipamentos cujas setas empurrem o ponto para fora da personalidade atual!
-        </div>
-        <div class="primer-card emerald-top">
-          <strong>3. Bônus Azuis Cumulativos &amp; Bond</strong>
-          Ao evoluir ou de-evoluir, <b>10% dos stats ganhos por nível/treino</b> viram bônus azul permanente (herdável), limitado pelo seu <b>Bond%</b>. Por isso o guia marca <b>Personalidade + Treino</b> cedo — cada evolução acumula stats grátis pro Endgame!
-        </div>
-        <div class="primer-card">
-          <strong>4. Regra da DNA (Jogress) &amp; Personality Skills</strong>
-          • <b>DNA:</b> <b>Mastemon (Rank 7)</b> exige <b>Angewomon (Tolerant) + LadyDevimon #1 (Enlightened)</b>. <b>Paildramon (Rank 5)</b> exige <b>ExVeemon (Zealous) + Stingmon (Tolerant)</b>!<br>
-          • <b>Personality Skills ficam p/ sempre:</b> você sempre escolhe se quer <b>manter ou trocar</b> a skill ao mudar de personalidade! Role <i>Combo Magic</i> em <b>Sly</b>, <i>Great Embrace</i> em <b>Overprotective</b> e <i>Planning Ahead</i> em <b>Opportunistic</b> — depois pode ir p/ <b>Astute</b> mantendo a skill!
-        </div>
-        <div class="primer-card rose-top">
-          <strong>5. Outer Dungeons &amp; Side Quests (ZERO Perdíveis!)</strong>
-          <b>Nenhuma side quest nem Outer Dungeon é perdível de forma permanente!</b> Mesmo que a história tranque uma região temporariamente, no arco final você libera viagem livre no tempo para tudo. Ainda assim, fazer cedo evita atrasar seu Agent Rank — e tocar nos cristais vermelhos já registra a Outer Dungeon no Teatro!
-        </div>
-        <div class="primer-card gold-top">
-          <strong>6. Leitura ao Vivo do seu Save (0000.bin)</strong>
-          Cada bloco <b>🎭 Foco de Personalidade</b> nas missões abaixo lê seu save em tempo real: se o Digimon já estiver na personalidade certa, fica <b style="color:var(--emerald)">verde (✓ Já pronto)</b>; se ainda precisar ajustar no DigiFarm, destaca em <b style="color:var(--gold)">dourado (⚡ Trocar)</b>!
-        </div>
-      </div>
-    </details>
+    <div class="next-step-ribbon" id="nextStepRibbon"></div>
+    <div id="liveGpsPanel"></div>
 
     <div class="toolbar">
       <div class="act-pills" id="actPills">
@@ -2545,9 +2895,13 @@
         <button type="button" class="pill-btn" data-act="act4">Ato IV · Rank 7 &amp; 8+ (M34–M42)</button>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-        <button type="button" class="ornate-pill-btn" id="btnJumpCurrent" title="Rolar direto para sua próxima missão pendente">▸ Missão Atual</button>
-        <input type="search" class="search-input" id="roadSearch" placeholder="Buscar chefe, área, side quest...">
-        <button type="button" class="btn" id="btnHideDone">Ocultar concluídas</button>
+        <button type="button" class="ornate-pill-btn" id="btnJumpCurrent" title="Rolar direto para sua missão atual">📍 Missão Atual</button>
+        <div class="global-search-wrap">
+          <input type="search" class="search-input" id="roadSearch" placeholder="Busca global: missão, chefe, skill, digimon, OD..." autocomplete="off">
+          <button type="button" class="gs-clear" id="gsClear" title="Limpar busca">✕</button>
+          <div class="gs-dropdown" id="gsDropdown"></div>
+        </div>
+        <button type="button" class="btn" id="btnHideDone" title="Recolhe missões concluídas em barras compactas clicáveis">🎯 Modo Foco</button>
       </div>
     </div>
 
@@ -2555,6 +2909,10 @@
   </section>
 
   <section class="page-view" id="page-team">
+    <div id="savePlanPanel"></div>
+
+    <div id="personalityCrossPanel"></div>
+
     <div class="panel roster-panel" id="liveRosterPanel">
       <div class="panel-head">
         <div>
@@ -3607,11 +3965,14 @@
       const cumul = [0xb4,0xb8,0xbc,0xc0,0xc4,0xc8,0xcc].map(o => dv.getUint32(p + o, true));
       const persId = dv.getUint16(p + 0xf6, true);
       const pers = PERS_MAP[persId] || { name: `ID ${persId}`, tree: 'Loyalty' };
+      const persX = Math.max(0, Math.min(127, dv.getInt32(p + 0xf8, true) || 0));
+      const persY = Math.max(0, Math.min(127, dv.getInt32(p + 0xfc, true) || 0));
+      const persSkillId = dv.getUint16(p + 0x100, true);
       const talent = Math.floor(dv.getUint32(p + 0x108, true) / 1000);
       const bond = Math.min(100, Math.floor((dv.getFloat32(p + 0x144, true) || 0) / 100));
       return {
         sp, name, lv, hp, spStat, growth, trained, cumul, talent, bond,
-        persId, persName: pers.name, persTree: pers.tree,
+        persId, persName: pers.name, persTree: pers.tree, persX, persY, persSkillId,
         location: loc,
         slot: slotIdx
       };
@@ -3658,9 +4019,21 @@
       }
     }
 
+    // Live Inventory at 0x6e300 (1,600 slots, stride 0x18: [u32 slotIdx, u32 itemId, u32 qty])
+    const inventory = {};
+    for (let i = 0; i < 1600; i++) {
+      const o = 0x6e300 + i * 0x18;
+      if (o + 12 > dec.length) break;
+      const idx = dv.getUint32(o, true);
+      const itemId = dv.getUint32(o + 4, true);
+      const qty = dv.getUint32(o + 8, true);
+      if (idx !== i && !(i > 0 && idx === 0 && itemId === 0)) break;
+      if (itemId > 0 && qty > 0) inventory[itemId] = (inventory[itemId] || 0) + qty;
+    }
+
     return {
       playerName, playtimeSec, saveDate, storyId, currentMission, agentRank, cumulAp, yen, apHeld,
-      fieldGuideCount, scans, digimons, unlockedSkillIds, unlockedNodeIds, unmappedBoughtSkills, treeCounts,
+      fieldGuideCount, scans, digimons, inventory, unlockedSkillIds, unlockedNodeIds, unmappedBoughtSkills, treeCounts,
       completedMainMissions, completedQuestIds, completedSideQuestIds, activeSideQuestIds, allSideMissionsDone, discoveredSeries, outerRegisteredInTheater
     };
   };
@@ -4319,21 +4692,774 @@
   });
 
   const TARGET_TEAM = ['Mastemon', 'Venusmon', 'Lilithmon', 'Imperialdramon: Paladin Mode', 'Lotosmon', 'Apocalymon'];
+
+  // Official Personality Skills (40) & 475-Digimon Attribute/Element Meta (from game DB / ANAMNESIS-SE)
+  const OFFICIAL_PERS_SKILLS = {"1":["Warrior Wisdom","Reduces SP cost for physical attack skills by 10%."],"2":["Song of Triumph","Slightly boosts CP gained."],"5":["Vitality Theft","Recovers HP equal to 10% of physical attack skill damage dealt."],"6":["Extra Strikes Tech","Performs an additional attack when Extra Strikes is activated."],"9":["First in Line","Always acts first."],"10":["Fast Break","Boosts ATK for the first 3 rounds. (The earlier the round, the greater the boost to ATK.)"],"13":["Strategic Order","Boosts CRT Rate by 5%."],"14":["Stout Defense","Boosts DEF based on user's HP."],"17":["Steadfast Might","Boosts ATK when HP is 90% or lower. (The lower the HP, the greater the boost to ATK.)"],"18":["Counter","Chance of countering with an Attack when being attacked. (The lower the HP, the greater the chance to counter.)"],"21":["Healing Wisdom","Reduces SP cost for recovery skills by 10%."],"22":["SP Supplement","Also recovers 10% of target's Max SP when using skills to recover an ally's HP."],"25":["Follow-Up","Always acts last."],"26":["Prayer for Aid","Slightly recovers HP of all allies at the start of each round."],"29":["Meditation","Boosts INT from round 4 onward. (The more rounds pass, the greater the boost to INT.)"],"30":["First Aid","Also removes target's Injury when using skills to recover an ally's HP."],"33":["Steadfast Heart","Boosts DEF when HP is 90% or lower. (The lower the HP, the greater the boost to DEF.)"],"34":["Rally Blessing","Revives with 50% HP when KO'd (once per battle)."],"37":["First in Line","Always acts first."],"38":["Great Embrace","Overheals to up to 200% of target's Max HP when using recovery skills."],"41":["Cheer","At start of battle, boosts ATK and INT for all allies based on the total Bond of all battle members."],"42":["Prankster","Boosts the probability rate of skill debuff effects."],"45":["Stout Strength","Boosts ATK based on user's HP."],"46":["Hustle Cry","Extends the duration of buff effects applied by the user's skills by 2 turns."],"49":["Booing","Extends the duration of debuff effects applied by the user's skills by 2 turns."],"50":["Weak Point Blitz","Boosts damage dealt by the user when hitting an enemy weak point after an ally does."],"53":["Strategic Order","Boosts CRT Rate by 5%."],"54":["Fortifying Charge","Also boosts all of target's stats when using skills to recover an ally's HP."],"57":["Slow Starter","Boosts ATK from round 4 onward. (The more rounds pass, the greater the boost to ATK.)"],"58":["Planning Ahead","At start of battle, reduces DEF and SPI for all enemies based on the total Bond of all battle members."],"61":["Magical Wisdom","Reduces SP cost for magic attack skills by 10%."],"62":["Secret Sage Art","Attacking deals magic damage."],"65":["Steadfast Emotion","Boosts INT when HP is 90% or lower. (The lower the HP, the greater the boost to INT.)"],"66":["Magic Theft","Recovers SP equal to 10% of magic attack skill damage dealt."],"69":["Follow-Up","Always acts last."],"70":["Soothing Song","Slightly recovers SP of all allies at the start of each round."],"73":["Haymaker","Boosts CRT damage by 20%."],"74":["Intense Focus","Boosts INT for the first 3 rounds. (The earlier the round, the greater the boost to INT.)"],"77":["Stout Spirit","Boosts SPI based on user's HP."],"78":["Combo Magic","Chance of activating skill again when using a magic attack skill. (The lower the HP, the greater the chance.)"]};
+  const OFFICIAL_SPECIES_META = {"ExTyrannomon":["Vaccine",["Earth"]],"Lunamon":["Data",["Ice","Water"]],"Lekismon":["Data",["Dark","Ice"]],"Crescemon":["Data",["Ice","Water"]],"Golemon":["Virus",["Dark","Earth"]],"SkullSatamon":["Virus",["Dark"]],"Hagurumon":["Virus",["Elec"]],"Meramon":["Data",["Fire"]],"Airdramon":["Vaccine",["Wind"]],"Garurumon":["Vaccine",["Fire","Ice"]],"Bakemon":["Virus",["Dark"]],"Starmon":["Data",["Earth"]],"Aquilamon":["Free",["Wind"]],"Strikedramon":["Vaccine",["Steel"]],"Minotarumon":["Virus",["Fire"]],"Dorugoramon":["Data",["Fire","Steel"]],"Chuumon":["Virus",["Earth"]],"Whamon":["Vaccine",["Ice","Water"]],"Dinobeemon":["Free",["Plant"]],"MarineAngemon":["Vaccine",["Light","Water"]],"Raptordramon":["Vaccine",["Elec","Steel"]],"Grademon":["Vaccine",["Light","Steel"]],"WarGreymon":["Vaccine",["Fire","Light"]],"BigMamemon":["Data",["Fire","Steel"]],"Sangloupmon":["Virus",["Dark"]],"Matadormon":["Virus",["Earth"]],"GranDracmon":["Virus",["Ice"]],"Triceramon":["Data",["Earth"]],"Lilithmon":["Virus",["Dark","Ice"]],"Beelzemon":["Virus",["Fire"]],"Barbamon":["Virus",["Dark"]],"Leviamon":["Virus",["Ice","Water"]],"Creepymon":["Virus",["Fire"]],"Lucemon CM":["Virus",["Light"]],"Belphemon RM":["Virus",["Dark","Fire"]],"Pandamon":["Data",["Earth"]],"FunBeemon":["Virus",["Plant"]],"BlackGatomon":["Virus",["Light"]],"CatchMamemon":["Data",["Fire","Steel"]],"Chronomon HM":["Vaccine",["Fire","Light"]],"Chronomon DM":["Virus",["Fire","Ice"]],"Megidramon":["Virus",["Fire","Steel"]],"Goldramon":["Vaccine",["Light","Wind"]],"BanchoLeomon":["Vaccine",["Earth"]],"Agumon":["Vaccine",["Fire"]],"Gawappamon":["Data",["Water"]],"Kamemon":["Data",["Water"]],"Kudamon":["Vaccine",["Light"]],"GeoGreymon":["Vaccine",["Fire"]],"Gaomon":["Data",["Wind"]],"Lalamon":["Data",["Plant"]],"Rosemon":["Data",["Light","Plant"]],"Sunflowmon":["Data",["Light","Plant"]],"Volcanomon":["Data",["Fire","Ice","Steel"]],"PileVolcanomon":["Data",["Fire","Steel"]],"Monzaemon":["Vaccine",["Earth"]],"Gaogamon":["Data",["Wind"]],"PlatinumNumemon":["Virus",["Steel"]],"Numemon":["Virus",["Water"]],"RizeGreymon":["Vaccine",["Fire","Steel"]],"Leomon":["Vaccine",[]],"Lilamon":["Data",["Light","Plant"]],"MachGaogamon":["Data",["Steel","Wind"]],"Neptunemon":["Vaccine",["Elec","Ice","Water"]],"Shaujinmon":["Virus",["Light","Water"]],"Reppamon":["Vaccine",["Light","Steel"]],"Growlmon":["Virus",["Fire"]],"SuperStarmon":["Data",["Earth","Light"]],"Merukimon":["Virus",["Earth","Wind"]],"Impmon":["Virus",["Dark"]],"HippoGryphonmon":["Data",["Fire","Wind"]],"Gryphonmon":["Data",["Wind"]],"Chirinmon":["Vaccine",["Light"]],"Myotismon":["Virus",["Dark"]],"Kentaurosmon":["Vaccine",["Ice","Light"]],"Angemon":["Vaccine",["Light"]],"Omnimon":["Vaccine",["Fire"]],"Guilmon":["Virus",["Earth"]],"Stingmon":["Free",["Plant"]],"Gatomon":["Vaccine",["Light"]],"Devimon":["Virus",["Dark"]],"ShineGreymon":["Vaccine",["Earth","Fire","Light"]],"MirageGaogamon":["Data",["Wind"]],"Patamon":["Data",["Light"]],"DemiDevimon":["Virus",["Dark"]],"JumboGamemon":["Data",["Ice","Water"]],"Wendigomon":["Virus",[]],"MagnaAngemon":["Vaccine",["Light"]],"Turuiemon":["Data",["Earth","Steel"]],"Crabmon":["Data",["Water"]],"Susanomon":["Vaccine",["Elec","Fire","Light"]],"Gallantmon CM":["Virus",["Fire","Steel"]],"Armageddemon":["Unknown",[]],"LadyDevimon":["Virus",["Dark"]],"Goblimon":["Virus",["Earth"]],"Dorumon":["Data",["Earth","Steel"]],"GoldNumemon":["Virus",["Light"]],"Veemon":["Free",["Wind"]],"BaoHuckmon":["Data",["Fire","Steel"]],"SaviorHuckmon":["Data",["Fire"]],"Varodurumon":["Vaccine",["Light"]],"Chaosmon: Valdur Arm":["Vaccine",["Earth"]],"Gallantmon":["Virus",["Elec","Steel"]],"KingEtemon":["Virus",["Earth"]],"TyrantKabuterimon":["Virus",["Fire","Plant"]],"Dragomon":["Virus",["Water"]],"Coelamon":["Data",["Water"]],"MegaSeadramon":["Data",["Elec","Water"]],"WaruSeadramon":["Virus",["Elec","Water"]],"WarGrowlmon":["Virus",["Fire","Steel"]],"MetalGarurumon":["Data",["Ice","Steel"]],"Coronamon":["Vaccine",["Fire"]],"Firamon":["Vaccine",["Fire","Light"]],"Flaremon":["Vaccine",["Fire","Light"]],"Lighdramon":["Free",["Elec"]],"WereGarurumon":["Vaccine",["Earth"]],"Halsemon":["Free",["Wind"]],"Shurimon":["Free",["Plant"]],"Agumon (Black)":["Virus",["Fire"]],"Digmon":["Free",["Earth"]],"Submarimon":["Free",[]],"Pegasusmon":["Free",["Fire","Light"]],"Nefertimon":["Free",["Earth","Light"]],"Angewomon":["Vaccine",["Elec","Light"]],"Orochimon":["Virus",["Steel"]],"ChaosGallantmon":["Virus",["Dark","Steel"]],"Gabumon":["Data",["Fire","Ice"]],"Lanamon":["Variable",["Water"]],"Calmaramon":["Variable",["Water"]],"Jupitermon":["Vaccine",["Elec","Light"]],"Jupitermon WM":["Vaccine",["Elec","Light"]],"Junomon":["Virus",["Dark","Light"]],"Junomon HM":["Virus",["Dark","Light"]],"Venusmon":["Vaccine",["Light"]],"Apollomon":["Vaccine",["Light"]],"Marsmon":["Vaccine",["Wind"]],"BlackWarGreymon":["Virus",["Dark","Fire"]],"Ceresmon":["Data",["Plant"]],"BlueMeramon":["Virus",["Ice"]],"Vulcanusmon":["Data",["Fire","Steel"]],"Bacchusmon":["Virus",["Water"]],"Plutomon":["Virus",["Dark","Fire"]],"Mervamon":["Virus",["Wind"]],"MetalGarurumon (Black)":["Virus",["Fire","Ice","Steel"]],"Aegiomon":["Vaccine",["Elec","Wind"]],"Aegiochusmon":["Vaccine",["Elec"]],"Aegiochusmon: Dark":["Vaccine",["Dark","Elec"]],"Aegiochusmon: Holy":["Vaccine",["Elec"]],"Aegiochusmon: Blue":["Vaccine",["Elec"]],"Aegiochusmon: Green":["Vaccine",["Elec"]],"Ceresmon Medium":["Data",["Plant"]],"Ryudamon":["Vaccine",[]],"Ginryumon":["Vaccine",["Steel"]],"Hisyaryumon":["Vaccine",["Steel"]],"Ouryumon":["Vaccine",["Elec","Steel"]],"Gundramon":["Virus",["Elec","Fire"]],"BeelStarmon":["Virus",["Fire"]],"Pukumon":["Virus",["Water"]],"Eaglemon":["Vaccine",["Light","Wind"]],"Locomon":["Data",["Steel"]],"Arukenimon":["Virus",["Plant"]],"Dracomon":["Data",["Fire"]],"Coredramon (Green)":["Virus",["Fire"]],"Wingdramon":["Vaccine",["Fire","Wind"]],"Groundramon":["Virus",["Earth","Fire"]],"Slayerdramon":["Vaccine",["Fire","Wind"]],"Breakdramon":["Virus",["Elec","Steel"]],"Examon":["Data",["Elec","Steel"]],"DarkSuperStarmon":["Virus",[]],"Coredramon (Blue)":["Vaccine",["Fire"]],"Kotemon":["Data",["Fire","Steel"]],"Musyamon":["Virus",["Steel"]],"Dobermon":["Vaccine",[]],"Cerberusmon":["Vaccine",["Fire"]],"Cerberusmon WM":["Vaccine",["Dark","Earth","Fire"]],"Zanbamon":["Virus",["Steel"]],"Mummymon":["Virus",["Earth"]],"Pharaohmon":["Virus",["Dark","Earth"]],"Deltamon":["Virus",["Steel"]],"Kimeramon":["Data",["Light","Plant"]],"Millenniummon":["Virus",["Elec","Fire"]],"Tapirmon":["Vaccine",["Earth"]],"Sirenmon":["Data",["Light","Wind"]],"MaloMyotismon":["Virus",["Fire"]],"Bearmon":["Vaccine",["Earth"]],"Grizzlymon":["Vaccine",["Earth"]],"Astamon":["Virus",["Fire"]],"SkullBaluchimon":["Data",["Earth"]],"Octomon":["Virus",["Water"]],"Choromon":["No Data",[]],"Kapurimon":["No Data",["Steel"]],"Megadramon":["Virus",["Elec","Fire","Steel"]],"MetalGreymon":["Vaccine",["Fire","Steel"]],"Tentomon":["Vaccine",["Elec","Plant"]],"Kabuterimon":["Vaccine",["Elec","Plant"]],"MegaKabuterimon":["Vaccine",["Elec","Plant"]],"HerculesKabuterimon":["Vaccine",["Elec","Plant"]],"Biyomon":["Vaccine",["Fire","Wind"]],"Birdramon":["Vaccine",["Fire"]],"Garudamon":["Vaccine",["Dark","Fire","Wind"]],"Phoenixmon":["Vaccine",["Fire","Light"]],"Etemon":["Virus",["Earth"]],"MetalEtemon":["Virus",["Steel"]],"Sukamon":["Virus",[]],"Vegiemon":["Virus",["Plant"]],"Seraphimon":["Vaccine",["Light"]],"Dodomon":["No Data",[]],"Botamon":["No Data",["Water"]],"Poyomon":["No Data",["Water"]],"Wanyamon":["No Data",["Wind"]],"Koromon":["No Data",["Fire","Water"]],"Tokomon":["No Data",["Wind"]],"Greymon":["Vaccine",["Fire"]],"MetalGreymon (Blue)":["Virus",["Fire"]],"Apocalymon":["Unknown",["Dark","Elec"]],"AncientWisemon":["Virus",["Steel"]],"Guardromon":["Virus",["Fire"]],"Andromon":["Vaccine",["Elec","Steel"]],"Gomamon":["Vaccine",["Ice","Water"]],"Ikkakumon":["Vaccine",["Ice","Water"]],"Zudomon":["Vaccine",["Elec","Ice","Water"]],"Vikemon":["Free",["Ice","Steel"]],"Seadramon":["Data",["Ice","Water"]],"Palmon":["Data",["Plant"]],"Togemon":["Data",["Plant"]],"Omnimon (X Antibody)":["Vaccine",[]],"Gallantmon (X Antibody)":["Virus",["Steel"]],"Lillymon":["Data",["Plant"]],"Salamon":["Vaccine",["Light"]],"Tyrannomon":["Data",["Fire","Steel"]],"MetalTyrannomon":["Virus",["Elec","Steel"]],"ExVeemon":["Free",["Wind"]],"Kuwagamon":["Virus",["Elec","Plant"]],"Shellmon":["Data",["Water"]],"Monochromon":["Data",["Earth"]],"Frigimon":["Vaccine",["Ice"]],"Mojyamon":["Vaccine",["Ice"]],"Centarumon":["Data",["Earth","Steel"]],"Drimogemon":["Data",["Earth"]],"Digitamamon":["Data",["Dark","Earth"]],"Nanimon":["Virus",[]],"ShogunGekomon":["Virus",["Water"]],"Wizardmon":["Data",["Earth","Elec"]],"Deramon":["Data",["Plant"]],"Cherrymon":["Virus",["Plant"]],"Garbagemon":["Virus",["Plant"]],"Magnamon":["Free",["Light","Wind"]],"RustTyrannomon":["Virus",["Elec","Fire","Steel"]],"Machinedramon":["Virus",["Elec","Fire","Steel"]],"Pabumon":["No Data",[]],"Motimon":["No Data",["Water"]],"Betamon":["Virus",["Elec","Water"]],"Lucemon":["Vaccine",["Light","Plant"]],"Renamon":["Data",["Ice","Plant"]],"Wormmon":["Free",["Plant"]],"Woodmon":["Virus",["Plant","Water"]],"Ogremon":["Virus",["Dark","Earth"]],"Kyubimon":["Data",["Fire"]],"Dorugamon":["Data",["Earth","Steel"]],"Veedramon":["Vaccine",["Fire","Wind"]],"Clockmon":["Data",["Elec"]],"Gekomon":["Virus",["Water"]],"AeroVeedramon":["Vaccine",["Wind"]],"Okuwamon":["Virus",["Plant"]],"Gigadramon":["Virus",["Fire","Steel"]],"GrapLeomon":["Vaccine",["Elec","Wind"]],"SkullGreymon":["Virus",["Fire"]],"Taomon":["Data",[]],"SkullMeramon":["Data",["Fire"]],"DoruGreymon":["Data",["Earth","Steel"]],"Paildramon":["Free",["Dark","Plant","Wind"]],"IceLeomon":["Vaccine",["Ice"]],"Piximon":["Data",["Fire","Light"]],"Vademon":["Virus",["Dark","Light"]],"Mamemon":["Data",["Fire","Steel"]],"MetalMamemon":["Data",["Fire","Steel"]],"Parrotmon":["Vaccine",["Elec","Wind"]],"Alphamon":["Vaccine",["Light"]],"UlforceVeedramon":["Vaccine",["Light","Wind"]],"UlforceVeedramon (X Antibody)":["Vaccine",["Light","Wind"]],"Imperialdramon FM":["Free",["Fire"]],"Imperialdramon PM":["Vaccine",["Fire"]],"Ophanimon":["Vaccine",["Light"]],"Chaosdramon":["Virus",["Elec","Steel"]],"GranKuwagamon":["Free",["Plant"]],"SaberLeomon":["Data",["Wind"]],"Sakuyamon":["Data",[]],"HiAndromon":["Vaccine",["Elec","Steel"]],"Piedmon":["Virus",["Wind"]],"Puppetmon":["Virus",["Fire","Steel"]],"PrinceMamemon":["Data",["Light","Steel"]],"Boltmon":["Data",["Elec"]],"Magnamon (X Antibody)":["Vaccine",["Wind"]],"MetalSeadramon":["Data",["Light","Water"]],"Lucemon SM":["Virus",["Plant"]],"Punimon":["No Data",["Water"]],"Tsunomon":["No Data",["Earth","Water"]],"Belphemon SM":["Virus",["Dark","Ice"]],"Titamon":["Virus",["Earth"]],"Omnimon MM":["Vaccine",["Ice","Light"]],"Parallelmon":["Virus",[]],"Plesiomon":["Data",["Ice","Water"]],"Ebemon":["Virus",["Elec"]],"Cyclonemon":["Virus",["Earth","Fire"]],"Magnadramon":["Vaccine",["Light"]],"Waspmon":["Virus",["Elec"]],"ShellNumemon":["Virus",["Water"]],"Deputymon":["Vaccine",["Light","Steel","Wind"]],"Dracmon":["Virus",["Dark"]],"Monodramon":["Vaccine",["Earth"]],"SkullMammothmon":["Vaccine",["Earth"]],"Blimpmon":["Data",["Fire"]],"MasterBlimpmon":["Data",["Fire"]],"Dorimon":["No Data",["Fire"]],"Jesmon (X Antibody)":["Data",["Fire"]],"Dinohyumon":["Data",["Earth"]],"LoaderLeomon":["Vaccine",["Steel"]],"JewelBeemon":["Vaccine",["Plant"]],"BanchoStingmon":["Free",["Light"]],"BanchoLillymon":["Data",["Light","Plant"]],"BanchoGolemon":["Virus",["Steel"]],"BanchoMamemon":["Data",[]],"Agumon (Bond of Bravery)":["Unknown",["Fire"]],"Gabumon (Bond of Friendship)":["Unknown",["Fire","Ice"]],"GreatGrizzlymon":["Vaccine",["Plant"]],"Callismon":["Virus",["Light"]],"Yokomon":["No Data",["Plant","Water"]],"Tanemon":["No Data",["Plant"]],"Bukamon":["No Data",["Ice","Wind"]],"Nyaromon":["No Data",["Light"]],"Unimon":["Vaccine",["Light"]],"Elecmon":["Data",["Elec"]],"Pagumon":["No Data",["Water"]],"Gazimon":["Virus",["Elec","Wind"]],"Hyokomon":["Vaccine",["Elec"]],"Buraimon":["Vaccine",["Light"]],"Butenmon":["Vaccine",[]],"Datamon":["Virus",["Elec","Steel"]],"Shamamon":["Virus",["Dark"]],"SnowGoblimon":["Virus",["Ice"]],"Fugamon":["Virus",["Earth"]],"Hyogamon":["Virus",[]],"Otamamon":["Virus",["Water"]],"Phantomon":["Virus",[]],"Flymon":["Virus",["Elec","Plant","Wind"]],"Mammothmon":["Vaccine",["Earth","Ice"]],"Raremon":["Virus",["Water"]],"Dokugumon":["Virus",["Plant"]],"Gizamon":["Virus",["Water"]],"Gotsumon":["Data",["Earth"]],"Pumpkinmon":["Data",["Plant"]],"Snimon":["Vaccine",["Plant"]],"Tuskmon":["Virus",["Earth"]],"VenomMyotismon":["Virus",["Fire"]],"Witchmon":["Data",["Water","Wind"]],"Mistymon":["Virus",["Fire"]],"MedievalGallantmon":["Data",["Fire","Wind"]],"GraceNovamon":["Vaccine",["Light"]],"Scorpiomon":["Data",["Water"]],"Divermon":["Data",["Water"]],"Mushroomon":["Virus",["Plant"]],"Kokuwamon":["Data",["Steel"]],"Kiwimon":["Data",["Fire"]],"Floramon":["Data",["Plant"]],"ClavisAngemon":["Vaccine",["Elec","Light"]],"SlashAngemon":["Vaccine",["Light"]],"Mekanorimon":["Virus",["Steel"]],"MagnaKidmon":["Virus",["Fire","Steel"]],"AvengeKidmon":["Virus",[]],"Tankmon":["Data",["Elec","Fire"]],"Penmon":["Vaccine",["Ice"]],"Muchomon":["Data",["Fire"]],"Keramon":["Unknown",[]],"Infermon":["Unknown",[]],"Kuramon":["No Data",[]],"Kurisarimon":["Unknown",[]],"Tsumemon":["No Data",["Dark"]],"Diaboromon":["Unknown",["Steel"]],"Aldamon":["Variable",["Light"]],"Beowolfmon":["Variable",["Steel"]],"MagnaGarurumon (Detached)":["Variable",["Light","Steel"]],"Agunimon":["Variable",["Fire"]],"EmperorGreymon":["Variable",["Fire","Light"]],"MagnaGarurumon":["Variable",["Light","Steel"]],"BurningGreymon":["Variable",["Fire"]],"Lobomon":["Variable",["Light"]],"KendoGarurumon":["Variable",["Light","Steel"]],"Shoutmon":["Data",["Fire"]],"OmniShoutmon":["Data",["Fire","Steel"]],"Huckmon":["Data",[]],"Gankoomon":["Data",["Fire"]],"BlitzGreymon":["Virus",["Fire"]],"CresGarurumon":["Data",["Ice"]],"Omnimon Alter-S":["Virus",["Ice"]],"Omnimon Zwart Defeat":["Virus",[]],"Omnimon Alter-B":["Virus",["Steel"]],"Zubamon":["Vaccine",["Steel"]],"ZubaEagermon":["Vaccine",["Steel"]],"Duramon":["Vaccine",["Light","Steel"]],"Durandamon":["Vaccine",[]],"Terriermon":["Vaccine",["Wind"]],"Peckmon":["Vaccine",["Steel","Wind"]],"LordKnightmon":["Virus",["Fire","Steel"]],"GroundLocomon":["Data",["Elec","Steel"]],"Falcomon":["Vaccine",["Steel","Wind"]],"Hawkmon":["Free",["Wind"]],"Armadillomon":["Free",["Earth","Ice"]],"ToyAgumon":["Vaccine",["Elec"]],"Syakomon":["Virus",["Water"]],"Gargomon":["Vaccine",["Elec","Steel"]],"Ankylomon":["Free",["Earth"]],"Greymon (Blue)":["Virus",["Fire"]],"Gabumon (Black)":["Virus",["Steel"]],"Garurumon (Black)":["Virus",["Ice"]],"WereGarurumon (Black)":["Virus",["Ice"]],"Flamedramon":["Free",["Fire"]],"Knightmon":["Data",["Light","Steel"]],"Cyberdramon":["Vaccine",["Elec"]],"Silphymon":["Free",["Wind"]],"Crowmon":["Vaccine",["Wind"]],"Rapidmon":["Vaccine",["Elec"]],"Shakkoumon":["Free",["Light"]],"Brachiomon":["Data",["Earth","Water"]],"UltimateBrachiomon":["Data",["Steel"]],"Wisemon":["Virus",[]],"CannonBeemon":["Virus",["Elec"]],"Solarmon":["Vaccine",["Fire","Light","Steel"]],"Geremon":["Virus",["Elec"]],"IceDevimon":["Virus",["Ice"]],"Antylamon":["Data",["Wind"]],"Imperialdramon DM":["Free",["Dark","Fire"]],"Dianamon":["Data",["Dark","Ice"]],"Craniamon":["Vaccine",["Steel"]],"Cherubimon (Good)":["Vaccine",["Light"]],"Justimon":["Vaccine",["Light"]],"Dynasmon":["Data",["Fire"]],"Leopardmon":["Data",["Elec"]],"Ravemon":["Vaccine",["Wind"]],"MegaGargomon":["Vaccine",["Elec","Steel"]],"Lotosmon":["Data",["Light","Plant"]],"Leopardmon LM":["Data",["Elec"]],"Gaiomon":["Virus",["Fire"]],"TigerVespamon":["Virus",["Elec"]],"Minervamon":["Virus",["Earth","Wind"]],"Mastemon":["Vaccine",["Light","Dark"]],"Jesmon":["Data",["Fire"]],"Lopmon":["Data",["Earth","Ice"]],"Rapidmon (Armor)":["Vaccine",["Light"]],"PlatinumSukamon":["Virus",["Steel"]],"BlackKingNumemon":["Virus",[]],"Kuzuhamon":["Data",["Light"]],"Sorcermon":["Vaccine",["Ice","Light"]],"Meteormon":["Data",["Earth","Steel"]],"Omnimon Zwart":["Vaccine",["Fire","Ice"]],"Icemon":["Data",["Ice"]],"MudFrigimon":["Data",["Earth"]],"Guardromon (Gold)":["Free",["Fire","Light"]],"Alphamon: Ouryuken":["Vaccine",["Elec","Steel"]],"Bacchusmon DM":["Virus",["Water"]],"Tankdramon":["Virus",["Elec","Fire"]],"Darkdramon":["Virus",["Dark","Elec"]],"Chaosmon":["Vaccine",["Earth","Elec"]],"Valkyrimon":["Free",["Wind"]],"Cherubimon (Black)":["Vaccine",["Elec"]],"Beelzemon BM":["Virus",["Fire"]],"ShineGreymon BM":["Vaccine",["Earth","Fire","Light"]],"MirageGaogamon BM":["Data",["Wind"]],"Ravemon BM":["Vaccine",["Wind"]],"Rosemon BM":["Data",["Light"]],"Sharkmon":["Virus",["Steel"]],"SkullSeadramon":["Virus",["Elec","Water"]],"ZombiePlutomon":["Virus",["Ice"]],"Titamon + SkullBaluchimon":["Virus",[]],"Enbarrmon":["Data",[]],"Craniamon + Enbarrmon":["Vaccine",["Steel"]]};
+
+  // Official 4x4 Personality Cross Matrix (verified 100% against 0000.bin +0xf8/+0xfc [0..127] coordinates!)
+  // Axes: X = 0 (Understanding) -> 127 (Heart) | Y = 0 (Affection) -> 127 (Companionship)
+  const PERS_GRID = [
+    // Row 0 (y: 0..31 — Affection)
+    { id: 5,  name: 'Adoring',        tree: 'Philanthropy', col: 0, row: 0, stats: 'SPI + DEF', skills: ['Follow-Up (20%)', 'Prayer for Aid (10%)'], shared: 'Healing Wisdom / SP Supplement' },
+    { id: 6,  name: 'Devoted',        tree: 'Philanthropy', col: 1, row: 0, stats: 'SPI + INT', skills: ['Stout Spirit (20%)', 'First Aid (10%)'], shared: 'Healing Wisdom / SP Supplement' },
+    { id: 2,  name: 'Zealous',        tree: 'Valor',        col: 2, row: 0, stats: 'ATK + SPD', skills: ['First in Line (20%)', 'Fast Break (10%)'], shared: 'Warrior Wisdom / Song of Triumph' },
+    { id: 1,  name: 'Brave',          tree: 'Valor',        col: 3, row: 0, stats: 'ATK + SP',  skills: ['Vitality Theft (20%)', 'Extra Strikes Tech (10%)'], shared: 'Warrior Wisdom / Song of Triumph' },
+    // Row 1 (y: 32..63 — Inner Affection)
+    { id: 7,  name: 'Tolerant',       tree: 'Philanthropy', col: 0, row: 1, stats: 'SPI + SP',  skills: ['Steadfast Heart (20%)', 'Rally Blessing (10%)'], shared: 'Healing Wisdom / SP Supplement' },
+    { id: 8,  name: 'Overprotective', tree: 'Philanthropy', col: 1, row: 1, stats: 'SPI + HP',  skills: ['First in Line (20%)', 'Great Embrace ★ (10%)'], shared: 'Healing Wisdom / SP Supplement' },
+    { id: 4,  name: 'Reckless',       tree: 'Valor',        col: 2, row: 1, stats: 'ATK + HP',  skills: ['Steadfast Might (20%)', 'Counter (10%)'], shared: 'Warrior Wisdom / Song of Triumph' },
+    { id: 3,  name: 'Daring',         tree: 'Valor',        col: 3, row: 1, stats: 'ATK + DEF', skills: ['Strategic Order (20%)', 'Stout Defense (10%)'], shared: 'Warrior Wisdom / Song of Triumph' },
+    // Row 2 (y: 64..95 — Inner Companionship)
+    { id: 15, name: 'Enlightened',    tree: 'Wisdom',       col: 0, row: 2, stats: 'INT + SP',  skills: ['Haymaker (20%)', 'Intense Focus (10%)'], shared: 'Magical Wisdom / Secret Sage Art' },
+    { id: 16, name: 'Sly',            tree: 'Wisdom',       col: 1, row: 2, stats: 'INT + HP',  skills: ['Meditation (20%)', 'Combo Magic ★ (10%)'], shared: 'Magical Wisdom / Secret Sage Art' },
+    { id: 12, name: 'Opportunistic',  tree: 'Amicability',  col: 2, row: 2, stats: 'DEF + SPI', skills: ['Slow Starter (20%)', 'Planning Ahead ★ (10%)'], shared: 'Cheer / Prankster' },
+    { id: 11, name: 'Friendly',       tree: 'Amicability',  col: 3, row: 2, stats: 'DEF + ATK', skills: ['Strategic Order (20%)', 'Fortifying Charge (10%)'], shared: 'Cheer / Prankster' },
+    // Row 3 (y: 96..127 — Companionship)
+    { id: 13, name: 'Astute',         tree: 'Wisdom',       col: 0, row: 3, stats: 'INT + SPD', skills: ['Steadfast Emotion (20%)', 'Magic Theft (10%)'], shared: 'Magical Wisdom / Secret Sage Art' },
+    { id: 14, name: 'Strategic',      tree: 'Wisdom',       col: 1, row: 3, stats: 'INT + SPI', skills: ['Follow-Up (20%)', 'Soothing Song (10%)'], shared: 'Magical Wisdom / Secret Sage Art' },
+    { id: 10, name: 'Sociable',       tree: 'Amicability',  col: 2, row: 3, stats: 'DEF + SP',  skills: ['Booing (20%)', 'Weak Point Blitz (10%)'], shared: 'Cheer / Prankster' },
+    { id: 9,  name: 'Compassionate',  tree: 'Amicability',  col: 3, row: 3, stats: 'DEF + HP',  skills: ['Stout Strength (20%)', 'Hustle Cry (10%)'], shared: 'Cheer / Prankster' }
+  ];
+  const PERS_BY_NAME = Object.fromEntries(PERS_GRID.map(p => [p.name, p]));
+  const ELEM_PT_TO_EN = { Fogo:'Fire', Gelo:'Ice', Planta:'Plant', 'Água':'Water', 'Elétrico':'Elec', 'Aço':'Steel', Vento:'Wind', Terra:'Earth', Luz:'Light', Trevas:'Dark' };
+  const ELEM_EN_TO_PT = Object.fromEntries(Object.entries(ELEM_PT_TO_EN).map(([k,v]) => [v,k]));
+
+  // Recommend default target personality for any Digimon based on our Endgame Roadmap
+  const getRecommendedPersForDigi = name => {
+    const nm = (name || '').toLowerCase();
+    if (nm === 'gatomon' || nm === 'angewomon') return 'Tolerant';
+    if (nm === 'demidevimon' || nm === 'devimon' || nm === 'ladydevimon' || nm === 'impmon') return 'Enlightened';
+    if (nm === 'renamon' || nm === 'kyubimon' || nm === 'taomon') return 'Tolerant';
+    if (nm === 'venusmon') return 'Overprotective';
+    if (nm === 'mastemon' || nm === 'lilithmon' || nm === 'lotosmon') return 'Astute';
+    if (nm === 'palmon' || nm === 'togemon' || nm === 'pumpkinmon') return 'Sly';
+    if (nm === 'veemon' || nm === 'exveemon' || nm === 'paildramon') return 'Zealous';
+    if (nm === 'wormmon' || nm === 'stingmon') return 'Tolerant';
+    if (nm.includes('paladin') || nm.includes('imperialdramon')) return 'Daring';
+    if (nm === 'apocalymon' || nm === 'piedmon' || nm === 'machinedramon') return 'Strategic';
+    return null;
+  };
+
+  let crossSelectedKey = null;
+  let crossTargetPers = null;
+
+  window.openSkillInTree = nid => {
+    const n = ALL_NODES[nid];
+    if (!n) return;
+    currentTree = n.tree;
+    selectedNodeId = nid;
+    treeFilter = 'all';
+    $('treeFilterBar')?.querySelectorAll('.tree-filter-btn').forEach(b => b.classList.toggle('active', b.dataset.tfilter === 'all'));
+    $('treeSelector')?.querySelectorAll('.tree-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tree === currentTree));
+    switchPage('trees');
+    renderActiveTreeBoard();
+    renderInspector(nid);
+    showToast(`Destacado em ${n.tree}: ${n.name} (${n.cost} AP)`);
+  };
+
+  window.openPersonalityCross = (digiName, targetPers = null) => {
+    if (LIVE_SAVE && LIVE_SAVE.digimons.length) {
+      const m = LIVE_SAVE.digimons.find(d => d.name.toLowerCase() === (digiName || '').toLowerCase());
+      if (m) crossSelectedKey = `${m.location}:${m.slot}:${m.name}`;
+    }
+    if (targetPers && PERS_BY_NAME[targetPers]) crossTargetPers = targetPers;
+    else crossTargetPers = getRecommendedPersForDigi(digiName) || crossTargetPers;
+    switchPage('team');
+    renderPersonalityCross();
+    setTimeout(() => {
+      const el = $('personalityCrossPanel');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.remove('flash-focus');
+        void el.offsetWidth;
+        el.classList.add('flash-focus');
+      }
+    }, 60);
+  };
+
+  // Compute exact DigiFarm Training Sets + Dialogue icon to move from (curX, curY) -> target cell
+  const getCrossPrescription = (curX, curY, curPersName, targetPersName) => {
+    const tgt = PERS_BY_NAME[targetPersName];
+    if (!tgt) return null;
+    if (curPersName === targetPersName) {
+      return {
+        same: true,
+        headline: `✓ Já está em ${targetPersName} (${tgt.tree})!`,
+        farm: 'Para treinar stats SEM sair desta personalidade: use apenas Training Sets C (neutros) — ou verifique "Check Personality" antes de confirmar.',
+        chat: 'Em conversas no campo/Digiline: escolha sempre a resposta neutra (sem ícone colorido) ou evite iniciar conversa.'
+      };
+    }
+    const tx = tgt.col * 32 + 16;
+    const ty = tgt.row * 32 + 16;
+    const inTgtCol = curX >= tgt.col * 32 && curX <= tgt.col * 32 + 31;
+    const inTgtRow = curY >= tgt.row * 32 && curY <= tgt.row * 32 + 31;
+    const dx = tx - curX; // + = Right (Heart), - = Left (Understanding)
+    const dy = ty - curY; // + = Down (Companionship), - = Up (Affection)
+    const needX = inTgtCol ? '' : (dx > 0 ? 'R' : 'L');
+    const needY = inTgtRow ? '' : (dy > 0 ? 'D' : 'U');
+    const farmSteps = [];
+    let chatTip = '';
+    if (needX === 'L' && needY === 'U') {
+      farmSteps.push('Tearoom A/B (SPI · move ↖ Understanding + Affection)');
+      chatTip = 'Ícone Rosa (Philanthropy ↖)';
+    } else if (needX === 'R' && needY === 'U') {
+      farmSteps.push('Punching Bag A/B (ATK · move ↗ Heart + Affection)');
+      chatTip = 'Ícone Vermelho/Sol (Valor ↗)';
+    } else if (needX === 'L' && needY === 'D') {
+      farmSteps.push('Classroom A/B (INT · move ↙ Understanding + Companionship)');
+      chatTip = 'Ícone Roxo/Infinito (Wisdom ↙)';
+    } else if (needX === 'R' && needY === 'D') {
+      farmSteps.push('Club A/B (DEF) ou Treadmill A/B (SPD · move ↘ Heart + Companionship)');
+      chatTip = 'Ícone Azul/Mãos (Amicability ↘)';
+    } else if (needX === 'L') {
+      farmSteps.push('Boombox A/B (SP · move puro ← Understanding sem alterar altura!)');
+      chatTip = tgt.row < 2 ? 'Ícone Rosa (Philanthropy ↖)' : 'Ícone Roxo (Wisdom ↙)';
+    } else if (needX === 'R') {
+      farmSteps.push('Sauna A/B (HP · move puro → Heart sem alterar altura!)');
+      chatTip = tgt.row < 2 ? 'Ícone Sol (Valor ↗)' : 'Ícone Azul (Amicability ↘)';
+    } else if (needY === 'U') {
+      farmSteps.push(tgt.col < 2
+        ? 'Tearoom A/B (↖) — se encostar demais na esquerda, equilibre com 1× Sauna A (→)'
+        : 'Punching Bag A/B (↗) — se encostar demais na direita, equilibre com 1× Boombox A (←)');
+      chatTip = tgt.col < 2 ? 'Ícone Rosa (Philanthropy ↖)' : 'Ícone Sol (Valor ↗)';
+    } else if (needY === 'D') {
+      farmSteps.push(tgt.col < 2
+        ? 'Classroom A/B (↙) — se encostar demais na esquerda, equilibre com 1× Sauna A (→)'
+        : 'Club A/B ou Treadmill A/B (↘) — se encostar demais na direita, equilibre com 1× Boombox A (←)');
+      chatTip = tgt.col < 2 ? 'Ícone Roxo (Wisdom ↙)' : 'Ícone Azul (Amicability ↘)';
+    }
+    const dirLabel = [
+      needY === 'U' ? 'Cima (Affection ↑)' : (needY === 'D' ? 'Baixo (Companionship ↓)' : ''),
+      needX === 'L' ? 'Esquerda (Understanding ←)' : (needX === 'R' ? 'Direita (Heart →)' : '')
+    ].filter(Boolean).join(' + ');
+    return {
+      same: false,
+      headline: `Mover de ${curPersName} → ${targetPersName} (${dirLabel})`,
+      farm: farmSteps.join(' · '),
+      chat: `Respostas na Digiline com ${chatTip}.`,
+      tx, ty
+    };
+  };
+
+  const renderPersonalityCross = () => {
+    const el = $('personalityCrossPanel');
+    if (!el) return;
+    const roster = (LIVE_SAVE && LIVE_SAVE.digimons) ? LIVE_SAVE.digimons : [];
+    const sorted = [...roster].sort((a, b) => {
+      const aRec = getRecommendedPersForDigi(a.name), bRec = getRecommendedPersForDigi(b.name);
+      const aNeeds = aRec && a.persName !== aRec ? 1 : 0;
+      const bNeeds = bRec && b.persName !== bRec ? 1 : 0;
+      if (bNeeds !== aNeeds) return bNeeds - aNeeds;
+      const locOrd = { party: 0, farm: 1, box: 2, guest: 3 };
+      return (locOrd[a.location] ?? 9) - (locOrd[b.location] ?? 9);
+    });
+    const keyOf = d => `${d.location}:${d.slot}:${d.name}`;
+    let curDigi = sorted.find(d => keyOf(d) === crossSelectedKey) || sorted[0] || null;
+    if (curDigi) crossSelectedKey = keyOf(curDigi);
+    const recPers = curDigi ? getRecommendedPersForDigi(curDigi.name) : null;
+    if (!crossTargetPers || !PERS_BY_NAME[crossTargetPers]) {
+      crossTargetPers = recPers || (curDigi ? curDigi.persName : 'Tolerant');
+    }
+    const curCell = curDigi ? PERS_BY_NAME[curDigi.persName] : PERS_BY_NAME['Tolerant'];
+    const curX = curDigi && typeof curDigi.persX === 'number' ? curDigi.persX : (curCell ? curCell.col * 32 + 16 : 16);
+    const curY = curDigi && typeof curDigi.persY === 'number' ? curDigi.persY : (curCell ? curCell.row * 32 + 16 : 48);
+    const tgtCell = PERS_BY_NAME[crossTargetPers] || PERS_BY_NAME['Tolerant'];
+    const tx = tgtCell.col * 32 + 16;
+    const ty = tgtCell.row * 32 + 16;
+    const rx = getCrossPrescription(curX, curY, curDigi ? curDigi.persName : 'Tolerant', tgtCell.name);
+    const curSkill = curDigi && OFFICIAL_PERS_SKILLS[curDigi.persSkillId];
+
+    // SVG coordinates in 0..100 viewBox
+    const sx = (curX / 127) * 100, sy = (curY / 127) * 100;
+    const ex = (tx / 127) * 100, ey = (ty / 127) * 100;
+
+    el.innerHTML = `<div class="pers-cross-panel">
+      <div class="panel-head" style="margin-bottom:4px">
+        <div>
+          <span class="panel-title">🧠 Guia Interativo da Cruz de Personalidade (4×4 · Coordenadas Reais do Save)</span>
+          <p style="margin:3px 0 0;font-size:12.5px;color:var(--ink-sub)">Ponto <b style="color:#38D4FF">ciano</b> = posição real <code>(X,Y)</code> do Digimon no seu <b>0000.bin</b> · Estrela <b style="color:var(--gold)">dourada</b> = personalidade-alvo (clique em qualquer célula para simular!).</p>
+        </div>
+        ${recPers ? `<button type="button" class="btn gold" style="min-height:28px;padding:3px 10px;font-size:11.5px" onclick="setCrossTarget('${recPers}')">★ Alvo do Guia: ${recPers}</button>` : ''}
+      </div>
+
+      ${sorted.length ? `<div class="pers-digi-bar">
+        ${sorted.slice(0, 14).map(d => {
+          const k = keyOf(d);
+          const rp = getRecommendedPersForDigi(d.name);
+          const needs = rp && d.persName !== rp;
+          return `<button type="button" class="pers-digi-pill${k === crossSelectedKey ? ' active' : ''}${needs ? ' needs' : ''}" onclick="selectCrossDigi('${esc(k)}')">
+            <span>${esc(d.name)}</span>
+            <span class="badge ${d.persTree}" style="font-size:9px;padding:1px 5px">${esc(d.persName)}</span>
+            ${needs ? '<span style="color:var(--gold);font-size:10px">⚡</span>' : (rp ? '<span style="color:var(--emerald);font-size:10px">✓</span>' : '')}
+          </button>`;
+        }).join('')}
+      </div>` : ''}
+
+      <div class="pers-cross-layout">
+        <div class="cross-board-wrap">
+          <span class="cross-axis top">▲ AFFECTION (CIMA)</span>
+          <span class="cross-axis bottom">▼ COMPANIONSHIP (BAIXO)</span>
+          <span class="cross-axis left">◀ UNDERSTANDING</span>
+          <span class="cross-axis right">HEART ▶</span>
+          <div class="cross-grid-stage">
+            <div class="cross-cells">
+              ${PERS_GRID.map(cell => {
+                const isCur = curDigi && curDigi.persName === cell.name;
+                const isTgt = tgtCell.name === cell.name;
+                return `<button type="button" class="cross-cell q-${cell.tree}${isCur ? ' is-cur' : ''}${isTgt ? ' is-target' : ''}" onclick="setCrossTarget('${cell.name}')" title="${cell.name} (${cell.tree} · ${cell.stats})">
+                  <b>${cell.name}</b>
+                  <small>${cell.stats}</small>
+                </button>`;
+              }).join('')}
+            </div>
+            <svg class="cross-svg-overlay" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <defs>
+                <marker id="crossArrow" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto">
+                  <path d="M0,0 L6,3 L0,6 Z" fill="#F6C553"/>
+                </marker>
+              </defs>
+              <line x1="50" y1="0" x2="50" y2="100" stroke="rgba(255,255,255,0.28)" stroke-width="0.6" stroke-dasharray="2 2"/>
+              <line x1="0" y1="50" x2="100" y2="50" stroke="rgba(255,255,255,0.28)" stroke-width="0.6" stroke-dasharray="2 2"/>
+              ${!rx.same ? `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="#F6C553" stroke-width="1.4" stroke-dasharray="2.5 1.8" marker-end="url(#crossArrow)"/>` : ''}
+              <circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="3.4" fill="rgba(246,197,83,0.25)" stroke="#F6C553" stroke-width="1"/>
+              <text x="${ex.toFixed(1)}" y="${(ey + 1.3).toFixed(1)}" text-anchor="middle" fill="#FDE68A" font-size="4.4" font-weight="700">★</text>
+              <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="4.2" fill="rgba(56,212,255,0.28)"/>
+              <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="2.2" fill="#38D4FF" stroke="#FFFFFF" stroke-width="0.7"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="cross-rx-card">
+          ${curDigi ? `<div style="display:flex;gap:12px;align-items:center">
+            ${renderDigiPortrait(curDigi.name, 'sm')}
+            <div style="min-width:0;flex:1">
+              <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+                <strong style="font-size:15.5px">${esc(curDigi.name)}</strong>
+                <span class="badge ${curDigi.persTree}">${esc(curDigi.persName)}</span>
+                <span class="font-mono" style="font-size:11px;color:var(--cyan)">X:${curX} · Y:${curY}</span>
+              </div>
+              <div style="font-size:12px;color:var(--ink-sub);margin-top:2px">
+                Lv ${curDigi.lv} · Bond ${curDigi.bond}% ${curSkill ? `· Skill Atual: <b style="color:var(--gold)">${esc(curSkill[0])}</b>` : ''}
+              </div>
+            </div>
+          </div>` : '<div style="font-size:13px;color:var(--ink-sub)">Carregue seu <b>0000.bin</b> para plotar as coordenadas exatas do seu time.</div>'}
+
+          <div class="cross-rx-box ${rx.same ? 'ok' : 'go'}">
+            <div style="font-weight:700;font-size:13.5px;margin-bottom:5px">${esc(rx.headline)}</div>
+            <div style="margin-bottom:4px"><b>🏋️ DigiFarm:</b> ${esc(rx.farm)}</div>
+            ${(() => {
+              if (!LIVE_SAVE || !LIVE_SAVE.inventory || rx.same) return '';
+              const matchedSets = Object.keys(TRAINING_SET_IDS).filter(s => rx.farm.includes(s));
+              if (!matchedSets.length) return '';
+              const statuses = matchedSets.map(s => {
+                const q = getInvQty(TRAINING_SET_IDS[s].slice(0, 2));
+                return q > 0
+                  ? `<span class="inv-pill have">✓ ${s} A/B na mochila (×${q})</span>`
+                  : `<span class="inv-pill miss">⚠ Sem ${s} A/B (forje no Zudomon ou use Digiline!)</span>`;
+              });
+              return `<div style="margin-bottom:5px">${statuses.join(' ')}</div>`;
+            })()}
+            <div><b>💬 Conversa / Digiline:</b> ${esc(rx.chat)}</div>
+          </div>
+
+          <div class="cross-rx-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;flex-wrap:wrap">
+              <strong>★ Detalhes de ${tgtCell.name}</strong>
+              <span class="badge ${tgtCell.tree}">${tgtCell.tree} · ${tgtCell.stats}</span>
+            </div>
+            <div style="font-size:12px;color:var(--ink-sub)">
+              <div><b>Skills Exclusivas ao rolar aqui:</b> <span style="color:var(--gold)">${tgtCell.skills.join(' · ')}</span></div>
+              <div style="margin-top:2px"><b>Skills Comuns do Quadrante:</b> ${tgtCell.shared}</div>
+              <div style="margin-top:4px;font-size:11.3px">💡 <em>Lembrete: Personality Skills ficam pra sempre se você escolher <b>Manter</b> ao mudar de personalidade depois!</em></div>
+            </div>
+          </div>
+
+          ${curSkill ? `<div class="cross-rx-box" style="font-size:11.8px;color:var(--ink-sub)">
+            <b style="color:var(--ink)">◈ Skill Equipada Agora (${esc(curSkill[0])}):</b> ${esc(curSkill[1])}
+          </div>` : ''}
+        </div>
+      </div>
+    </div>`;
+  };
+
+  window.selectCrossDigi = k => {
+    crossSelectedKey = k;
+    const d = (LIVE_SAVE?.digimons || []).find(x => `${x.location}:${x.slot}:${x.name}` === k);
+    const rp = d ? getRecommendedPersForDigi(d.name) : null;
+    if (rp && PERS_BY_NAME[rp]) crossTargetPers = rp;
+    renderPersonalityCross();
+  };
+  window.setCrossTarget = persName => {
+    if (PERS_BY_NAME[persName]) {
+      crossTargetPers = persName;
+      renderPersonalityCross();
+    }
+  };
+
+
+  // ================= OFFICIAL 475-DIGIMON EVOLUTION GRAPH & ADAPTIVE LIVE GPS =================
+  const EVO_GRAPH_DATA = {"n":["ExTyrannomon","Lunamon","Lekismon","Crescemon","Golemon","SkullSatamon","Hagurumon","Meramon","Airdramon","Garurumon","Bakemon","Starmon","Aquilamon","Strikedramon","Minotarumon","Dorugoramon","Chuumon","Whamon","Dinobeemon","MarineAngemon","Raptordramon","Grademon","WarGreymon","BigMamemon","Sangloupmon","Matadormon","GranDracmon","Triceramon","Lilithmon","Beelzemon","Barbamon","Leviamon","Creepymon","Lucemon CM","Belphemon RM","Pandamon","FunBeemon","BlackGatomon","CatchMamemon","Chronomon HM","Chronomon DM","Megidramon","Goldramon","BanchoLeomon","Agumon","Gawappamon","Kamemon","Kudamon","GeoGreymon","Gaomon","Lalamon","Rosemon","Sunflowmon","Volcanomon","PileVolcanomon","Monzaemon","Gaogamon","PlatinumNumemon","Numemon","RizeGreymon","Leomon","Lilamon","MachGaogamon","Neptunemon","Shaujinmon","Reppamon","Growlmon","SuperStarmon","Merukimon","Impmon","HippoGryphonmon","Gryphonmon","Chirinmon","Myotismon","Kentaurosmon","Angemon","Omnimon","Guilmon","Stingmon","Gatomon","Devimon","ShineGreymon","MirageGaogamon","Patamon","DemiDevimon","JumboGamemon","Wendigomon","MagnaAngemon","Turuiemon","Crabmon","Susanomon","Gallantmon CM","Armageddemon","LadyDevimon","Goblimon","Dorumon","GoldNumemon","Veemon","BaoHuckmon","SaviorHuckmon","Varodurumon","Chaosmon: Valdur Arm","Gallantmon","KingEtemon","TyrantKabuterimon","Dragomon","Coelamon","MegaSeadramon","WaruSeadramon","WarGrowlmon","MetalGarurumon","Coronamon","Firamon","Flaremon","Lighdramon","WereGarurumon","Halsemon","Shurimon","Agumon (Black)","Digmon","Submarimon","Pegasusmon","Nefertimon","Angewomon","Orochimon","ChaosGallantmon","Gabumon","Lanamon","Calmaramon","Jupitermon","Jupitermon WM","Junomon","Junomon HM","Venusmon","Apollomon","Marsmon","BlackWarGreymon","Ceresmon","BlueMeramon","Vulcanusmon","Bacchusmon","Plutomon","Mervamon","MetalGarurumon (Black)","Aegiomon","Aegiochusmon","Aegiochusmon: Dark","Aegiochusmon: Holy","Aegiochusmon: Blue","Aegiochusmon: Green","Ceresmon Medium","Ryudamon","Ginryumon","Hisyaryumon","Ouryumon","Gundramon","BeelStarmon","Pukumon","Eaglemon","Locomon","Arukenimon","Dracomon","Coredramon (Green)","Wingdramon","Groundramon","Slayerdramon","Breakdramon","Examon","DarkSuperStarmon","Coredramon (Blue)","Kotemon","Musyamon","Dobermon","Cerberusmon","Cerberusmon WM","Zanbamon","Mummymon","Pharaohmon","Deltamon","Kimeramon","Millenniummon","Tapirmon","Sirenmon","MaloMyotismon","Bearmon","Grizzlymon","Astamon","SkullBaluchimon","Octomon","Choromon","Kapurimon","Megadramon","MetalGreymon","Tentomon","Kabuterimon","MegaKabuterimon","HerculesKabuterimon","Biyomon","Birdramon","Garudamon","Phoenixmon","Etemon","MetalEtemon","Sukamon","Vegiemon","Seraphimon","Dodomon","Botamon","Poyomon","Wanyamon","Koromon","Tokomon","Greymon","MetalGreymon (Blue)","Apocalymon","AncientWisemon","Guardromon","Andromon","Gomamon","Ikkakumon","Zudomon","Vikemon","Seadramon","Palmon","Togemon","Omnimon (X Antibody)","Gallantmon (X Antibody)","Lillymon","Salamon","Tyrannomon","MetalTyrannomon","ExVeemon","Kuwagamon","Shellmon","Monochromon","Frigimon","Mojyamon","Centarumon","Drimogemon","Digitamamon","Nanimon","ShogunGekomon","Wizardmon","Deramon","Cherrymon","Garbagemon","Magnamon","RustTyrannomon","Machinedramon","Pabumon","Motimon","Betamon","Lucemon","Renamon","Wormmon","Woodmon","Ogremon","Kyubimon","Dorugamon","Veedramon","Clockmon","Gekomon","AeroVeedramon","Okuwamon","Gigadramon","GrapLeomon","SkullGreymon","Taomon","SkullMeramon","DoruGreymon","Paildramon","IceLeomon","Piximon","Vademon","Mamemon","MetalMamemon","Parrotmon","Alphamon","UlforceVeedramon","UlforceVeedramon (X Antibody)","Imperialdramon FM","Imperialdramon PM","Ophanimon","Chaosdramon","GranKuwagamon","SaberLeomon","Sakuyamon","HiAndromon","Piedmon","Puppetmon","PrinceMamemon","Boltmon","Magnamon (X Antibody)","MetalSeadramon","Lucemon SM","Punimon","Tsunomon","Belphemon SM","Titamon","Omnimon MM","Parallelmon","Plesiomon","Ebemon","Cyclonemon","Magnadramon","Waspmon","ShellNumemon","Deputymon","Dracmon","Monodramon","SkullMammothmon","Blimpmon","MasterBlimpmon","Dorimon","Jesmon (X Antibody)","Dinohyumon","LoaderLeomon","JewelBeemon","BanchoStingmon","BanchoLillymon","BanchoGolemon","BanchoMamemon","Agumon (Bond of Bravery)","Gabumon (Bond of Friendship)","GreatGrizzlymon","Callismon","Yokomon","Tanemon","Bukamon","Nyaromon","Unimon","Elecmon","Pagumon","Gazimon","Hyokomon","Buraimon","Butenmon","Datamon","Shamamon","SnowGoblimon","Fugamon","Hyogamon","Otamamon","Phantomon","Flymon","Mammothmon","Raremon","Dokugumon","Gizamon","Gotsumon","Pumpkinmon","Snimon","Tuskmon","VenomMyotismon","Witchmon","Mistymon","MedievalGallantmon","GraceNovamon","Scorpiomon","Divermon","Mushroomon","Kokuwamon","Kiwimon","Floramon","ClavisAngemon","SlashAngemon","Mekanorimon","MagnaKidmon","AvengeKidmon","Tankmon","Penmon","Muchomon","Keramon","Infermon","Kuramon","Kurisarimon","Tsumemon","Diaboromon","Aldamon","Beowolfmon","MagnaGarurumon (Detached)","Agunimon","EmperorGreymon","MagnaGarurumon","BurningGreymon","Lobomon","KendoGarurumon","Shoutmon","OmniShoutmon","Huckmon","Gankoomon","BlitzGreymon","CresGarurumon","Omnimon Alter-S","Omnimon Zwart Defeat","Omnimon Alter-B","Zubamon","ZubaEagermon","Duramon","Durandamon","Terriermon","Peckmon","LordKnightmon","GroundLocomon","Falcomon","Hawkmon","Armadillomon","ToyAgumon","Syakomon","Gargomon","Ankylomon","Greymon (Blue)","Gabumon (Black)","Garurumon (Black)","WereGarurumon (Black)","Flamedramon","Knightmon","Cyberdramon","Silphymon","Crowmon","Rapidmon","Shakkoumon","Brachiomon","UltimateBrachiomon","Wisemon","CannonBeemon","Solarmon","Geremon","IceDevimon","Antylamon","Imperialdramon DM","Dianamon","Craniamon","Cherubimon (Good)","Justimon","Dynasmon","Leopardmon","Ravemon","MegaGargomon","Lotosmon","Leopardmon LM","Gaiomon","TigerVespamon","Minervamon","Mastemon","Jesmon","Lopmon","Rapidmon (Armor)","PlatinumSukamon","BlackKingNumemon","Kuzuhamon","Sorcermon","Meteormon","Omnimon Zwart","Icemon","MudFrigimon","Guardromon (Gold)","Alphamon: Ouryuken","Bacchusmon DM","Tankdramon","Darkdramon","Chaosmon","Valkyrimon","Cherubimon (Black)","Beelzemon BM","ShineGreymon BM","MirageGaogamon BM","Ravemon BM","Rosemon BM","Sharkmon","SkullSeadramon","ZombiePlutomon","Titamon + SkullBaluchimon","Enbarrmon","Craniamon + Enbarrmon"],"e":[[247,297,433],[2,9,235,341,451,454],[3,115,265],[431,433,402],[53,345,452,320],[30,288,302],[260,366,369,216,311],[23,138,268],[153,191,262,264],[115,138,267,179],[73,138,343,473],[53,67,168,274],[199,276,418,419],[417,99,159],[27,201,265],[],[37,203,79,261,427,448],[31,63,301,19],[284,442],[],[21,264,459],[277,399,435],[76],[57,290,403],[25,73,186,414],[26,365,450],[],[166,423],[],[464],[],[],[],[294],[],[68,82,434],[305,344,347,78,96,194],[35,93,187,414],[57,290,143],[],[],[],[],[101,461],[20,48,58,212,162,322],[64,359,241],[45,188,233,306,315,451],[8,65,75,152,385,451],[59,230,417],[13,56,60,240,88],[52,224,307,455,88],[468],[61,227,243,350],[43,54,390,134],[],[103,325],[62,99,168],[],[55,168,201],[74,81,367],[113,265,271,316],[28,51,289],[82,438],[],[30,85,289],[72,107,123,269],[109,164,269],[42,290,434],[],[10,242,260,24,80,354],[71,158,435],[],[74,158,462],[32,183,353],[],[70,87,182,421],[453,299,225],[48,66,231,229,411],[263,317,18,270],[122,123,418],[73,93,373,5,186],[465],[466],[75,121,330,237],[10,428,80,256,411],[],[160,268,429],[42,205,364,365],[25,62,429],[45,188,233,346,351,106],[],[],[],[28,156,444],[4,86,178,352,256],[20,8,24,231,238,258],[108,273,449],[231,259,114,246,415],[59,99,316],[390,442,445],[101],[],[91,226],[],[],[139,302,300],[108,230,358,359,470],[85,154,293],[31,41,293],[41,102,125,283],[76],[112,7,66,98,198,381],[113,99,355],[134,205,136],[],[68,110,392],[],[],[13,352,80,169,411],[],[],[],[],[131,282,304,444],[140,155,443],[],[9,219,238,257,427,323],[128],[127],[130],[],[132],[131],[],[357],[],[453],[150],[135,177],[],[458],[471],[],[453],[145,146,147,148,149],[129],[40],[129],[129],[129],[137],[65,106,152,212,234],[153,266,336],[154,441],[457],[],[],[],[],[403,287],[28,104,439],[162,169,178,259,222,229],[109,164,266],[81,100,165],[41,166],[167],[167],[],[156,298,437],[163,262,264],[88,171,307,315,169],[21,336,153],[25,168,173,176],[141,174,285,143],[141,173,285,143],[],[177,287,368],[],[124,179,187,192,469],[26,180,248],[],[7,9,10,330,257],[19,137],[],[185,56,236,60,413],[115,265,324],[29,141,297,353],[310,472],[105,239,359],[190],[6,361,407,426],[41,248],[22,441,391],[194,52,232,305,351],[61,195,425,179],[104,196],[],[12,198,330,242],[113,199,268,276],[71,200,445],[],[54,103,202],[],[55,201,245,274],[241,245,273],[],[209,313],[210],[328,211],[49,181,184,253],[44,77,161,170,251,387],[83,111,400,406,252],[192,191,266,179],[136,460,463],[],[],[38,159,217],[287,291,432],[236,219,235,341,428],[17,107,220,470],[221,301],[],[17,107,108,153,469,470],[236,204,224,255,375,448],[227,244,350],[76],[102],[51,137,319],[79,24,172,219,259,238],[0,164,192,230],[247,248,423],[18,59,270],[244,263,358,179],[17,272,358],[27,173,345],[3,123,271,452,345],[220,272,355,345],[217,337,420],[27,316,422],[140,298],[53,67,201,274],[103,140,157],[337,355,424],[100,137,57],[289,51,284],[85,202],[292],[],[180],[250,326,327],[16,193,254,349],[222,106,80,58,204,352],[33],[2,52,65,257,413],[78,347,351],[244,267,350],[5,176,239],[138,173,267,473],[59,269,324,213],[163,262,417,213],[0,217,220,416],[182,241,359],[42,165,278],[104,196,284],[155,283],[43,135,285,436],[298,310],[133,286,450],[29,291,368],[15,277],[15,430,460],[82,285],[133,282,364],[302,368],[157,290,321],[110,367],[158,200],[457],[279],[278],[281,430],[],[],[],[],[],[],[],[214],[],[],[],[246],[],[],[296,329],[94,97,126,151,331,396],[34],[472],[],[],[],[],[21,417,422],[],[420,425,459],[124,108,449,35],[35,67,424],[24,203,242,11],[13,20,178,375,303],[],[159,275,312],[403,155],[95,309,339,446],[445],[64,21,416],[43,110,283],[196,442,318],[],[],[],[],[],[],[325,463],[],[197,370,404,405,334,371],[36,50,223,360,363],[46,89,218,348,408],[1,47,228,389],[70,87,72],[144,222,330,232,261],[69,84,333,342],[24,37,56,98,172,258],[401,198,315,335],[336,398,199],[39,40,71,441],[177,377],[14,171,340,354],[79,234,235,341,428,454],[53,5,199],[220,343,271],[222,58,261,306,448],[286,288,297,437],[191,195,263,317],[221,310],[105,449,241,0,187],[160,176,195,373],[303,344,397,410,427,127],[11,216,4,234,454,455],[51,439],[263,343,160,317],[27,164,239],[],[93,123,227],[125,175,356,435],[],[],[139,157],[63,301],[203,240,255,344],[237,232,260,305,366],[61,182,243,244],[204,224,255,52,362],[],[],[23,191,337],[],[],[23,159,459],[401,335,362,12],[8,401,198,340],[347,86,188,366,375],[183,377,463,300],[332,376],[105,124,160,373],[308,338,372,118,412],[92],[382],[383],[383],[378,384],[90],[90,380],[378,381],[379,386],[379,385],[388,397,409,456],[54,367,399],[79,48,66,98,212],[],[393],[393],[395],[395],[393],[171,335,369,397,410,456],[21,109,398,416],[22,102,399],[],[236,2,45,409,447],[72,73,419],[],[],[401,152,362],[112,116,117,12],[119,120,4,410],[311,307,346,369,409],[106,233,306,188,346],[38,62,420],[421,452,422],[163,187,213],[14,37,172,258,340,413],[5,35,414],[54,143],[],[175,365,402,436],[278,434],[156,443,462],[100,437,450],[438,287],[42,131,221,304],[154,247,423],[],[32,125,215],[438,442],[11,96,7,456],[38,67,55],[3,93,271,473],[431,433,463],[280,281],[357],[],[],[],[],[440],[467],[],[],[436],[],[],[142],[],[314],[185,14,60,88,86,455],[],[273,274,275],[57,202],[],[87,272,424],[202,291],[76,394],[3,452,271],[243,245,429],[398,425,312],[],[140],[155,460],[461],[],[],[],[],[],[],[],[],[63,293],[31,293],[],[],[74,310],[]],"d":[[208,408,346,229,260],[329],[329,1,253,400],[329,1,2,235,428,454],[250,349,94,406],[374,84,80,256,340,413],[190],[211,111,181,426],[249,371,47,95],[296,126,1,181],[332,84,69,181],[189,426,308,349],[326,405,197,370],[206,309,49,118],[374,338,412,446],[206,95,258,269,270],[249,250],[207,251,222,219,233],[249,254,78,231],[208,408,233,17,182],[206,309,44,95],[206,309,20,171,303,315,397],[207,44,212,192,398],[189,407,369,7,366],[374,308,69,95,228,333],[374,308,24,88,172],[374,308,24,25,179],[295,151,234,14,238,352],[374,333,37,93,61,160],[374,69,24,186,268],[374,84,80,5,64],[207,251,222,17,108,470],[332,84,10,73,424],[208,252],[313,95,24,186,297],[208,46,306,37,307,413],[249,327],[374,333,16,412],[295,126,427,216,409],[249,334,335,336],[295,331,144,146,336],[207,77,66,109,108,164,191],[208,83,75,87,67,262,421],[206,49,60,316,53,265],[207,210],[208,46,89,400],[208,328],[295,329],[207,44,77,389],[206,209],[327],[327,223,224,227,61,244,350],[327,50,193,253,363],[250,349,4,11,240,340],[250,349,4,53,201,388,414],[207,44,58,203,427],[206,49,184,333],[189,426,96,449,23,38,243],[207,44,251,342],[207,44,48,98,231,258],[206,49,184,446],[327,50,52,194,362],[206,49,56,88,409],[328,408,188,359,17,469],[208,46,45,315],[295,47,151,253],[207,77,111,389],[189,426,11,240,307,427],[296,126,9,115,35],[374,332],[208,83,330,75],[208,83,330,70,199,336],[295,47,65,330,401],[374,84,80,10,24,401],[295,47,65,72,59,473],[208,83,47],[207,44,212,192,22,110,225,453],[207,210],[249,254,36],[329,228,16,339,389],[374,84,69,118,251],[207,44,48,59,163],[206,49,56,62,35,271],[208,211],[332],[208,46,45,64,107,245],[206,446,94,372],[208,83,75,330,451],[206,446,49,50,170],[328],[208,111,381,378,382,383],[207,77,66,109,102],[374,372,375,373,377],[374,333,37,80,354,428],[295,296],[206,313],[189,426,36],[295,296],[295,389,111,333],[295,389,98,13,56,112],[326,405,12,419,163,243],[206,49,60,316,43,100],[207,77,66,109,226,398],[374,338,14,201,55,241],[189,361,232,263,160,195],[328,408,188,346,375],[328,89,151,251,408],[207,251,222,65,219],[207,251,222,96,106,306],[207,77,66,162,397],[296,126,9,115,275,316],[208,211],[208,111,405],[208,111,112,60,198],[295,97],[296,126,9,2,185],[326,405],[326,405],[374,376],[208,406],[208,406],[208,83],[329,228,79],[295,228,79,65,235,354],[207,161,178,306,375],[207,161,162,109,355,424],[295,296],[208,348,128],[208,348,127],[295,331,144,145,147,148,149],[295,331,144,145,129],[374,69,354,123,132,421],[374,69,354,123,131],[328,408,233,272,267],[208,111,112,113,53],[209,184,185,265,138],[374,118,411,213,113],[249,363,362,182,150,227,243],[211,111,7,9,10,257],[328,408,188,105,358],[295,94,352,239,124,241,458],[374,333,172,173,174,186],[207,161,178,124,443],[374,412,413,414,38,173,174],[295,331],[295,331,144],[295,331,144],[295,331,144],[295,331,144],[295,331,144],[249,363,362,182,137],[295,296],[295,151,47,404],[295,151,152,8,171,222],[295,151,152,153,107,422],[207,161,169,264,124,312,459],[374,333,37,93,168,418],[328,89,106,358,241,274],[326,405,12,276,70,72],[190,6,311,13,216,369],[249,36,347,86,351,375],[207,210],[207,161,44],[207,161,169,259,411],[207,161,162,66,229,352],[207,161,169,163,262],[207,161,162,164,27],[207,161,162,164,166,165],[189,426,11,56,58,172],[207,161,118,170],[207,210],[207,170,338,396],[374,333,228,412],[374,333,172,174,234,257],[374,333,172,173],[249,334,315,416,355],[295,94,256,172,347],[295,94,256,176,138,337],[207,161,94,309],[295,94,178,9,194,212,232],[295,94,178,179,248],[206,209],[249,363,362,75,261],[374,84,80,73,373],[209],[209,184,446],[374,308,24,80],[207,161,178,37,346,411],[328,408,46,89,372],[],[189],[249,371,8,212,344,366],[207,44,212,178,229],[249,250],[249,193,36],[249,193,194,344,347],[249,193,194,195,263,317],[249,326],[249,197,111,334,371],[249,197,198,12,335,340],[249,197,198,199,276],[374,338,14,58,203,240],[374,338,14,201,245,449,452],[249,16,308,360],[249,363,223,251],[208,83,75,87,113],[],[],[],[206],[207],[208],[207,44,151,389],[374,118,411,258,259],[332,84,10,343,288],[374,69,242,424],[190,6,349],[190,6,216,237,260],[208,328],[208,218,126,228],[208,218,219,236,260,341],[208,218,219,220,345,421],[207,251,161,331,342],[249,327],[249,223,50,363],[207,44,212,192,76],[207,77,66,109,102],[249,223,224,52,354],[329],[207,161,77],[207,161,229,48,106],[295,97,77,95],[189,361,193,331],[328,408,46,89],[295,151,339,349],[206,339,1,218],[208,400,184,218,223],[189,361,83],[206,95,126,228],[295,94,352,188,256],[206,49,360],[374,342,261,45,204,346],[374,69,197,308],[249,363,362,52,455],[249,360,255,224,232,362],[249,16,203,204,455],[295,97,292],[207,161,229,230,0,422],[206,95,8,191,179,230],[],[249],[207,210],[208,211],[206,209],[249,250],[249,360,223,363],[296,94,84],[206,253,126,181],[206,95,333,412],[295,97,161,228],[190,6,69,361],[374,342,16,331],[295,97,259,8,169],[189,361,232,78,344,351],[207,161,169,8,20],[209,184,185,2,14,60],[207,161,162,152,212],[206,253,257,9,255],[211,111,7,86,198],[206,95,258,65,66],[295,97,231,78],[206,49,60,235,341,428,454],[208,400,236,233,451],[249,363,204,96,448],[206,49,240,11,203,448],[190,6,311,448],[326,405,12,198],[206,95,258,269,21],[295,97,259,262,279,417],[295,97,259,262,278],[295,97,231,270,430],[295,97,231,270,430,280],[295,228,79,123,272],[207,77,66,109,264,316],[189,361,232,263,18,244],[209,184,185,265,173,174,271],[206,253,257,267,343],[190,6,216,217,159,176,420],[332,84,10,343,5],[249,360,255,244,61,64],[189,407,369,23,38,67,274],[211,111,7,268,217,452],[295,97,246],[207,251,222,107,108,469,470],[208,252,33],[],[295],[313,95,24,186,0,343],[296,94,256,239,168,266],[207,44,212,192,76],[374,372,375,373,105],[208,218,219,220,17,359],[249,363,204,273,5,105],[206,348,309],[295,228,79,123,421],[249,36,193,361],[208,46,342,408],[189,407,50,170],[374,376],[206,313],[295,151,234,345,187,266,473],[190,6,407],[190,6,311,456],[206],[295,389,98,99,445],[207,170,46,334],[206,49,60,98,238],[249,254,78,344,351],[249,254,78,317],[327,50,52,227],[250,349,4],[206,49,240,274],[207,44],[295,126],[209,184,185,258],[209,184,185,324,55],[249],[249],[208],[295],[208,83,181,197,331],[295,296],[374],[374,332],[249,326],[249,334,370,396],[249,334,335,152,171],[374,69,242,237,366],[374,376],[206,313],[374,338,371,412],[206,339,1,218],[374,332],[332,84,10,341,351],[249,36,348,360],[295,151,234,4,235,236],[328,408,89,407],[249,36,254,372],[206,328],[249,250],[249,363,52,224,255],[249,254,89,193],[295,94,118,251],[374,69,80,73,186],[374,69,338],[374,69,242,112,236],[374,69,242,355],[329,1,2,3,431,134],[328,89,106,232,233],[328,408,188,45,106,261],[249,327],[189,190],[249,363,370,404],[249,327],[208,400,236,272,87],[249,334,315,416,25,87],[189,361,6,372],[189,6,311,275,59,388],[295,94,256,176,268,273],[189,407,6,396],[249,326],[249,326],[374,376],[374,372,375,80,347],[],[374,372,223,309],[374],[374,372,375,373,337],[208,111,381,384],[295,386,385],[295,386,385,379,383],[208,111,384],[208,111,381,378],[295,386,385,379,380],[208,111,381],[295,386,47],[295,385],[207,210],[207,387],[295,329],[206,49,56,99,53],[207,44,212,192],[296,126,9,115],[207,44,212,192,391,392,395],[207,44,212,192,453],[207,44,212,192,394,393],[295,296],[295,396,348,387],[295,396,397,335,456],[295,396,397,398,21,388],[208,211],[249,404,334,370,371],[249,334,315,416,3],[190,6,311,159,23,312],[249,326],[326],[208,211],[189,190],[328],[208,400,387,407],[208,406,348,396],[374,118,77,84],[374,376],[374,412,184,253],[374,412,413,24,37],[295,97],[249,334,315,260,397],[206,309,13,48,259,303],[329,228,79,12],[326,405,12,401],[208,400,409,237,305],[208,406,410,75],[208,406,410,238,303],[208,406,410,422,27,230],[374,69,242,307,451],[249,36,305,194,456],[189,190],[206,348,16,126],[332,84,218,339],[206,446,88,86,455],[295,97,231,270,280],[329,1,2,3,429],[190,6,216,217],[206,446,88,429,0,3],[206,309,13,417,35,67],[374,69,242,355,21,70],[249,334,315,416,265,440],[326,405,12,419,168,343],[208,400,409,420,62,425],[249,363,52,350,160],[249,334,315,416,436],[249,334,171,336,153,192],[249,36,305,425,18,99,317],[207,161,178,124,418],[374,69,354,123,93],[295,389,98,99,199,314],[206,313],[208,400],[249,16,223,342],[208,46,306,96,346],[206,253,257,267,25,419],[295,47,1,46],[249,349,454,4,235,410],[207,44,212,192,22,76,136,143],[249,349,1,339],[249,349,50,446],[189,426,387,396],[206,95,258,269,277,154],[295,94,352,239,140],[189,407,369,20,305],[206,97,231,270,213,459],[206,49,60,316,43,460],[329,228,79,418,72],[206,446,86,429,213,324,373],[374,69,24,186,29],[207,44,48,59,81],[206,49,56,62,82],[326,405,12,419,437],[327,223,224,227,51],[207,251,222,178],[207,251,222,106,219],[374,333,172,173,141],[296,94,256,239,298,187],[332,84,10,257,428],[]]};
+  const EVO_NAME_TO_IDX = Object.fromEntries(EVO_GRAPH_DATA.n.map((nm, i) => [nm.toLowerCase(), i]));
+
+  // Tracked key items & Training Sets in 0000.bin (0x6e300)
+  const TRAINING_SET_IDS = {
+    Sauna:        [29001, 29009, 29015],
+    Boombox:      [29002, 29010, 29016],
+    'Punching Bag': [29003, 29004, 29017],
+    Club:         [29005, 29011, 29018],
+    Classroom:    [29006, 29012, 29019],
+    Tearoom:      [29007, 29013, 29020],
+    Treadmill:    [29008, 29014, 29021]
+  };
+  const KEY_ITEM_WATCH = [
+    { match: /Boombox A/i,      ids: [29002, 29010], label: 'Training Set: Boombox A/B', recover: 'Forje na Forja do Zudomon (Central Town) ou baú em Steel Maze (M14).' },
+    { match: /Punching Bag A/i, ids: [29003, 29004], label: 'Training Set: Punching Bag A/B', recover: 'Forje no Zudomon (Central Town) ou baú em Steel Maze (M14).' },
+    { match: /Classroom A/i,    ids: [29006, 29012], label: 'Training Set: Classroom A/B', recover: 'Baú em Abyss Surface (M17) ou forje no Zudomon (Central Town).' },
+    { match: /Rusty Iron Texture/i, ids: [312], questDoneId: 38, label: 'Rusty Iron Texture', recover: 'Drop/baú em Steel Maze (M14) ou Wendigomon nos esgotos (M13).' },
+    { match: /Omni Blade/i,     ids: [916], minMission: 35, critical: true, label: 'Omni Blade', recover: 'Vença Imperialdramon: Paladin Mode no Paradise Colosseum ("The Greatest OMNI Carnival", M34)!' }
+  ];
+
+  const getInvQty = ids => {
+    if (!LIVE_SAVE || !LIVE_SAVE.inventory) return 0;
+    return ids.reduce((sum, id) => sum + (LIVE_SAVE.inventory[id] || 0), 0);
+  };
+
+  // Official shortest evolution/de-evolution path BFS (up to maxHops steps) between any 2 of the 475 Digimons
+  const findShortestEvoPath = (fromName, toName, maxHops = 4) => {
+    const s = EVO_NAME_TO_IDX[(fromName || '').toLowerCase()];
+    const t = EVO_NAME_TO_IDX[(toName || '').toLowerCase()];
+    if (s === undefined || t === undefined) return null;
+    if (s === t) return [];
+    const vis = new Set([s]);
+    const q = [[s, []]];
+    while (q.length) {
+      const [u, path] = q.shift();
+      if (path.length >= maxHops) continue;
+      for (const v of (EVO_GRAPH_DATA.e[u] || [])) {
+        if (!vis.has(v)) {
+          const np = [...path, { op: '→', name: EVO_GRAPH_DATA.n[v] }];
+          if (v === t) return np;
+          vis.add(v); q.push([v, np]);
+        }
+      }
+      for (const v of (EVO_GRAPH_DATA.d[u] || [])) {
+        if (!vis.has(v)) {
+          const np = [...path, { op: '⤵', name: EVO_GRAPH_DATA.n[v] }];
+          if (v === t) return np;
+          vis.add(v); q.push([v, np]);
+        }
+      }
+    }
+    return null;
+  };
+
+  const formatEvoSteps = (startName, steps) => {
+    if (!steps || !steps.length) return `<b>${esc(startName)}</b> ✓`;
+    return `<b>${esc(startName)}</b> ` + steps.map(st =>
+      `<span style="color:${st.op === '⤵' ? 'var(--cyan)' : 'var(--gold)'};font-weight:700">${st.op}</span> ${esc(st.name)}`
+    ).join(' ');
+  };
+
+  // Directed Dijkstra on the official 203-skill graph starting from YOUR CURRENT BOUGHT NODES!
+  const dijkstraToSkill = (targetId, boughtSet) => {
+    if (!ALL_NODES[targetId]) return null;
+    if (boughtSet.has(targetId)) return { cost: 0, path: [] };
+    const tr = ALL_NODES[targetId].tree;
+    const dist = { CENTER: 0 };
+    const prev = {};
+    const visited = new Set();
+    const nodes = ['CENTER', ...TREES[tr].map(n => n.id)];
+    // Every already-bought node in this tree has 0 cost from CENTER
+    TREES[tr].forEach(n => { if (boughtSet.has(n.id)) dist[n.id] = 0; });
+
+    while (true) {
+      let u = null, best = Infinity;
+      for (const id of nodes) {
+        if (!visited.has(id) && (dist[id] ?? Infinity) < best) { best = dist[id]; u = id; }
+      }
+      if (!u || best === Infinity) break;
+      if (u === targetId) break;
+      visited.add(u);
+      for (const v of (CHILDREN[tr][u] || [])) {
+        const w = boughtSet.has(v) ? 0 : (ALL_NODES[v]?.cost || 0);
+        if (best + w < (dist[v] ?? Infinity)) {
+          dist[v] = best + w;
+          prev[v] = u;
+        }
+      }
+    }
+    if (dist[targetId] === undefined) return null;
+    const path = [];
+    let cur = targetId;
+    while (cur && cur !== 'CENTER' && !boughtSet.has(cur)) {
+      path.unshift(cur);
+      cur = prev[cur];
+    }
+    return { cost: dist[targetId], path };
+  };
+
+  // Compute full Adaptive GPS state from LIVE_SAVE (AP/Skills + Evolutions/Shortcuts + Personality Drift + Inventory + Missed Sides)
+  const computeLiveGps = () => {
+    const curM = LIVE_SAVE ? LIVE_SAVE.currentMission : 15;
+    const roster = ((LIVE_SAVE && LIVE_SAVE.digimons) ? LIVE_SAVE.digimons : []).filter(d => !isDlcBondDigi(d));
+    const boughtSet = new Set(Object.keys(ALL_NODES).filter(id => isOn('n:' + id)));
+    const bal = getCurrentBalance();
+    const spentAP = [...boughtSet].reduce((a, id) => a + (ALL_NODES[id]?.cost || 0), 0);
+    const cumulAp = LIVE_SAVE?.cumulAp || spentAP;
+
+    // 1. AP / SKILL DRIFT & RECALCULATED RANK ETA
+    const plannedUpToCur = new Set(USER_SCREENSHOT_PRESET);
+    for (let n = 13; n <= curM; n++) {
+      (AP_SPEND_PLAN[n]?.skills || []).forEach(id => plannedUpToCur.add(id));
+    }
+    const allPlanned = new Set(USER_SCREENSHOT_PRESET);
+    for (let n = 13; n <= 42; n++) (AP_SPEND_PLAN[n]?.skills || []).forEach(id => allPlanned.add(id));
+    const offPlanBought = [...boughtSet].filter(id => !allPlanned.has(id)).map(id => ALL_NODES[id]).filter(Boolean);
+    const offPlanCost = offPlanBought.reduce((a, n) => a + n.cost, 0);
+
+    // Live shortest-path cost from CURRENT bought nodes to key milestones
+    const keyGoals = [
+      { label: 'Wisdom -80% (Teto)', ids: ['s160','s162','s177','s194'] },
+      { label: 'Philanthropy -80%',  ids: ['s56','s65','s82','s93'] },
+      { label: 'Valor -60%',         ids: ['s10','s18','s34'] },
+      { label: 'Cross Art: High Field', ids: ['s213'] },
+      { label: 'Astute Perfection',  ids: ['s180'] }
+    ].map(g => {
+      const tmp = new Set(boughtSet);
+      let remCost = 0;
+      const nextStepIds = [];
+      g.ids.forEach(tid => {
+        const res = dijkstraToSkill(tid, tmp);
+        if (res && res.cost > 0) {
+          remCost += res.cost;
+          res.path.forEach(pid => { tmp.add(pid); nextStepIds.push(pid); });
+        }
+      });
+      return { label: g.label, remCost, done: remCost === 0, nextId: nextStepIds[0] || null };
+    });
+
+    // Recalculate real Mission ETA for Rank 5 (960), Rank 7 (2710), Rank 8 (3960) using ONLY uncompleted future AP!
+    let simTotal = cumulAp + bal;
+    const rankEta = { 5: simTotal >= 960 ? 'Já alcançável agora!' : null, 7: simTotal >= 2710 ? 'Já alcançável agora!' : null, 8: simTotal >= 3960 ? 'Já alcançável agora!' : null };
+    MISSIONS.filter(m => m.n && m.n >= curM).forEach(m => {
+      if (!isOn('m:' + m.n)) simTotal += (m.mainAp || 0);
+      (m.s || []).forEach(q => { if (!q[4] && !isOn('q:' + q[0])) simTotal += (q[1] || 0); });
+      if (!rankEta[5] && simTotal >= 960) rankEta[5] = `M${m.n}`;
+      if (!rankEta[7] && simTotal >= 2710) rankEta[7] = `M${m.n}`;
+      if (!rankEta[8] && simTotal >= 3960) rankEta[8] = `M${m.n}`;
+    });
+
+    // 2. MISSED PAST SIDE QUESTS (m.n < curM and not completed!)
+    const missedSides = [];
+    MISSIONS.filter(m => m.n && !m.preM13 && m.n < curM).forEach(m => {
+      (m.s || []).forEach(q => {
+        if (!q[4] && !isOn('q:' + q[0])) missedSides.push({ m: m.n, name: q[0], ap: q[1] || 0, where: q[2] });
+      });
+    });
+
+    // 3. LIVE 475-DIGIMON EVOLUTION GPS (Shortcuts & Recovery Paths from YOUR actual roster!)
+    const evoLines = [
+      { key: 'mastA',   label: 'Mastemon A (Angewomon)',   targets: ['Angewomon', 'Mastemon'], expected: ['Gatomon','Angewomon','Mastemon'], stageTarget: 'Angewomon', minM: 13 },
+      { key: 'mastB',   label: 'Mastemon/Lilith (LadyDev)', targets: ['LadyDevimon', 'Mastemon', 'Lilithmon'], expected: ['DemiDevimon','Impmon','Devimon','LadyDevimon','Mastemon','Lilithmon'], stageTarget: 'LadyDevimon', minM: 13 },
+      { key: 'venus',   label: 'Venusmon (Taomon)',        targets: ['Taomon', 'Venusmon'], expected: ['Renamon','Kyubimon','Taomon','Venusmon'], stageTarget: 'Taomon', minM: 13 },
+      { key: 'exvee',   label: 'Paladin A (ExVeemon)',     targets: ['Veemon', 'ExVeemon', 'Paildramon', 'Imperialdramon: Paladin Mode'], expected: ['Veemon','ExVeemon','Paildramon','Imperialdramon: Paladin Mode'], stageTarget: 'Veemon', minM: 14 },
+      { key: 'sting',   label: 'Paladin B (Stingmon)',     targets: ['Wormmon', 'Stingmon', 'Paildramon', 'Imperialdramon: Paladin Mode'], expected: ['Wormmon','Stingmon','Paildramon','Imperialdramon: Paladin Mode'], stageTarget: 'Wormmon', minM: 15 },
+      { key: 'lotos',   label: 'Lotosmon (Pumpkinmon)',    targets: ['Palmon', 'Togemon', 'Pumpkinmon', 'Lotosmon'], expected: ['Palmon','Togemon','Pumpkinmon','Lotosmon'], stageTarget: 'Palmon', minM: 15 }
+    ];
+
+    const evoAlerts = [];
+    const evoShortcuts = [];
+    const reservedSlots = new Set();
+    evoLines.forEach(line => {
+      const expSet = new Set(line.expected.map(x => x.toLowerCase()));
+      const ownedDirect = roster.find(d => expSet.has(d.name.toLowerCase()) && !reservedSlots.has(`${d.location}:${d.slot}`));
+      if (ownedDirect) {
+        reservedSlots.add(`${ownedDirect.location}:${ownedDirect.slot}`);
+        return;
+      }
+      // Missing direct line Digimon! Search ALL unreserved owned Digimons for a live <= 3-hop BFS shortcut/recovery!
+      // Score ties: prefer fewer hops, fewer de-evolutions, and Box/Farm over active Party!
+      let best = null;
+      const pathScore = (d, p) => p.length * 100 + p.filter(s => s.op === '⤵').length * 15 + (d.location === 'party' ? 10 : 0);
+      roster.forEach(d => {
+        const sk = `${d.location}:${d.slot}`;
+        if (reservedSlots.has(sk)) return;
+        const path = findShortestEvoPath(d.name, line.stageTarget, 3);
+        if (path && path.length > 0 && (!best || pathScore(d, path) < best.sc)) {
+          best = { d, sk, path, sc: pathScore(d, path) };
+        }
+      });
+      if (best) {
+        reservedSlots.add(best.sk);
+        evoShortcuts.push({
+          line: line.label,
+          target: line.stageTarget,
+          digi: best.d,
+          path: best.path,
+          hops: best.path.length
+        });
+      } else if (curM >= line.minM + 3) {
+        evoAlerts.push({ line: line.label, msg: `Ainda sem Digimon desta linha no save — busque ${line.stageTarget} ou escaneie na área indicada.` });
+      }
+    });
+
+    // Check for accidental off-branch evolutions (e.g., Lillymon instead of Pumpkinmon!)
+    const lilly = roster.find(d => d.name.toLowerCase() === 'lillymon' || d.name.toLowerCase() === 'lilymon');
+    if (lilly) {
+      const recPath = findShortestEvoPath('Lillymon', 'Pumpkinmon', 3) || [{ op: '⤵', name: 'Togemon' }, { op: '→', name: 'Pumpkinmon' }];
+      evoAlerts.unshift({
+        line: 'Desvio detectado: Lillymon!',
+        msg: `Em Time Stranger, Lillymon NÃO evolui p/ Lotosmon! Rota de recuperação: ${formatEvoSteps(lilly.name, recPath)}`,
+        isHtml: true
+      });
+    }
+
+    // 4. PERSONALITY DRIFT DETECTOR
+    const persDrifts = roster.filter(d => {
+      const rp = getRecommendedPersForDigi(d.name);
+      return rp && d.persName !== rp;
+    }).map(d => ({ d, target: getRecommendedPersForDigi(d.name) }));
+
+    // 5. LIVE INVENTORY AUDIT (Sold / Missing Key Items & Training Sets!)
+    const invAlerts = [];
+    if (LIVE_SAVE && LIVE_SAVE.inventory) {
+      if (curM >= 35 && getInvQty([916]) === 0 && !roster.some(d => /Paladin Mode/i.test(d.name))) {
+        invAlerts.push({ critical: true, name: 'Omni Blade ausente!', msg: 'Você precisa dela p/ Imperialdramon: Paladin Mode (Rank 8). Vença o OMNI Carnival no Paradise Colosseum (M34)!' });
+      }
+      // Check Training Sets needed by current personality drifts!
+      const neededSets = new Set();
+      persDrifts.forEach(({ d, target }) => {
+        const rx = getCrossPrescription(d.persX ?? 16, d.persY ?? 48, d.persName, target);
+        if (rx && !rx.same) {
+          Object.keys(TRAINING_SET_IDS).forEach(sName => {
+            if (rx.farm.includes(sName)) neededSets.add(sName);
+          });
+        }
+      });
+      neededSets.forEach(sName => {
+        const qty = getInvQty(TRAINING_SET_IDS[sName].slice(0, 2)); // A or B (directional!)
+        if (qty === 0) {
+          invAlerts.push({ critical: false, name: `Training Set (${sName} A/B) ausente!`, msg: `Você não tem ${sName} A/B na mochila (vendeu ou não pegou ainda). Forje no Zudomon (Central Town) ou use respostas da Digiline como rota alternativa!` });
+        }
+      });
+    }
+
+    const totalAlerts = offPlanBought.length + missedSides.length + evoAlerts.length + invAlerts.length;
+    return { curM, offPlanBought, offPlanCost, keyGoals, rankEta, missedSides, evoShortcuts, evoAlerts, persDrifts, invAlerts, totalAlerts };
+  };
+
+  const renderLiveGpsPanel = () => {
+    const el = $('liveGpsPanel');
+    if (!el) return;
+    if (!LIVE_SAVE) { el.innerHTML = ''; return; }
+    const gps = computeLiveGps();
+    const hasUrgent = gps.evoAlerts.length > 0 || gps.invAlerts.length > 0 || gps.missedSides.length > 0 || gps.offPlanBought.length > 0;
+    const summaryBadges = [];
+    if (gps.offPlanBought.length) summaryBadges.push(`<span class="badge gold-tag">⚡ ${gps.offPlanBought.length} skill fora do plano</span>`);
+    if (gps.missedSides.length) summaryBadges.push(`<span class="badge Valor">⚠ ${gps.missedSides.length} side(s) atrasada(s)</span>`);
+    if (gps.evoShortcuts.length) summaryBadges.push(`<span class="badge cyan-tag">✦ ${gps.evoShortcuts.length} atalho(s) de evolução no Save!</span>`);
+    if (gps.invAlerts.length) summaryBadges.push(`<span class="badge gold-tag">🎒 ${gps.invAlerts.length} alerta(s) de inventário</span>`);
+    if (gps.persDrifts.length) summaryBadges.push(`<span class="badge Wisdom">🎭 ${gps.persDrifts.length} personalidade(s) p/ ajustar</span>`);
+    if (!summaryBadges.length) summaryBadges.push('<span class="badge ok-tag">✓ 100% na Rota Ideal!</span>');
+
+    el.innerHTML = `<details class="gps-details${hasUrgent ? ' has-alerts' : ''}"${hasUrgent ? ' open' : ''}>
+      <summary>
+        <span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span>🧭 GPS Tático ao Vivo (Recálculo Dinâmico do seu 0000.bin · M${gps.curM})</span>
+          ${summaryBadges.join('')}
+        </span>
+        <span class="font-mono" style="font-size:11px;color:var(--cyan)">Expandir / Recolher GPS ▾</span>
+      </summary>
+      <div class="gps-body">
+        <div class="gps-card${gps.offPlanBought.length || gps.missedSides.length ? ' warn' : ' ok'}">
+          <div class="gps-card-head">
+            <span>⚡ GPS de AP &amp; Recálculo de Ranks (Dijkstra ao Vivo)</span>
+            <span class="font-mono" style="font-size:10.5px;color:var(--gold)">R5: ${gps.rankEta[5] || '—'} · R7: ${gps.rankEta[7] || '—'}</span>
+          </div>
+          <div class="gps-list">
+            ${gps.offPlanBought.length ? `<div class="gps-row alert"><span><b>Desvio detectado:</b> ${gps.offPlanBought.length} skill(s) fora do plano (-${gps.offPlanCost} AP): ${esc(gps.offPlanBought.map(n => n.name).slice(0,2).join(', '))}. Custos abaixo já foram recalculados!</span></div>` : ''}
+            ${gps.keyGoals.map(g => `<div class="gps-row">
+              <span><b>${esc(g.label)}</b></span>
+              ${g.done
+                ? '<span class="badge ok-tag" style="font-size:9px">✓ Concluído!</span>'
+                : `<button type="button" class="cruz-mini-btn" onclick="openSkillInTree('${g.nextId}')">Faltam ${g.remCost} AP →</button>`}
+            </div>`).join('')}
+          </div>
+        </div>
+
+        <div class="gps-card${gps.evoAlerts.length ? ' warn' : ' ok'}">
+          <div class="gps-card-head">
+            <span>🧬 GPS de Evoluções &amp; Atalhos (Grafo 475 Digimons)</span>
+            <span class="font-mono" style="font-size:10.5px;color:var(--cyan)">DLC Bond filtrado ✓</span>
+          </div>
+          <div class="gps-list">
+            ${gps.evoAlerts.map(a => `<div class="gps-row alert"><span><b>⚠ ${esc(a.line)}:</b> ${a.isHtml ? a.msg : esc(a.msg)}</span></div>`).join('')}
+            ${gps.evoShortcuts.map(sc => `<div class="gps-row shortcut">
+              <span><b style="color:var(--cyan)">✦ Atalho p/ ${esc(sc.line)}:</b> ${formatEvoSteps(sc.digi.name, sc.path)} <small style="color:var(--ink-muted)">(${sc.digi.location === 'box' ? 'na Box' : (sc.digi.location === 'farm' ? 'no Farm' : 'no Time')} · ${sc.hops} passo${sc.hops > 1 ? 's' : ''}!)</small></span>
+            </div>`).join('')}
+            ${!gps.evoAlerts.length && !gps.evoShortcuts.length ? '<div class="gps-row"><span>✓ Todas as linhas ativas do seu time estão no caminho certo!</span></div>' : ''}
+          </div>
+        </div>
+
+        <div class="gps-card${gps.persDrifts.length ? ' warn' : ' ok'}">
+          <div class="gps-card-head">
+            <span>🎭 Radar de Personalidade (Ao Vivo)</span>
+            <span class="font-mono" style="font-size:10.5px;color:var(--ink-sub)">${gps.persDrifts.length} p/ ajustar</span>
+          </div>
+          <div class="gps-list">
+            ${gps.persDrifts.length ? gps.persDrifts.slice(0, 4).map(({ d, target }) => `<div class="gps-row alert">
+              <span><b>${esc(d.name)}</b>: ${esc(d.persName)} → <b style="color:var(--gold)">${esc(target)}</b></span>
+              <button type="button" class="cruz-mini-btn" onclick="openPersonalityCross('${esc(d.name)}','${esc(target)}')">🧭 Corrigir</button>
+            </div>`).join('') : '<div class="gps-row"><span>✓ Todos os Digimons do plano Endgame estão na personalidade ideal!</span></div>'}
+          </div>
+        </div>
+
+        <div class="gps-card${gps.invAlerts.length || gps.missedSides.length ? ' warn' : ' ok'}">
+          <div class="gps-card-head">
+            <span>🎒 Inventário do Save &amp; Sides Atrasadas</span>
+            <span class="font-mono" style="font-size:10.5px;color:var(--ink-sub)">${Object.keys(LIVE_SAVE.inventory || {}).length} itens lidos</span>
+          </div>
+          <div class="gps-list">
+            ${gps.invAlerts.map(a => `<div class="gps-row alert"><span><b>⚠ ${esc(a.name)}</b> ${esc(a.msg)}</span></div>`).join('')}
+            ${gps.missedSides.map(ms => `<div class="gps-row alert">
+              <span><b>Side atrasada (M${ms.m}):</b> ${esc(ms.name)} (+${ms.ap} AP)</span>
+              <button type="button" class="cruz-mini-btn" onclick="jumpToMission(${ms.m})">M${ms.m} ↗</button>
+            </div>`).join('')}
+            ${!gps.invAlerts.length && !gps.missedSides.length ? `<div class="gps-row"><span>✓ Inventário em dia (${Object.keys(TRAINING_SET_IDS).filter(k => getInvQty(TRAINING_SET_IDS[k]) > 0).length}/7 Training Sets na mochila) e nenhuma side deixada pra trás!</span></div>` : ''}
+          </div>
+        </div>
+      </div>
+    </details>`;
+  };
+
+  // ================= LIVE BOSS TEAM BUILDER (Attribute Triangle + Element Weaknesses) =================
+  const getAttrMult = (atkAttr, defAttr) => {
+    if (atkAttr === 'Vaccine' && defAttr === 'Virus') return 2.0;
+    if (atkAttr === 'Virus' && defAttr === 'Data') return 2.0;
+    if (atkAttr === 'Data' && defAttr === 'Vaccine') return 2.0;
+    if (atkAttr === 'Virus' && defAttr === 'Vaccine') return 0.5;
+    if (atkAttr === 'Data' && defAttr === 'Virus') return 0.5;
+    if (atkAttr === 'Vaccine' && defAttr === 'Data') return 0.5;
+    return 1.0;
+  };
+
+  const isDlcBondDigi = d => /Bond of Bravery|Bond of Friendship/i.test(d?.name || '');
+
+  const recommendTeamForBoss = bossList => {
+    const roster = ((LIVE_SAVE && LIVE_SAVE.digimons) ? LIVE_SAVE.digimons : []).filter(d => !isDlcBondDigi(d));
+    if (!roster.length || !bossList || !bossList.length) return null;
+    const mainBoss = bossList[0];
+    const bossAttr = mainBoss[1] || 'Unknown';
+    const weakPtList = (mainBoss[2] || '').split(',').map(s => s.trim()).filter(Boolean);
+    const weakEnSet = new Set(weakPtList.map(w => ELEM_PT_TO_EN[w] || w));
+
+    const scored = roster.map(d => {
+      const m = OFFICIAL_SPECIES_META[d.name] || [DIGI_DB[d.name]?.attr || 'Free', []];
+      const attr = m[0] || 'Free';
+      const elems = m[1] || [];
+      const attrMult = getAttrMult(attr, bossAttr);
+      const hitElems = elems.filter(e => weakEnSet.has(e));
+      const elemMult = hitElems.length ? 1.5 : 1.0;
+      const totalMult = attrMult * elemMult;
+      const isHealer = d.persTree === 'Philanthropy' || /Gatomon|Angewomon|Venusmon|Renamon|Aegiomon/i.test(d.name);
+
+      let score = d.lv * 4 + d.hp * 0.032 + d.spStat * 0.025;
+      if (attrMult >= 2.0) score += 95;
+      else if (attrMult <= 0.5) score -= 85;
+      if (hitElems.length) score += 52;
+      if (isHealer && attrMult >= 1.0) score += 28;
+      if (d.location === 'party') score += 16;
+      if (d.location === 'guest') score += 10;
+
+      const tags = [];
+      if (totalMult >= 3.0) tags.push({ cls: 'ok-tag', txt: `${totalMult}× Fraqueza!` });
+      else if (attrMult >= 2.0) tags.push({ cls: 'ok-tag', txt: '2× Atributo' });
+      else if (hitElems.length) tags.push({ cls: 'cyan-tag', txt: `1.5× ${ELEM_EN_TO_PT[hitElems[0]] || hitElems[0]}` });
+      else if (attrMult <= 0.5) tags.push({ cls: 'Valor', txt: '0.5× Desvant.' });
+      if (isHealer) tags.push({ cls: 'Philanthropy', txt: 'Suporte' });
+
+      return { d, attr, attrMult, totalMult, hitElems, isHealer, score, tags };
+    }).sort((a, b) => b.score - a.score);
+
+    const starters = scored.slice(0, 3);
+    const reserves = scored.slice(3, 6);
+    const riskyInParty = scored.filter(x => x.d.location === 'party' && x.attrMult <= 0.5).map(x => x.d.name);
+    return { bossName: mainBoss[0].replace('_Boss', ''), bossAttr, starters, reserves, riskyInParty };
+  };
+
+  // ================= NEXT-STEP LIVE TACTICAL RIBBON =================
+  const renderNextStepRibbon = () => {
+    const el = $('nextStepRibbon');
+    if (!el) return;
+    // 1. Current Mission & Pending Sides
+    const curM = MISSIONS.find(m => m.n && !isOn('m:' + m.n)) || MISSIONS.filter(m => m.n).slice(-1)[0];
+    const pendSides = (curM?.s || []).filter(q => !q[4] && !isOn('q:' + q[0]));
+    const pendSideAp = pendSides.reduce((a, q) => a + (q[1] || 0), 0);
+
+    // 2. Next Recommended Skill in AP_SPEND_PLAN (first unbought with prerequisite met, or first unbought overall)
+    const bal = getCurrentBalance();
+    let nextSkill = null;
+    const planOrder = [];
+    for (let n = 13; n <= 42; n++) {
+      (AP_SPEND_PLAN[n]?.skills || []).forEach(id => { if (!planOrder.includes(id)) planOrder.push(id); });
+    }
+    const unboughtPlan = planOrder.filter(id => ALL_NODES[id] && !isOn('n:' + id));
+    nextSkill = unboughtPlan.find(id => isNodeAvailable(id)) || unboughtPlan[0] || null;
+    const nsNode = nextSkill ? ALL_NODES[nextSkill] : null;
+    const nsCanBuyNow = !!(nsNode && isNodeAvailable(nsNode.id) && bal >= nsNode.cost);
+
+    // 3. Next Agent Rank
+    const RANK_THRESHOLDS = [0, 10, 160, 460, 960, 1710, 2710, 3960, 5460, 8610];
+    const spentAP = Object.values(ALL_NODES).filter(n => isOn('n:' + n.id)).reduce((a, n) => a + n.cost, 0);
+    const curRank = LIVE_SAVE?.agentRank || Math.max(1, RANK_THRESHOLDS.filter(t => spentAP >= t).length);
+    const cumulAp = LIVE_SAVE?.cumulAp || spentAP;
+    const nextNeed = curRank < 10 ? RANK_THRESHOLDS[curRank] : 8610;
+    const apMissing = Math.max(0, nextNeed - cumulAp);
+    const rankPerk = curRank === 4 ? 'Libera Ultimates!' : (curRank === 6 ? 'Libera Megas!' : (curRank === 7 ? 'Libera Mega+!' : 'Novos bônus de Rank'));
+
+    // 4. Evolution Readiness Radar
+    const roster = (LIVE_SAVE && LIVE_SAVE.digimons) ? LIVE_SAVE.digimons : [];
+    const evoStates = roster.map(d => ({ d, st: checkDigimonEvoReady(d) })).filter(x => x.st);
+    const readyEvos = evoStates.filter(x => x.st.ready);
+    const swapNeeded = roster.filter(d => {
+      const rp = getRecommendedPersForDigi(d.name);
+      return rp && d.persName !== rp;
+    });
+
+    el.innerHTML = `
+      <button type="button" class="ns-card" onclick="jumpToMission(${curM?.n || 15})">
+        <div class="ns-kicker"><span>📍 Missão Atual</span><span class="badge cyan-tag" style="font-size:9px">M${curM?.n || 15}</span></div>
+        <div class="ns-main">${esc(curM?.t || 'Roadmap Concluído')}</div>
+        <div class="ns-sub">${pendSides.length ? `<b>${pendSides.length} side(s) pendente(s) (+${pendSideAp} AP):</b> ${esc(pendSides[0][0])}` : 'Todas as sides desta missão concluídas ✓ — avance na história!'}</div>
+      </button>
+
+      <button type="button" class="ns-card ns-gold" ${nsNode ? `onclick="openSkillInTree('${nsNode.id}')"` : `onclick="switchPage('trees')"`}>
+        <div class="ns-kicker"><span>⚡ Próxima Skill do Plano</span><span class="badge ${nsCanBuyNow ? 'ok-tag' : 'gold-tag'}" style="font-size:9px">${nsNode ? (nsCanBuyNow ? 'COMPRAR AGORA!' : `${nsNode.cost} AP`) : '100%'}</span></div>
+        <div class="ns-main">
+          ${nsNode ? `<img src="${SKILL_ICON_URL(nsNode.icon)}" alt="" style="width:22px;height:22px;object-fit:contain;background:#1A2A48;border-radius:5px;padding:2px;border:1px solid var(--gold)"><span>${esc(nsNode.name)}</span>` : '<span>Plano 100% Completo 🏆</span>'}
+        </div>
+        <div class="ns-sub">${nsNode ? `${nsNode.tree} · ${nsCanBuyNow ? `Você tem <b>${bal} AP</b> livres — clique p/ abrir na árvore!` : `Saldo: ${bal} AP (faltam ${Math.max(0, nsNode.cost - bal)} AP) · clique p/ ver na árvore`}` : 'Todas as skills planejadas foram compradas!'}</div>
+      </button>
+
+      <button type="button" class="ns-card ns-violet" onclick="switchPage('trees')">
+        <div class="ns-kicker"><span>👑 Próximo Marco de Rank</span><span class="badge Wisdom" style="font-size:9px">Rank ${curRank} → ${Math.min(10, curRank + 1)}</span></div>
+        <div class="ns-main">${curRank < 10 ? `Faltam ${apMissing} AP gastos` : 'Rank 10 Máximo 🏆'}</div>
+        <div class="ns-sub">${curRank < 10 ? `${rankPerk} (${cumulAp.toLocaleString('pt-BR')} / ${nextNeed.toLocaleString('pt-BR')} AP acumulados)` : '8.610 AP totais alcançados!'}</div>
+      </button>
+
+      <button type="button" class="ns-card ns-emerald" onclick="switchPage('team')">
+        <div class="ns-kicker"><span>🧬 Radar de Evolução &amp; Cruz</span><span class="badge ${readyEvos.length ? 'ok-tag' : 'cyan-tag'}" style="font-size:9px">${readyEvos.length ? `${readyEvos.length} PRONTO(S)!` : `${swapNeeded.length} p/ ajustar`}</span></div>
+        <div class="ns-main">${readyEvos.length ? `✦ ${esc(readyEvos[0].d.name)} → ${esc(readyEvos[0].st.target)}` : (swapNeeded.length ? `Ajustar ${esc(swapNeeded[0].name)} na Cruz` : 'Time alinhado p/ evoluções!')}</div>
+        <div class="ns-sub">${readyEvos.length ? `Pronto para evoluir agora! Clique p/ ver Plano &amp; Cruz 4×4.` : (swapNeeded.length ? `${esc(swapNeeded[0].persName)} → ${esc(getRecommendedPersForDigi(swapNeeded[0].name))} · clique p/ abrir a Cruz 4×4` : 'Ver Plano Individual, Roster Real & Cruz de Personalidade →')}</div>
+      </button>
+    `;
+  };
+
   let activeAct = 'all';
   let hideDone = false;
 
-  const renderMiniTeam = () => {
-    $('miniTeamGrid').innerHTML = TARGET_TEAM.map(name => {
-      const d = DIGI_DB[name];
-      return `<div class="mini-digi${d.core ? ' must' : ''}" onclick="openDigiLightbox('${esc(name)}')">
-        ${d.core ? `<span class="must-pill">${name === 'Lilithmon' ? 'TITULAR' : 'CORE'}</span>` : ''}
-        ${renderDigiPortrait(name)}
-        <div class="d-name">${esc(name.replace('Imperialdramon: ', 'Imp. '))}</div>
-        <div class="d-role">${esc(d.attr)}</div>
-      </div>`;
-    }).join('');
-  };
-
+  
   const findSaveMatches = names => {
     if (!LIVE_SAVE) return [];
     const set = new Set(names.map(x => x.toLowerCase()));
@@ -4654,24 +5780,68 @@
       </label>`;
     }).join('');
 
-    const renderBossesHtml = bs => `<div class="boss-list">${bs.map(b => `
-      <div class="boss-item">
-        ${renderDigiPortrait(b[0], 'sm')}
-        <strong>${esc(b[0].replace('_Boss', ''))}</strong>
-        <span class="badge ${b[1]}">${b[1]}</span>
-        ${b[2] ? b[2].split(',').map(el => `<span class="el ${el.trim()}">${el.trim()}</span>`).join('') : ''}
-        ${b[3] ? `<span style="font-size:12.5px;color:var(--ink-sub)">— ${esc(b[3])}</span>` : ''}
-      </div>
-    `).join('')}</div>`;
-
-    const renderItemsHtml = its => `<div class="key-items-list">${its.map(([itemName, loc, purpose]) => `
-      <div class="key-item-row">
-        <div style="flex:1;min-width:240px">
-          <b>✦ ${esc(itemName)}</b> — <span class="key-item-loc">📍 ${esc(loc)}</span>
-          <div style="color:var(--ink-sub);font-size:12px;margin-top:2px">${esc(purpose)}</div>
+    const renderBossesHtml = bs => {
+      const rec = recommendTeamForBoss(bs);
+      const teamHtml = rec ? `<div class="boss-team-rec">
+        <div class="boss-team-head">
+          <span>⚔️ Seu Melhor Time Agora vs. ${esc(rec.bossName)} (${esc(rec.bossAttr)})</span>
+          <span class="font-mono" style="font-size:10.5px;color:var(--ink-sub)">Triângulo + Fraquezas do seu Save</span>
         </div>
-      </div>
-    `).join('')}</div>`;
+        <div class="boss-picks-row">
+          ${rec.starters.map((p, idx) => `<div class="boss-pick-card${p.totalMult >= 2 ? ' best' : ''}">
+            ${renderDigiPortrait(p.d.name, 'sm')}
+            <div class="boss-pick-meta">
+              <b>${idx + 1}. ${esc(p.d.name)}</b>
+              <small>Lv ${p.d.lv} · ${esc(p.attr)} · ${p.d.location === 'farm' ? 'DigiFarm ★' : (p.d.location === 'party' ? 'Time' : (p.d.location === 'guest' ? 'Guest' : 'Box'))}</small>
+              <div style="display:flex;gap:3px;flex-wrap:wrap;margin-top:3px">
+                ${p.tags.slice(0, 2).map(t => `<span class="badge ${t.cls}" style="font-size:9px;padding:1px 5px">${esc(t.txt)}</span>`).join('')}
+              </div>
+            </div>
+          </div>`).join('')}
+        </div>
+        ${rec.reserves.length ? `<div class="boss-reserves-row">
+          <b>Reservas:</b>
+          ${rec.reserves.map(p => `<span class="boss-res-chip">${esc(p.d.name)} <small style="color:var(--ink-muted)">Lv ${p.d.lv}</small>${p.totalMult >= 2 ? ' <b style="color:var(--emerald)">2×+</b>' : ''}</span>`).join('')}
+        </div>` : ''}
+        ${rec.riskyInParty.length ? `<div class="boss-warn-strip">⚠ Atenção (0.5× desvantagem no seu Time Ativo): deixe <b>${esc(rec.riskyInParty.join(', '))}</b> na reserva nesta luta!</div>` : ''}
+      </div>` : '';
+      return `<div class="boss-list">${bs.map(b => `
+        <div class="boss-item">
+          ${renderDigiPortrait(b[0], 'sm')}
+          <strong>${esc(b[0].replace('_Boss', ''))}</strong>
+          <span class="badge ${b[1]}">${b[1]}</span>
+          ${b[2] ? b[2].split(',').map(el => `<span class="el ${el.trim()}">${el.trim()}</span>`).join('') : ''}
+          ${b[3] ? `<span style="font-size:12.5px;color:var(--ink-sub)">— ${esc(b[3])}</span>` : ''}
+        </div>
+      `).join('')}${teamHtml}</div>`;
+    };
+
+    const renderItemsHtml = its => `<div class="key-items-list">${its.map(([itemName, loc, purpose]) => {
+      let invBadge = '';
+      let recoverNote = '';
+      if (LIVE_SAVE && LIVE_SAVE.inventory) {
+        const w = KEY_ITEM_WATCH.find(x => x.match.test(itemName));
+        if (w) {
+          const qty = getInvQty(w.ids);
+          const qDone = w.questDoneId && (LIVE_SAVE.completedSideQuestIds || []).includes(w.questDoneId);
+          if (qDone) {
+            invBadge = '<span class="inv-pill have">✓ Entregue/Usado no Save</span>';
+          } else if (qty > 0) {
+            invBadge = `<span class="inv-pill have">✓ Na Mochila (×${qty})</span>`;
+          } else if (!w.minMission || LIVE_SAVE.currentMission >= w.minMission) {
+            invBadge = '<span class="inv-pill miss">⚠ Ausente na Mochila</span>';
+            recoverNote = `<div style="color:var(--gold);font-size:11.5px;margin-top:3px"><b>↻ Rota de Recuperação:</b> ${esc(w.recover)}</div>`;
+          }
+        }
+      }
+      return `<div class="key-item-row">
+        <div style="flex:1;min-width:240px">
+          <b>✦ ${esc(itemName)}</b>${invBadge} — <span class="key-item-loc">📍 ${esc(loc)}</span>
+          <div style="color:var(--ink-sub);font-size:12px;margin-top:2px">${esc(purpose)}</div>
+          ${recoverNote}
+        </div>
+      </div>`;
+    }).join('')}</div>`;
 
     const renderOdInlineHtml = ods => `<div class="od-inline-list">${ods.map(od => {
       const clearedOd = LIVE_SAVE && od.saveQuestId && (LIVE_SAVE.completedSideQuestIds || []).includes(od.saveQuestId);
@@ -4718,7 +5888,7 @@
           <div class="pers-focus-sub"><b>Como ajustar:</b> ${esc(trainingHint)}</div>
           <div class="pers-focus-sub"><b>Por quê:</b> ${esc(reason)}</div>
         </div>
-        <div>${statusPill}</div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">${statusPill}<button type="button" class="cruz-mini-btn" onclick="openPersonalityCross('${esc((other || matched)?.name || names[0])}','${esc(targetPers)}')">🧭 Ver na Cruz</button></div>
       </div>`;
     }).join('')}</div>`;
 
@@ -4739,11 +5909,11 @@
       const plan = m.apPlan || {};
       const planCost = sks.reduce((acc, nid) => acc + (ALL_NODES[nid]?.cost || 0), 0);
       const sqSum = (m.s || []).reduce((acc, q) => acc + (q[1] || 0), 0);
-      const phaseBadge = plan.confirmed
-        ? `<span class="badge ok-tag" style="margin-left:6px">✓ AP Real Confirmado (${planCost} AP)</span>`
-        : plan.phase === 'rush'
-          ? `<span class="badge gold-tag" style="margin-left:6px">⚡ Rush de Rank · Estimado (${planCost} AP${sqSum ? ` / Sides +${sqSum}` : ''})</span>`
-          : `<span class="badge cyan-tag" style="margin-left:6px">✦ Otimização Endgame · Estimado (${planCost} AP)</span>`;
+      const boughtInPlan = sks.filter(nid => isOn('n:' + nid)).length;
+      const remCostInPlan = sks.filter(nid => !isOn('n:' + nid)).reduce((a, nid) => a + (ALL_NODES[nid]?.cost || 0), 0);
+      const phaseBadge = boughtInPlan === sks.length
+        ? `<span class="badge ok-tag" style="margin-left:6px">✓ Todas as ${sks.length} skills compradas no Save!</span>`
+        : `<span class="badge ${plan.confirmed ? 'cyan-tag' : 'gold-tag'}" style="margin-left:6px">${boughtInPlan}/${sks.length} feitas · faltam ${remCostInPlan} AP reais</span>`;
       const noteHtml = plan.note
         ? `<div style="font-size:12px;color:var(--ink-sub);margin:-2px 0 8px;line-height:1.45">${esc(plan.note)}${!plan.confirmed ? ' <em style="color:var(--gold)">(Atualizaremos assim que você informar o AP ganho ao concluir esta missão!)</em>' : ''}</div>`
         : '';
@@ -4902,9 +6072,9 @@
             <input type="checkbox" data-k="${k}"${done ? ' checked' : ''}>
             <span class="m-num">M${m.n}</span>
             <h3>${esc(m.t)}</h3>
-            ${done ? '<span class="badge ok-tag">✓ Concluída</span>' : (isNext ? '<span class="badge cyan-tag">▸ Atual</span>' : '')}
+            ${done ? '<span class="badge ok-tag">✓ Concluída</span><span class="focus-expand-hint" style="display:none">[clique p/ expandir]</span>' : (isNext ? '<span class="badge cyan-tag">▸ Atual</span>' : '')}
           </div>
-          <span class="ap-badge${(sqSum || m.mainAp) ? '' : ' zero'}">${m.preM13 ? (sqSum ? 'Incluído nos 270 AP' : 'Prólogo ✓') : (m.mainAp && sqSum ? `+${m.mainAp} AP Missão · +${sqSum} AP Sides` : (m.mainAp ? `+${m.mainAp} AP (Missão)` : (sqSum ? '+' + sqSum + ' AP em Side Quests' : 'Sem Side Quest AP')))}</span>
+          <span class="ap-badge${(sqSum || m.mainAp) ? '' : ' zero'}">${m.preM13 ? (sqSum ? 'Incluído nos 430 AP' : 'Prólogo ✓') : (m.mainAp && sqSum ? `+${m.mainAp} AP Missão · +${sqSum} AP Sides` : (m.mainAp ? `+${m.mainAp} AP (Missão)` : (sqSum ? '+' + sqSum + ' AP em Side Quests' : 'Sem Side Quest AP')))}</span>
         </div>
 
         ${buildMissionTimelineHtml(m)}
@@ -4969,11 +6139,74 @@
     applyRoadmapFilters();
   };
 
+  const renderGlobalSearch = q => {
+    const dd = $('gsDropdown');
+    const clr = $('gsClear');
+    if (clr) clr.classList.toggle('show', !!q);
+    if (!dd) return;
+    if (!q || q.length < 2) {
+      dd.classList.remove('open');
+      dd.innerHTML = '';
+      return;
+    }
+    const hits = [];
+    // 1. Missions & Bosses & Side Quests
+    MISSIONS.forEach(m => {
+      if (!m.n) return;
+      if (`m${m.n} ${m.t} ${(m.a||[]).join(' ')}`.toLowerCase().includes(q)) {
+        hits.push({ kind: 'Missão', cls: 'cyan-tag', title: `M${m.n}: ${m.t}`, sub: (m.a || []).join(' → ') || 'História Principal', act: `jumpToMission(${m.n})` });
+      }
+      (m.b || []).forEach(b => {
+        if (`${b[0]} ${b[1]} ${b[2]}`.toLowerCase().includes(q)) {
+          hits.push({ kind: 'Chefe', cls: 'Valor', title: `⚔ ${b[0].replace('_Boss','')}`, sub: `M${m.n} · ${b[1]} · Fraqueza: ${b[2] || '—'}`, act: `jumpToMission(${m.n})` });
+        }
+      });
+      (m.s || []).forEach(sq => {
+        if (`${sq[0]} ${sq[2]}`.toLowerCase().includes(q)) {
+          hits.push({ kind: 'Side Quest', cls: 'gold-tag', title: `★ ${sq[0]} (+${sq[1]} AP)`, sub: `M${m.n} · ${sq[2]}`, act: `jumpToMission(${m.n})` });
+        }
+      });
+    });
+    // 2. Outer Dungeons
+    OUTER_DUNGEONS.forEach(od => {
+      if (`${od.name} ${od.location} ${od.rewardDigi} ${od.catLabel}`.toLowerCase().includes(q)) {
+        hits.push({ kind: 'Outer Dungeon', cls: 'Wisdom', title: `🌀 ${od.name}`, sub: `M${od.mission} · ${od.recLvLabel} · Prêmio: ${od.rewardDigi}`, act: `openOuterDungeon('${od.id}')` });
+      }
+    });
+    // 3. Official Agent Skills (203)
+    Object.values(ALL_NODES).forEach(nd => {
+      if (`${nd.name} ${nd.desc} ${nd.tree}`.toLowerCase().includes(q)) {
+        hits.push({ kind: nd.tree, cls: nd.tree, title: `⬡ ${nd.name} (${nd.cost} AP)`, sub: nd.desc.slice(0, 72) + (nd.desc.length > 72 ? '…' : ''), act: `openSkillInTree('${nd.id}')` });
+      }
+    });
+    // 4. Roster & Endgame Digimons
+    const seenD = new Set();
+    [...(LIVE_SAVE?.digimons || []).map(d => ({ name: d.name, sub: `No seu Save · Lv ${d.lv} · ${d.persName}`, isSave: true })),
+     ...TARGET_TEAM.map(nm => ({ name: nm, sub: `Time Endgame · ${DIGI_DB[nm]?.attr || ''}`, isSave: false }))
+    ].forEach(d => {
+      if (seenD.has(d.name.toLowerCase())) return;
+      if (d.name.toLowerCase().includes(q)) {
+        seenD.add(d.name.toLowerCase());
+        hits.push({ kind: d.isSave ? 'Meu Save' : 'Endgame', cls: 'ok-tag', title: `🧬 ${d.name}`, sub: d.sub, act: d.isSave ? `openPersonalityCross('${esc(d.name)}')` : `openDigiLightbox('${esc(d.name)}')` });
+      }
+    });
+
+    const top = hits.slice(0, 12);
+    dd.innerHTML = top.length
+      ? top.map(h => `<button type="button" class="gs-item" onclick="${h.act};document.getElementById('gsDropdown').classList.remove('open')">
+          <span style="min-width:0;flex:1"><span class="gs-item-title">${esc(h.title)}</span><span class="gs-item-sub">${esc(h.sub)}</span></span>
+          <span class="badge ${h.cls}" style="font-size:9px">${esc(h.kind)}</span>
+        </button>`).join('')
+      : '<div class="gs-empty">Nenhum resultado em Missões, Chefes, Outer Dungeons, Skills ou Digimons.</div>';
+    dd.classList.add('open');
+  };
+
   const applyRoadmapFilters = () => {
     const q = ($('roadSearch').value || '').trim().toLowerCase();
+    renderGlobalSearch(q);
     document.querySelectorAll('.act-section').forEach(sec => {
       const isAct0 = sec.dataset.actSec === 'act0';
-      const hideAct = (activeAct !== 'all' && sec.dataset.actSec !== activeAct) || (isAct0 && hideDone && activeAct !== 'act0');
+      const hideAct = (activeAct !== 'all' && sec.dataset.actSec !== activeAct);
       sec.classList.toggle('hidden-act', hideAct);
       if (isAct0) {
         const det = sec.querySelector('details.act0-collapse');
@@ -4983,7 +6216,11 @@
     document.querySelectorAll('.mission-card').forEach(card => {
       const done = card.classList.contains('done');
       const match = !q || card.textContent.toLowerCase().includes(q);
-      card.classList.toggle('hidden-item', (hideDone && done) || !match);
+      card.classList.toggle('hidden-item', !match);
+      const shouldCollapse = hideDone && done && !q;
+      card.classList.toggle('focus-collapsed', shouldCollapse);
+      const hint = card.querySelector('.focus-expand-hint');
+      if (hint) hint.style.display = shouldCollapse ? 'inline' : 'none';
     });
   };
 
@@ -5072,6 +6309,7 @@
       const hint = getEndgameHint(d);
       const evoCheck = checkDigimonEvoReady(d);
       const isEvoReady = !!(evoCheck && evoCheck.ready);
+      const dlcTag = isDlcBondDigi(d) ? '<span class="badge muted-tag" title="Excluído das sugestões de time p/ não quebrar a dificuldade">DLC (Oculto nos Times)</span>' : '';
       const locBadge = d.location === 'party'
         ? '<span class="badge cyan-tag">Time</span>'
         : d.location === 'farm'
@@ -5097,8 +6335,10 @@
           <div class="roster-nums">HP ${d.hp} · SP ${d.spStat} · Talent ${d.talent} · Bond ${d.bond}%</div>
           ${bonusTxt ? `<div class="roster-nums" style="color:var(--emerald)">Bônus: ${bonusTxt}</div>` : ''}
           <div class="roster-tags">
-            ${locBadge}
+            ${locBadge}${dlcTag}
             <span class="badge ${d.persTree}">${esc(d.persName)} (${d.persTree})</span>
+            ${OFFICIAL_PERS_SKILLS[d.persSkillId] ? `<span class="badge gold-tag" title="${esc(OFFICIAL_PERS_SKILLS[d.persSkillId][1])}">★ ${esc(OFFICIAL_PERS_SKILLS[d.persSkillId][0])}</span>` : ''}
+            <button type="button" class="cruz-mini-btn" onclick="openPersonalityCross('${esc(d.name)}')" title="Abrir na Cruz de Personalidade 4×4">🧭 Cruz</button>
             ${hint ? `<span class="badge ${hint.cls}">${hint.txt}</span>` : ''}
           </div>
           ${evoHtml}
@@ -6138,10 +7378,22 @@
             </div>
             <span style="color:var(--ink-sub)">${esc(c.body)}</span>
             ${ready ? `<div class="evo-ready-pill">✦ PRONTO P/ EVOLUIR → ${esc(evoSt.target)}!</div>` : ''}
+            ${c.ref ? `<div style="margin-top:6px"><button type="button" class="cruz-mini-btn" onclick="openPersonalityCross('${esc(c.ref.name)}')">🧭 Cruz 4×4 (${esc(c.ref.persName)})</button></div>` : ''}
           </div>
         </div>`;
         }).join('')}
       </div>
+      ${(() => {
+        const gps = computeLiveGps();
+        if (!gps.evoShortcuts.length && !gps.evoAlerts.length) return '';
+        return `<div class="ap-audit-callout" style="margin-top:10px;border-color:color-mix(in srgb,var(--cyan) 48%,var(--border))">
+          <div style="flex:1">
+            <b style="color:var(--cyan)">🧭 Recálculo Automático do Grafo (475 Digimons · seu Roster atual):</b>
+            ${gps.evoAlerts.map(a => `<div style="margin-top:4px;color:var(--gold)"><b>⚠ ${esc(a.line)}:</b> ${a.isHtml ? a.msg : esc(a.msg)}</div>`).join('')}
+            ${gps.evoShortcuts.map(sc => `<div style="margin-top:4px"><b>✦ Atalho p/ ${esc(sc.line)}:</b> ${formatEvoSteps(sc.digi.name, sc.path)} <span style="color:var(--ink-sub)">(${sc.digi.location === 'box' ? 'Box' : (sc.digi.location === 'farm' ? 'DigiFarm' : 'Time')} · ${sc.hops} passo${sc.hops>1?'s':''})</span></div>`).join('')}
+          </div>
+        </div>`;
+      })()}
       <div class="dna-recipes-bar">
         <div class="dna-recipe-box">
           <strong>🧬 Receita DNA #1 — Mastemon (Rank 7)</strong>
@@ -6156,7 +7408,7 @@
   };
 
   const recommendTeamForDungeon = od => {
-    const roster = (LIVE_SAVE && LIVE_SAVE.digimons) ? LIVE_SAVE.digimons : [];
+    const roster = ((LIVE_SAVE && LIVE_SAVE.digimons) ? LIVE_SAVE.digimons : []).filter(d => !isDlcBondDigi(d));
     if (!roster.length) {
       return { verdictCls: 'cyan-tag', verdict: 'Carregue seu 0000.bin para ver o time exato', picks: [], note: 'Assim que o save carregar, sugerimos os melhores Digimons do seu Time, Box e DigiFarm.' };
     }
@@ -6173,19 +7425,18 @@
 
     const scored = roster.map(d => {
       const db = DIGI_DB[d.name] || {};
-      const attr = db.attr || 'Free';
+      const attr = (OFFICIAL_SPECIES_META[d.name] && OFFICIAL_SPECIES_META[d.name][0]) || db.attr || 'Free';
       let score = d.hp * 0.045 + d.spStat * 0.03 + d.lv * 4.5;
       if (od.preferAttrs.includes(attr)) score += 35;
       if (od.mode === 'survive' && (d.persTree === 'Philanthropy' || /Gatomon|Angewomon|Venusmon|Renamon|Aegiomon/i.test(d.name))) score += 55;
       if (od.mode === 'meat' && d.hp >= 1400) score += 60; // high raw power for 1-hit field Digi-Attack
-      if (/Bond of/i.test(d.name)) score += 95; // Agumon/Gabumon Bond have ~3000 HP!
       if (d.location === 'guest') score += 20;
       if (d.location === 'party') score += 12;
       return { d, attr, score };
     }).sort((a, b) => b.score - a.score);
 
-    const picks = scored.slice(0, 4);
-    const hasFarmCarry = picks.some(p => p.d.location === 'farm');
+    const picks = scored.slice(0, 6);
+    const hasFarmCarry = false;
     let verdictCls = 'ok-tag', verdict = 'Pronto p/ tentar com seu Roster!';
     if (od.mode === 'farm') {
       verdictCls = 'ok-tag';
@@ -6200,7 +7451,7 @@
         : `Desafiador agora (seu Time está ~Lv ${avgPartyLv}; rec. Lv ${od.recLv}+)`;
     }
     const note = od.mode === 'meat'
-      ? 'Leve seus Digimons de maior poder base (inclua Agumon/Gabumon Bond do DigiFarm!) para derrubar os invasores em 1 golpe no campo.'
+      ? 'Leve seus Digimons mais fortes do Time/Box (maior ATK/INT e nível) para derrubar os invasores em 1 golpe no campo.'
       : od.mode === 'survive'
         ? 'Sem itens nem Auto-Regen: combine tanque de HP alto + curadores Philanthropy (Gatomon, Renamon, Aegiomon).'
         : hasFarmCarry && od.recLv > avgPartyLv
@@ -6292,7 +7543,7 @@
             <span class="badge ${rec.verdictCls}" style="font-size:10px">${esc(rec.verdict)}</span>
           </div>
           ${rec.picks.length ? `<div class="od-roster-picks">
-            ${rec.picks.map(d => `<div class="od-pick">
+            ${rec.picks.map((d, idx) => `<div class="od-pick"${idx < 3 ? ' style="border-color:color-mix(in srgb,var(--emerald) 48%,var(--border))"' : ' style="opacity:.85"'}>
               ${renderDigiPortrait(d.name, 'sm')}
               <div>
                 <b>${esc(d.name)}</b>
@@ -6331,7 +7582,7 @@
   });
 
   const updateStats = () => {
-    const initAP = +(S.initAP ?? 270);
+    const initAP = +(S.initAP ?? 430);
     $('initApMain').value = initAP;
     $('initApTrees').value = initAP;
 
@@ -6356,15 +7607,31 @@
     $('treeSaldo').textContent = `${bal} AP`;
 
     const allList = Object.values(ALL_NODES);
-    const totalNodes = allList.length + 5; // +5 núcleos centrais (igual ao jogo: 24 + 46×4 = 208)
+    const totalNodes = allList.length + 5;
     const totalNodesAP = allList.reduce((acc, n) => acc + n.cost, 0);
     const boughtNodes = allList.filter(n => isOn('n:' + n.id)).length + 5;
     const pct = Math.round((boughtNodes / totalNodes) * 100);
 
     $('kTreePct').textContent = `${pct}%`;
     $('kTreeBar').style.width = `${pct}%`;
+    if ($('kTreeNodes')) $('kTreeNodes').textContent = `${boughtNodes}/${totalNodes}`;
     $('globalTreeStats').textContent = `${boughtNodes} / ${totalNodes} nós · ${spent} / ${totalNodesAP} AP`;
     $('globalTreeBar').style.width = `${pct}%`;
+
+    // Live Agent Rank Telemetry Bar
+    const RANK_THRESHOLDS = [0, 10, 160, 460, 960, 1710, 2710, 3960, 5460, 8610];
+    const curRank = LIVE_SAVE?.agentRank || Math.max(1, RANK_THRESHOLDS.filter(t => spent >= t).length);
+    const cumulAp = LIVE_SAVE?.cumulAp || spent;
+    const prevNeed = RANK_THRESHOLDS[Math.max(0, curRank - 1)] || 0;
+    const nextNeed = curRank < 10 ? RANK_THRESHOLDS[curRank] : 8610;
+    const rankPct = curRank >= 10 ? 100 : Math.max(0, Math.min(100, Math.round(((cumulAp - prevNeed) / Math.max(1, nextNeed - prevNeed)) * 100)));
+    const unlockTag = curRank === 4 ? 'Ultimates (Rank 5)' : (curRank === 6 ? 'Megas (Rank 7)' : (curRank === 7 ? 'Mega+ (Rank 8)' : `Rank ${Math.min(10, curRank + 1)}`));
+    if ($('kRankNum')) $('kRankNum').textContent = curRank;
+    if ($('kRankTitle')) $('kRankTitle').innerHTML = curRank < 10
+      ? `<strong>Agent Rank ${curRank} / 10</strong> · Rumo a ${unlockTag}`
+      : `<strong>Agent Rank 10 / 10</strong> · Máximo Alcançado 🏆`;
+    if ($('kRankNums')) $('kRankNums').textContent = curRank < 10 ? `${cumulAp.toLocaleString('pt-BR')} / ${nextNeed.toLocaleString('pt-BR')} AP` : '8.610 AP';
+    if ($('kRankBar')) $('kRankBar').style.width = `${rankPct}%`;
 
     Object.entries(TREES).forEach(([tr, list]) => {
       const el = $('cnt-' + tr);
@@ -6374,16 +7641,33 @@
       }
     });
 
-    $('discStrip').innerHTML = ['Wisdom', 'Philanthropy', 'Valor', 'Amicability'].map(tr => `
-      <span class="disc-pill"><span class="badge ${tr}">${tr}</span><b>-${getStairDiscount(tr)}% stats</b></span>
-    `).join('');
+    $('discStrip').innerHTML = ['Wisdom', 'Philanthropy', 'Valor', 'Amicability'].map(tr => {
+      const disc = getStairDiscount(tr);
+      const steps = Math.round(disc / 20);
+      const tm = TREE_META[tr];
+      return `<div class="disc-card" onclick="currentTree='${tr}';document.querySelectorAll('#treeSelector .tree-tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tree==='${tr}'));switchPage('trees');renderActiveTreeBoard();" title="Abrir árvore ${tr}">
+        <div class="disc-crest-box" style="background:linear-gradient(135deg,${tm.coreBg1},${tm.coreBg2})">
+          <img src="${SKILL_ICON_URL(tm.coreIcon)}" alt="">
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
+            <span style="font-size:11.5px;font-weight:700">${tr}</span>
+            <strong class="font-mono" style="font-size:11.5px;color:${disc > 0 ? 'var(--emerald)' : 'var(--ink-muted)'}">-${disc}%</strong>
+          </div>
+          <div class="disc-segs">${[1,2,3,4].map(i => `<span class="disc-seg${i <= steps ? ' on' : ''}"></span>`).join('')}</div>
+        </div>
+      </div>`;
+    }).join('');
+
+    renderNextStepRibbon();
+    renderLiveGpsPanel();
   };
 
   const refreshAll = () => {
     renderSaveBanner();
     renderSavePlan();
-    renderMiniTeam();
     renderRoadmap();
+    renderPersonalityCross();
     renderBuildsPage();
     renderActiveTreeBoard();
     renderOuterDungeons();
@@ -6445,6 +7729,7 @@
     if ($('roadSearch').value) $('roadSearch').value = '';
     applyRoadmapFilters();
     const el = $('m' + next.n);
+    if (el) el.classList.remove('focus-collapsed');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       el.classList.remove('flash-focus');
@@ -6482,15 +7767,31 @@
   $('roadSearch').addEventListener('input', applyRoadmapFilters);
   $('btnHideDone').addEventListener('click', e => {
     hideDone = !hideDone;
-    e.target.classList.toggle('active', hideDone);
+    e.target.classList.toggle('focus-active', hideDone);
+    e.target.textContent = hideDone ? '🎯 Modo Foco: ON' : '🎯 Modo Foco';
     applyRoadmapFilters();
+    showToast(hideDone ? '🎯 Modo Foco ativado: missões concluídas recolhidas (clique em qualquer uma p/ expandir).' : 'Modo Foco desativado: todas as missões expandidas.');
+  });
+  $('gsClear')?.addEventListener('click', () => {
+    $('roadSearch').value = '';
+    applyRoadmapFilters();
+    $('roadSearch').focus();
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.global-search-wrap')) $('gsDropdown')?.classList.remove('open');
+    const colCard = e.target.closest('.mission-card.focus-collapsed');
+    if (colCard && !e.target.closest('input,button,a')) {
+      colCard.classList.remove('focus-collapsed');
+      const hint = colCard.querySelector('.focus-expand-hint');
+      if (hint) hint.style.display = 'none';
+    }
   });
 
   $('btnExportTrees').addEventListener('click', () => {
     const lines = [
       '=== MEU ESTADO REAL DO SAVE (TIME STRANGER) ===',
       LIVE_SAVE ? `Agente: ${LIVE_SAVE.playerName} | Rank ${LIVE_SAVE.agentRank}/10 | M${LIVE_SAVE.currentMission} | Yen: ${LIVE_SAVE.yen.toLocaleString('pt-BR')}` : 'Modo prévia',
-      `AP Base: ${S.initAP ?? 270} | Saldo Atual: ${$('treeSaldo').textContent}`,
+      `AP Base: ${S.initAP ?? 430} | Saldo Atual: ${$('treeSaldo').textContent}`,
       ''
     ];
     Object.entries(TREES).forEach(([tr, nodes]) => {
