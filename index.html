@@ -3770,6 +3770,12 @@
     filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.7));
   }
 
+  /* Bugfix V6: ensure all 5 nav tabs fit without clipping + tooltip z-index hygiene */
+  .nav-tabs { gap: 3px !important; flex-wrap: nowrap; }
+  .nav-tab { padding: 7px 11px !important; font-size: 12.2px !important; white-space: nowrap; flex-shrink: 0; }
+  .modal-backdrop { z-index: 120 !important; }
+  .gear-tooltip { z-index: 95 !important; }
+
   /* Interactive 1-10 Agent Rank Gallery Modal */
   .rank-modal-grid {
     display: grid;
@@ -3937,10 +3943,10 @@
     </div>
 
     <nav class="nav-tabs" id="mainNav" aria-label="Páginas do Guia">
-      <button type="button" class="nav-tab active" data-page="dashboard"><svg class="ui-ico ico-gold" aria-hidden="true"><use href="#ico-deck"/></svg>1. Painel Tático</button>
-      <button type="button" class="nav-tab" data-page="roadmap"><svg class="ui-ico ico-cyan" aria-hidden="true"><use href="#ico-map"/></svg>2. Roadmap (M1–M42)</button>
-      <button type="button" class="nav-tab" data-page="team"><svg class="ui-ico ico-emerald" aria-hidden="true"><use href="#ico-dna"/></svg>3. Time Endgame</button>
-      <button type="button" class="nav-tab" data-page="trees"><svg class="ui-ico ico-gold" aria-hidden="true"><use href="#ico-bolt"/></svg>4. Árvores de Skills</button>
+      <button type="button" class="nav-tab active" data-page="dashboard"><svg class="ui-ico ico-gold" aria-hidden="true"><use href="#ico-deck"/></svg>1. Painel</button>
+      <button type="button" class="nav-tab" data-page="roadmap"><svg class="ui-ico ico-cyan" aria-hidden="true"><use href="#ico-map"/></svg>2. Roadmap</button>
+      <button type="button" class="nav-tab" data-page="team"><svg class="ui-ico ico-emerald" aria-hidden="true"><use href="#ico-dna"/></svg>3. Time &amp; Cruz</button>
+      <button type="button" class="nav-tab" data-page="trees"><svg class="ui-ico ico-gold" aria-hidden="true"><use href="#ico-bolt"/></svg>4. Skills</button>
       <button type="button" class="nav-tab" data-page="outer"><svg class="ui-ico ico-violet" aria-hidden="true"><use href="#ico-portal"/></svg>5. Outer Dungeons</button>
     </nav>
 
@@ -4663,6 +4669,7 @@
   };
 
   window.openDigiLightbox = name => {
+    if (typeof hideLoadoutTooltip === 'function') hideLoadoutTooltip();
     const d = DIGI_DB[name] || { attr: 'Unknown', role: 'Digimon', pers: 'Livre' };
     $('lbName').textContent = name.replace('_Boss', '').replace('_FM', ' (Fighter Mode)');
     const attrEl = $('lbAttr');
@@ -5982,11 +5989,25 @@
 
   const ico = (id, tone = '') => `<svg class="ui-ico${tone ? ' ico-' + tone : ''}" aria-hidden="true"><use href="#ico-${id}"/></svg>`;
 
-  window.switchPage = pageId => {
-    document.body.classList.toggle('view-dashboard', pageId === 'dashboard');
-    document.querySelectorAll('.page-view').forEach(p => p.classList.toggle('active', p.id === 'page-' + pageId));
-    document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  let currentActivePage = 'dashboard';
+  window.switchPage = (pageId, skipScroll = false) => {
+    const valid = ['dashboard', 'roadmap', 'team', 'trees', 'outer'];
+    const target = valid.includes(pageId) ? pageId : 'dashboard';
+    currentActivePage = target;
+    try { sessionStorage.setItem('ts_active_tab', target); } catch {}
+    if (typeof hideLoadoutTooltip === 'function') hideLoadoutTooltip();
+    if (typeof hideSkillTooltip === 'function') hideSkillTooltip();
+    document.body.classList.toggle('view-dashboard', target === 'dashboard');
+    document.querySelectorAll('.page-view').forEach(p => p.classList.toggle('active', p.id === 'page-' + target));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.page === target));
+    if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  window.openTreeTab = tr => {
+    if (!TREES[tr]) return;
+    currentTree = tr;
+    $('treeSelector')?.querySelectorAll('.tree-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tree === tr));
+    switchPage('trees');
+    renderActiveTreeBoard();
   };
   $('mainNav').addEventListener('click', e => {
     const btn = e.target.closest('.nav-tab');
@@ -6067,7 +6088,7 @@
     }
     if (targetPers && PERS_BY_NAME[targetPers]) crossTargetPers = targetPers;
     else crossTargetPers = getRecommendedPersForDigi(digiName) || crossTargetPers;
-    switchPage('team');
+    switchPage('team', true);
     renderPersonalityCross();
     setTimeout(() => {
       const el = $('personalityCrossPanel');
@@ -7202,11 +7223,14 @@
     gearTooltipEl.setAttribute('aria-hidden', 'true');
   };
 
+  const isAnyModalOpen = () => !!document.querySelector('.modal-backdrop.open');
   document.addEventListener('mouseover', e => {
+    if (isAnyModalOpen()) { hideLoadoutTooltip(); return; }
     const el = e.target.closest('[data-loadout-id]');
     if (el) showLoadoutTooltip(el.dataset.loadoutId, e);
   });
   document.addEventListener('mousemove', e => {
+    if (isAnyModalOpen()) { hideLoadoutTooltip(); return; }
     const el = e.target.closest('[data-loadout-id]');
     if (el) {
       if (gearTooltipEl && !gearTooltipEl.classList.contains('visible')) showLoadoutTooltip(el.dataset.loadoutId, e);
@@ -7215,6 +7239,8 @@
       hideLoadoutTooltip();
     }
   });
+  document.addEventListener('mousedown', hideLoadoutTooltip);
+  window.addEventListener('scroll', hideLoadoutTooltip, { passive: true });
 
   const isDlcBondDigi = d => /Bond of Bravery|Bond of Friendship/i.test(d?.name || '');
 
@@ -9018,7 +9044,7 @@
     activeOdFilter = 'all';
     if ($('odSearch')) $('odSearch').value = '';
     $('odFilters')?.querySelectorAll('.pill-btn').forEach(b => b.classList.toggle('active', b.dataset.odf === 'all'));
-    switchPage('outer');
+    switchPage('outer', true);
     renderOuterDungeons();
     setTimeout(() => {
       const el = document.getElementById('od-card-' + id);
@@ -9032,17 +9058,24 @@
 
   window.jumpToMission = n => {
     activeAct = 'all';
+    if ($('roadSearch')) $('roadSearch').value = '';
     $('actPills')?.querySelectorAll('.pill-btn').forEach(b => b.classList.toggle('active', b.dataset.act === 'all'));
-    switchPage('roadmap');
+    switchPage('roadmap', true);
     renderRoadmap();
     setTimeout(() => {
       const card = document.getElementById('m' + n);
       if (card) {
         const det = card.closest('details.act0-collapse');
         if (det) det.open = true;
+        card.classList.remove('focus-collapsed');
+        const hint = card.querySelector('.focus-expand-hint');
+        if (hint) hint.style.display = 'none';
         card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.remove('flash-focus');
+        void card.offsetWidth;
+        card.classList.add('flash-focus');
       }
-    }, 90);
+    }, 80);
   };
 
   const renderSavePlan = () => {
@@ -9539,6 +9572,7 @@
   let previewRankOverride = null;
 
   window.openRankGallery = () => {
+    if (typeof hideLoadoutTooltip === 'function') hideLoadoutTooltip();
     const spent = Object.values(ALL_NODES).filter(n => isOn('n:' + n.id)).reduce((a, n) => a + n.cost, 0);
     const realRank = LIVE_SAVE?.agentRank || Math.max(1, AGENT_RANK_INFO.filter(x => spent >= x.ap).length);
     const activeR = previewRankOverride || realRank;
@@ -9641,7 +9675,7 @@
       const disc = getStairDiscount(tr);
       const steps = Math.round(disc / 20);
       const tm = TREE_META[tr];
-      return `<div class="disc-card" style="--tr-c:${tm.glow}" onclick="currentTree='${tr}';document.querySelectorAll('#treeSelector .tree-tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tree==='${tr}'));switchPage('trees');renderActiveTreeBoard();" title="Abrir árvore ${tr}">
+      return `<div class="disc-card" style="--tr-c:${tm.glow}" onclick="openTreeTab('${tr}')" title="Abrir árvore ${tr}">
         <div class="disc-crest-box collector-crest">
           <img src="assets/crest-${tr.toLowerCase()}.svg?v=5" alt="${tr}">
         </div>
@@ -9917,6 +9951,12 @@
 
   refreshAll();
 
+  // Restore last active tab across genuine page reloads (session-only, never game progress!)
+  try {
+    const savedTab = sessionStorage.getItem('ts_active_tab');
+    if (savedTab && savedTab !== 'dashboard') switchPage(savedTab, true);
+  } catch {}
+
   // Auto-connect to local companion server (only on localhost / 127.0.0.1) for real-time auto-sync!
   if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
     fetchCompanionSave(true);
@@ -9924,7 +9964,13 @@
       const es = new EventSource('/__events');
       es.onopen = () => { LIVE_SSE_CONNECTED = true; renderSaveBanner(); };
       es.addEventListener('save-updated', () => { fetchCompanionSave(false); });
-      es.addEventListener('ui-reload', () => { location.reload(); });
+      es.addEventListener('ui-reload', ev => {
+        const f = String(ev?.data || '').trim().toLowerCase();
+        // Ignore spurious asset/folder watcher events from Windows NTFS! Only reload when index.html itself changed!
+        if (f && f !== 'index.html' && !f.endsWith('\\index.html') && !f.endsWith('/index.html')) return;
+        try { sessionStorage.setItem('ts_active_tab', currentActivePage || 'dashboard'); } catch {}
+        location.reload();
+      });
       es.onerror = () => { LIVE_SSE_CONNECTED = false; renderSaveBanner(); };
     } catch {}
   }

@@ -83,13 +83,26 @@ function broadcast(eventName, payload = '1') {
   }
 }
 
-// Watch project files (index.html / assets) for instant UI refresh
+// Watch ONLY index.html with real mtime/size check so reading assets/NTFS never triggers spurious reloads!
+const INDEX_PATH = path.join(ROOT, 'index.html');
 let uiTimer = null;
+let lastHtmlSig = '';
 try {
-  fs.watch(ROOT, { recursive: true }, (evt, fname) => {
-    if (!fname || fname.startsWith('.git') || fname.startsWith('save-test')) return;
+  const st0 = fs.statSync(INDEX_PATH);
+  lastHtmlSig = `${st0.size}:${st0.mtimeMs}`;
+  fs.watch(ROOT, (evt, fname) => {
+    if (!fname || fname.toLowerCase() !== 'index.html') return;
     clearTimeout(uiTimer);
-    uiTimer = setTimeout(() => broadcast('ui-reload', fname), 160);
+    uiTimer = setTimeout(() => {
+      try {
+        const st = fs.statSync(INDEX_PATH);
+        const sig = `${st.size}:${st.mtimeMs}`;
+        if (sig !== lastHtmlSig && st.size > 10000) {
+          lastHtmlSig = sig;
+          broadcast('ui-reload', 'index.html');
+        }
+      } catch {}
+    }, 220);
   });
 } catch {}
 
@@ -174,9 +187,10 @@ const server = http.createServer((req, res) => {
       return;
     }
     const ext = path.extname(filePath).toLowerCase();
+    const isStaticAsset = ['.png', '.jpg', '.jpeg', '.webp', '.svg', '.ico'].includes(ext);
     res.writeHead(200, {
       'Content-Type': MIME[ext] || 'application/octet-stream',
-      'Cache-Control': 'no-store'
+      'Cache-Control': isStaticAsset ? 'public, max-age=3600' : 'no-store'
     });
     res.end(data);
   });
