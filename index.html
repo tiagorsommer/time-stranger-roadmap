@@ -3776,6 +3776,161 @@
   .modal-backdrop { z-index: 120 !important; }
   .gear-tooltip { z-index: 95 !important; }
 
+  /* ================= V7: NEXT-STEP FLOATING TOOLTIPS & RADAR DE EVOLUÇÕES READY EFFECT ================= */
+  .ns-card.evo-ready-card {
+    border: 2px solid transparent !important;
+    background:
+      linear-gradient(96deg, rgba(8, 22, 40, 0.86) 0%, rgba(12, 30, 50, 0.56) 52%, rgba(16, 40, 48, 0.22) 100%) padding-box,
+      var(--ns-bg, url('assets/ns-rank.jpg?v=3')) right center / cover no-repeat padding-box,
+      conic-gradient(from var(--evo-angle), #F5C95F 0deg, #38E8FF 115deg, #34D399 225deg, #F5C95F 360deg) border-box !important;
+    animation: evoSpin 3.8s linear infinite !important;
+    box-shadow: 0 0 0 1px rgba(245, 201, 95, 0.42), 0 0 24px rgba(56, 232, 255, 0.34), 0 8px 24px rgba(16, 185, 129, 0.28) !important;
+  }
+  .ns-card.evo-ready-card .ns-visual-box.portrait {
+    border-color: #F5C95F !important;
+    box-shadow: 0 0 12px rgba(56, 232, 255, 0.55), 0 0 18px rgba(245, 201, 95, 0.40) !important;
+  }
+
+  .ns-tooltip {
+    position: fixed;
+    z-index: 96;
+    width: min(465px, calc(100vw - 24px));
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: linear-gradient(165deg, rgba(10, 19, 42, 0.97), rgba(7, 13, 30, 0.98));
+    border: 1.5px solid color-mix(in srgb, var(--ns-tip-c, var(--gold)) 58%, rgba(255,255,255,0.16));
+    box-shadow: 0 18px 46px rgba(2, 6, 18, 0.78), 0 0 22px color-mix(in srgb, var(--ns-tip-c, var(--cyan)) 22%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(12px);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
+    transition: opacity 0.14s ease, transform 0.14s ease;
+    color: #F1F5F9;
+  }
+  .ns-tooltip.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .nst-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  }
+  .nst-head strong {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12.6px;
+    color: #F8FAFC;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .nst-head .badge {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .nst-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .nst-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 9px;
+    border-radius: 9px;
+    background: rgba(15, 26, 54, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+  }
+  .nst-row.is-ready {
+    background: linear-gradient(95deg, rgba(16, 185, 129, 0.18), rgba(14, 165, 233, 0.12));
+    border-color: rgba(52, 211, 153, 0.50);
+  }
+  .nst-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: rgba(56, 212, 255, 0.14);
+    border: 1px solid rgba(56, 212, 255, 0.36);
+    color: #7DD3FC;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .nst-ico-box {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background: rgba(8, 16, 36, 0.85);
+    border: 1px solid rgba(246, 197, 83, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .nst-ico-box img { width: 24px; height: 24px; object-fit: contain; }
+  .nst-pic-box {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid rgba(167, 139, 250, 0.48);
+    background: rgba(8, 16, 36, 0.85);
+  }
+  .nst-pic-box .digi-img-wrap { width: 34px !important; height: 34px !important; border: none !important; border-radius: 0 !important; }
+  .nst-meta { flex: 1; min-width: 0; }
+  .nst-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11.8px;
+    font-weight: 700;
+    color: #F8FAFC;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .nst-sub {
+    font-size: 10.6px;
+    color: #94A3B8;
+    line-height: 1.32;
+    margin-top: 2px;
+  }
+  .nst-bar {
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    margin-top: 4px;
+    overflow: hidden;
+  }
+  .nst-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #A78BFA, #38D4FF, #34D399);
+  }
+  .nst-foot {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.10);
+    font-size: 10px;
+    color: #94A3B8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
   /* Interactive 1-10 Agent Rank Gallery Modal */
   .rank-modal-grid {
     display: grid;
@@ -4283,6 +4438,7 @@
 
 <div class="skill-tooltip" id="skillTooltip" role="tooltip" aria-hidden="true"></div>
 <div class="gear-tooltip" id="gearTooltip" role="tooltip" aria-hidden="true"></div>
+<div class="ns-tooltip" id="nsTooltip" role="tooltip" aria-hidden="true"></div>
 <div class="modal-backdrop" id="rankGalleryModal" onclick="if(event.target===this)closeRankGallery()">
   <div class="modal-card" style="max-width:860px;width:94vw;border:1.5px solid color-mix(in srgb,var(--gold) 55%,var(--border))">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px">
@@ -4670,6 +4826,9 @@
 
   window.openDigiLightbox = name => {
     if (typeof hideLoadoutTooltip === 'function') hideLoadoutTooltip();
+    if (typeof hideNsTooltip === 'function') hideNsTooltip();
+    if (typeof hideNsTooltip === 'function') hideNsTooltip();
+    if (typeof hideNsTooltip === 'function') hideNsTooltip();
     const d = DIGI_DB[name] || { attr: 'Unknown', role: 'Digimon', pers: 'Livre' };
     $('lbName').textContent = name.replace('_Boss', '').replace('_FM', ' (Fighter Mode)');
     const attrEl = $('lbAttr');
@@ -7304,56 +7463,457 @@
     return { bossName: mainBoss[0].replace('_Boss', ''), bossAttr, starters, reserves, riskyInParty };
   };
 
-  // ================= NEXT-STEP LIVE TACTICAL RIBBON =================
+  // Chronological room-by-room walkthrough steps for gameplay missions (keeps bosses near climax & puts items/ODs/scans right where you find them!)
+  const MISSION_FLOWS = {
+    13: [
+      { type: 'explore', area: 'Central Town → Duto (Lunamon) → Spiral Waterway', hint: 'Logo perto da entrada dos esgotos está o cristal de Ultimate Battle 1 (dá Pabumon Lv 50 / Talent 100 p/ Palmon!).', items: [0, 1], od: ['od_ult_1'], sc: ['DemiDevimon', 'Impmon', 'Gekomon'] },
+      { type: 'explore', area: 'Odd Underground Passage', hint: 'Na passagem subterrânea sob Central Town, registre e vença Protect the Giant Digimeat 2.', od: ['od_meat_2'], sc: ['Parrotmon'] },
+      { type: 'boss', area: 'Fundo dos Esgotos — Combate contra o Trio', b: [0, 1, 2] },
+      { type: 'theater', area: 'In-Between Theater & DigiFarm (+30 AP → Rank 4!)', pers: true, ev: true, skills: true }
+    ],
+    14: [
+      { type: 'explore', area: 'Central Town: Downtown → Central Tower → Steel Maze', hint: 'Abra os baús de Boombox A e Punching Bag A em Steel Maze e pegue a Rusty Iron Texture à direita da entrada de Factorial Area! (Obs.: a Outer Dungeon de Downtown só existe no Presente, na M29.)', items: [0, 1, 2], sc: true },
+      { type: 'boss', area: 'Steel Point — Chefe da Missão', b: [0] },
+      { type: 'theater', area: 'In-Between Theater & DigiFarm — Pós-M14', pers: true, skills: true }
+    ],
+    15: [
+      { type: 'side', area: 'Central Town — Side Quests & Forja (Antes de ir p/ Factorial)', hint: 'Entregue a Rusty Iron Texture ao Zudomon (+50 AP) e pegue as outras 2 sides no oeste de Downtown (+135 AP totais!).', s: [0, 1, 2], items: [0, 1] },
+      { type: 'explore', area: 'Factorial Area & Factorial Town', hint: 'Vença as 2 corridas Speed is Victory 1 e 2 agora (não dependem de nível — a 2ª fica atrás de barris perto do Locomon e dá Witchmon Lv 25!).', od: ['od_speed_1', 'od_speed_2'], sc: true },
+      { type: 'boss', area: 'Meio da Dungeon — Subchefe', b: [0] },
+      { type: 'boss', area: 'Câmara do Vulcanusmon — Chefe Final da Missão', b: [1] },
+      { type: 'theater', area: 'Central Town: Station & In-Between Theater', pers: true, ev: true, skills: true }
+    ],
+    16: [
+      { type: 'side', area: 'Guardian Terminal — Side Quests (+170 AP sem chefes!)', hint: 'Limpe todas as 4 side quests no Guardian Terminal antes de seguir para o palácio.', s: [0, 1, 2, 3], items: [0] },
+      { type: 'explore', area: 'Guardian Palace → Sala de Junomon', hint: 'Avance a história falando com Junomon para liberar a rota de Abyss Beach.' },
+      { type: 'theater', area: 'DigiFarm & Agent Skills — Philanthropy -60% & Valor -40% (955/960 AP!)', pers: true, skills: true }
+    ],
+    17: [
+      { type: 'side', area: 'Central Town (Downtown) — Side Quests Pré-Abyss (★ BATE RANK 5!)', s: [0, 1] },
+      { type: 'explore', area: 'Abyss Beach (Passado) & Casa do Shellmon', hint: 'Com o Rank 5 liberado em Downtown, evolua seus Ultimates no Teatro ANTES de descer! PEGUE Classroom A no baú de Abyss Surface e nade a oeste do Blimpmon p/ vencer Speed is Victory 3 (Wingdramon Lv 30 grátis!). (Obs.: Time Attack 2 só aparece no Presente, na M27!)', items: [0, 1], od: ['od_speed_3'], sc: true },
+      { type: 'boss', area: 'Fundo do Mar → Corrente do Sharkmon (Chefe)', b: [0] },
+      { type: 'theater', area: 'Vila em Ruínas & In-Between Theater — Valor -80% & Cross Art: Heal', pers: true, skills: true }
+    ],
+    18: [
+      { type: 'side', area: 'Central Town, Abyss & Gear Forest — 5 Side Quests (+240 AP!)', hint: 'Limpe todas as 5 side quests (a da Muchomon fica em Shade Tree Pier) antes de avançar para a guerra na M19.', s: [0, 1, 2, 3, 4] },
+      { type: 'explore', area: 'Gear Forest: Station → Gear Forest Village', hint: 'Atrás do pilar a noroeste da vila está Protect the Giant Digimeat 1 (fácil de vencer agora → Wizardmon Lv 15!).', od: ['od_meat_1'], items: [0] },
+      { type: 'explore', area: 'Shade Tree Pier → Floating Island Plains', hint: 'Toque nos cristais de Ultimate Battle 2 (plataforma leste) e Time Attack 4 (entrada sul) p/ registrar no Teatro.', od: ['od_ult_2', 'od_time_4'], sc: true },
+      { type: 'boss', area: 'Coração de Gear Forest — Chefes da Missão', b: [0, 1] },
+      { type: 'theater', area: 'In-Between Theater — Philanthropy -80% & Cross Art: High Field!', pers: true, ev: true, skills: true }
+    ],
+    19: [
+      { type: 'side', area: 'Guardian Terminal & Locomon Station — Side Quest (+65 AP)', s: [0], items: [0] },
+      { type: 'explore', area: 'Trem Locomon → Grand Terminal', hint: 'Prepare cura e itens antes de entrar na sequência de combates do final do Ato I.' },
+      { type: 'boss', area: 'Sala do Trono — Sequência Final do Ato I', b: [0, 1, 2, 3] },
+      { type: 'theater', area: 'In-Between Theater — Cross Art: Revive & Education: Ultimate', pers: true, skills: true }
+    ],
+    21: [
+      { type: 'explore', area: 'Shinjuku Underground Waterway → Station → Waterfall Plaza', hint: 'Aproveite o retorno a Shinjuku para registrar/limpar os cristais pendentes do Ato 0 (Survive 2, Time Attack 1 e 3)!', items: [0], sc: true },
+      { type: 'boss', area: 'Prédio do Governo — Chefe (2 Fases)', b: [0] },
+      { type: 'theater', area: 'In-Between Theater — Education Mega+ & Amicability -40%', pers: true, skills: true }
+    ],
+    27: [
+      { type: 'explore', area: 'Abyss Beach (Presente!) → Rota Submarina → Domínio do Neptunemon', hint: 'AGORA NO PRESENTE aparece o cristal de Time Attack Boss Battle 2! Suba as escadas de Abyss Beach e atravesse a caverna.', items: [0], od: ['od_time_2'] },
+      { type: 'boss', area: 'Santuário da Venusmon — Chefe do Ato II', b: [0] },
+      { type: 'theater', area: 'Pós-Chefe — 3ª Escada de Amicability (-60% · Rank 6)', skills: true }
+    ],
+    28: [
+      { type: 'explore', area: 'Abyss Beach → MasterBlimpmon → Abyss Sanctuary (Presente)', hint: 'Pegue os 2 Augment Chips II nos baús internos e registre/vença Survive Until the End 3 (lado leste — só existe no Presente!) usando seus Ultimates + Cross Art: High Field!', items: [0, 1], od: ['od_survive_3'], sc: true },
+      { type: 'boss', area: 'Câmara do Santuário — Chefes', b: [0, 1] },
+      { type: 'theater', area: 'In-Between Theater — Caminho p/ Amicability -80%', skills: true }
+    ],
+    29: [
+      { type: 'explore', area: 'Central Town: Downtown (Presente!) & Rebellion Town', hint: 'AGORA NO PRESENTE aparece a caixa quebrável na passarela superior de Central Town: Downtown para Fight the Ultimate Digimon 3! Aproveite a forja do Zudomon em Rebellion Town.', items: [0], od: ['od_ult_3'] },
+      { type: 'theater', area: 'In-Between Theater — Amicability -80% (Todas as 4 Árvores em -80%!)', skills: true }
+    ],
+    30: [
+      { type: 'side', area: 'Abyss Sanctuary (Nordeste) — Side Quest (+75 AP)', s: [0] },
+      { type: 'explore', area: 'Gear Forest Village → Forest Sanctuary', hint: 'Use seu esquadrão Ultimate + Cross Art: High Field para avançar com tranquilidade.' },
+      { type: 'boss', area: 'Forest Sanctuary — Chefes', b: [0, 1] },
+      { type: 'theater', area: 'In-Between Theater — Abre Astute Perfection (45 AP)', skills: true }
+    ],
+    31: [
+      { type: 'explore', area: 'Gear Forest Village → World of Dreams', sc: true },
+      { type: 'boss', area: 'Forest Sanctuary — Chefes', b: [0, 1] },
+      { type: 'theater', area: 'In-Between Theater — Fecha Astute Perfection (100 AP!)', skills: true }
+    ],
+    32: [
+      { type: 'side', area: 'Gear Forest & Floating Rock Islands — Side Quests (+115 AP)', s: [0, 1] },
+      { type: 'explore', area: 'Rebellion Village → Factorial Town → Shinjuku: Kabukicho', hint: 'Siga pelos hubs até chegar à Underground Arena e Vision Square.' },
+      { type: 'boss', area: 'Underground Arena & Vision Square — Chefes', b: [0, 1, 2] },
+      { type: 'theater', area: 'In-Between Theater — Fecha Overprotective Perfection (180 AP exatos!)', pers: true, skills: true }
+    ],
+    33: [
+      { type: 'explore', area: 'Underground Arena → Factorial Town → Paradise Colosseum', hint: 'Vença Speed is Victory 4 no Colosseum p/ pegar MagnaGarurumon Lv 40 grátis e fechar a série de corridas!', items: [0], od: ['od_speed_4'] },
+      { type: 'boss', area: 'Arena Paradise Colosseum — Chave do Torneio', b: [0, 1] },
+      { type: 'theater', area: 'In-Between Theater — Caminho Valor p/ Daring Perfection', skills: true }
+    ],
+    34: [
+      { type: 'side', area: 'Rebellion Village & Paradise Colosseum — Side Quests (+315 AP + Omni Blade!)', hint: 'Vença "The Greatest OMNI Carnival" para ganhar +200 AP e a Omni Blade obrigatória do Paladin Mode (guarde p/ o Rank 8 na M41)!', s: [0, 1, 2], items: [0] },
+      { type: 'theater', area: 'In-Between Theater — Daring & Enlightened Perfection + Study of Wisdom!', pers: true, skills: true }
+    ],
+    37: [
+      { type: 'side', area: 'Central Town & Shinjuku — Side Quests (+145 AP)', s: [0, 1] },
+      { type: 'explore', area: 'Dark Castle → Portão do Submundo', hint: 'No lado leste do Dark Castle, registre/faça Protect the Giant Digimeat 3!', od: ['od_meat_3'] },
+      { type: 'boss', area: 'Salão do Trono Infernal — Chefe', b: [0] },
+      { type: 'theater', area: 'In-Between Theater — ★ BATE AGENT RANK 7 (2.710 AP · MEGAS!) & Strategic/Opportunistic Perfection', pers: true, skills: true }
+    ],
+    38: [
+      { type: 'explore', area: 'Rebellion Village → Government Building → Underground Base', hint: 'Estreie seu Trio Mega (Mastemon + Venusmon + Lilithmon + Lotosmon) recém-evoluído no Portão do Rank 7!' },
+      { type: 'boss', area: 'Underground Base — Chefe (Power Loader)', b: [0] },
+      { type: 'theater', area: 'In-Between Theater & DigiFarm — Personality Skills do Trio Mega + Body Boost HP!', pers: true, skills: true }
+    ],
+    39: [
+      { type: 'explore', area: 'Cosmic Terminal → Heat Cosmic & Chill Cosmic', hint: 'Quebre pedras em Heat Cosmic (oeste) e explore atrás do trono / passarela nordeste em Chill Cosmic p/ fechar os 3 cristais finais de Outer Dungeons! Escaneie Piedmon aqui!', items: [0], od: ['od_survive_4', 'od_meat_4', 'od_ult_4'], sc: true },
+      { type: 'boss', area: 'Santuários Cósmicos — Apollomon & Dianamon', b: [0, 1] },
+      { type: 'theater', area: 'In-Between Theater & DigiFarm — Preparar Apocalymon & Sociable Perfection', pers: true, skills: true }
+    ],
+    40: [
+      { type: 'explore', area: 'Terminal Otherside — Labirinto Gamma/Alpha/Beta', hint: 'Pegue os dois Augment Chips III (SPI e HP) nos baús do labirinto antes da sala do trono.', items: [0, 1], sc: true },
+      { type: 'boss', area: 'Sala do Trono — ClavisAngemon & Junomon', b: [0, 1] },
+      { type: 'theater', area: 'In-Between Theater — Passivas Finais pré-M41', skills: true }
+    ],
+    41: [
+      { type: 'explore', area: 'In-Between Theater & Convergência Temporal (Viagem Livre no Tempo!)', hint: 'A M41 libera viagem livre no tempo e a grande onda de side quests pré-chefe final para você cruzar 3.960 AP (Agent Rank 8 — Mega+!) antes da M42!', items: [0, 1] },
+      { type: 'theater', area: 'In-Between Theater — ★ BATE AGENT RANK 8+ (Paladin Mode & Apocalymon!)', pers: true, skills: true }
+    ],
+    42: [
+      { type: 'boss', area: 'Maratona dos 7 Great Demon Lords', hint: 'Todos são Virus e fracos a Luz — Mastemon (Combo Magic) + Venusmon (Great Embrace) + Lilithmon (Planning Ahead) + Apocalymon dominam!', b: [0, 1, 2, 3, 4, 5, 6] },
+      { type: 'boss', area: 'Chefe Final — Chronomon', b: [7] },
+      { type: 'side', area: 'Pós-Jogo — Side Quests Finais (+300 AP & Farm Infinito)', s: [0, 1, 2] },
+      { type: 'theater', area: 'In-Between Theater — Fechamento 100% das Árvores', skills: true }
+    ]
+  };
+
+
+  // ================= NEXT-STEP LIVE TACTICAL RIBBON + FLOATING HOVER TOOLTIPS =================
+  let NS_TIP_REGISTRY = {};
+  const nsTooltipEl = $('nsTooltip');
+
+  const posNsTooltip = (cx, cy) => {
+    if (!nsTooltipEl) return;
+    const pad = 14;
+    const rect = nsTooltipEl.getBoundingClientRect();
+    let left = cx + 16, top = cy + 16;
+    if (left + rect.width > window.innerWidth - pad) left = cx - rect.width - 16;
+    if (top + rect.height > window.innerHeight - pad) top = cy - rect.height - 14;
+    nsTooltipEl.style.left = Math.max(pad, left) + 'px';
+    nsTooltipEl.style.top = Math.max(pad, top) + 'px';
+  };
+  const showNsTooltip = (key, e) => {
+    const entry = NS_TIP_REGISTRY[key];
+    if (!entry || !nsTooltipEl) return;
+    nsTooltipEl.style.setProperty('--ns-tip-c', entry.color || '#38D4FF');
+    nsTooltipEl.innerHTML = entry.html;
+    nsTooltipEl.classList.add('visible');
+    nsTooltipEl.setAttribute('aria-hidden', 'false');
+    posNsTooltip(e.clientX, e.clientY);
+  };
+  const hideNsTooltip = () => {
+    if (!nsTooltipEl) return;
+    nsTooltipEl.classList.remove('visible');
+    nsTooltipEl.setAttribute('aria-hidden', 'true');
+  };
+
+  document.addEventListener('mouseover', e => {
+    if (isAnyModalOpen()) { hideNsTooltip(); return; }
+    const card = e.target.closest('.ns-card[data-ns-tip]');
+    if (card) showNsTooltip(card.dataset.nsTip, e);
+  });
+  document.addEventListener('mousemove', e => {
+    if (isAnyModalOpen()) { hideNsTooltip(); return; }
+    const card = e.target.closest('.ns-card[data-ns-tip]');
+    if (card) {
+      if (nsTooltipEl && !nsTooltipEl.classList.contains('visible')) showNsTooltip(card.dataset.nsTip, e);
+      else posNsTooltip(e.clientX, e.clientY);
+    } else if (nsTooltipEl && nsTooltipEl.classList.contains('visible')) {
+      hideNsTooltip();
+    }
+  });
+  document.addEventListener('mousedown', hideNsTooltip);
+  window.addEventListener('scroll', hideNsTooltip, { passive: true });
+
+  // Compute live proximity-ranked Evolution Radar list from LIVE_SAVE (closest to evolving first!)
+  const computeEvoRadarList = () => {
+    const roster = ((LIVE_SAVE && LIVE_SAVE.digimons) ? LIVE_SAVE.digimons : []).filter(d => !isDlcBondDigi(d));
+    const curRank = LIVE_SAVE?.agentRank || 1;
+    const raw = [];
+    roster.forEach(d => {
+      const st = checkDigimonEvoReady(d);
+      if (!st) return;
+      const e = EVOS[st.evoId];
+      if (!e) return;
+      const stats = getDigimonStats(d);
+      const checks = [];
+      // Rank progress
+      checks.push(Math.min(1, curRank / Math.max(1, e.rank)));
+      // Stat checks (using real exact-personality discount!)
+      (e.stats || []).forEach(sObj => {
+        if (sObj.v === null) return;
+        const req = Math.max(1, Math.round(sObj.v * (1 - (st.disc || 0) / 100)));
+        checks.push(Math.min(1, (stats[sObj.k] || 0) / req));
+      });
+      // DNA partner & required DNA personality checks
+      if (e.from.length > 1) {
+        const otherNames = e.from.filter(x => x.toLowerCase() !== d.name.toLowerCase());
+        const hasPartner = otherNames.every(p => roster.some(x => x.name.toLowerCase() === p.toLowerCase()));
+        checks.push(hasPartner ? 1 : 0);
+      }
+      const nm = d.name.toLowerCase();
+      if (st.evoId === 'mastemon' && nm === 'angewomon') checks.push(d.persName === 'Tolerant' ? 1 : 0);
+      if (st.evoId === 'mastemon' && nm === 'ladydevimon') checks.push(d.persName === 'Enlightened' ? 1 : 0);
+      if (st.evoId === 'paildramon' && nm === 'exveemon') checks.push(d.persName === 'Zealous' ? 1 : 0);
+      if (st.evoId === 'paildramon' && nm === 'stingmon') checks.push(d.persName === 'Tolerant' ? 1 : 0);
+
+      const avgPct = st.ready ? 100 : Math.min(99, Math.round((checks.reduce((a, b) => a + b, 0) / Math.max(1, checks.length)) * 100));
+      // Sort score: Ready first, then Rank-unlocked before Rank-locked, then highest %!
+      const sortScore = (st.ready ? 10000 : 0) + (st.rankOk ? 2000 : 0) + avgPct * 10 - st.missing.length;
+      raw.push({ d, st, e, pct: avgPct, reqRank: e.rank, sortScore });
+    });
+
+    raw.sort((a, b) => b.sortScore - a.sortScore || b.d.lv - a.d.lv);
+    // Deduplicate same species + target, keeping the closest individual Digimon
+    const seen = new Set();
+    return raw.filter(item => {
+      const k = `${item.d.name.toLowerCase()}->${item.st.target.toLowerCase()}`;
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+  };
+
+  // Compute upcoming live-aware steps for current mission (rolling into next mission if < 3 remain!)
+  const getUpcomingMissionSteps = (curM, maxCount = 3) => {
+    const out = [];
+    if (!curM) return out;
+    const typeLabel = { side: 'SIDES', explore: 'EXPLORAÇÃO', boss: 'CHEFE', theater: 'TEATRO' };
+    const typeCls = { side: 'gold-tag', explore: 'cyan-tag', boss: 'Valor', theater: 'Wisdom' };
+
+    const collectFromMission = (m, isNextM) => {
+      const flow = MISSION_FLOWS[m.n];
+      if (flow && flow.length) {
+        flow.forEach((step, idx) => {
+          if (out.length >= maxCount) return;
+          // Skip steps clearly already completed in the live save (for current mission)
+          if (!isNextM) {
+            if (step.type === 'side' && step.s && step.s.length) {
+              const allSidesDone = step.s.every(i => m.s?.[i] && isOn('q:' + m.s[i][0]));
+              if (allSidesDone) return;
+            }
+            if (step.type === 'boss' && step.b && step.b.length) {
+              const allBossDone = step.b.every(i => m.b?.[i] && isOn(bossStateKey(m.n, m.b[i][0])));
+              if (allBossDone) return;
+            }
+            if (step.type === 'explore' && step.od && step.od.length && (!step.b || !step.b.length) && !step.items) {
+              const clearedOds = new Set(LIVE_SAVE?.completedOuterDungeonIds || []);
+              const allOdDone = step.od.every(oid => {
+                const odObj = OUTER_DUNGEONS.find(x => x.id === oid);
+                return odObj?.saveQuestId && clearedOds.has(odObj.saveQuestId);
+              });
+              if (allOdDone) return;
+            }
+          }
+          let detail = step.hint || '';
+          if (!detail && step.b && step.b.length) {
+            const bNames = step.b.map(i => m.b?.[i]?.[0]?.replace('_Boss', '')).filter(Boolean);
+            const bWeak = m.b?.[step.b[0]]?.[2];
+            detail = `Chefe: ${bNames.join(' & ')}${bWeak ? ` (Fraqueza: ${bWeak})` : ''}`;
+          } else if (!detail && step.s && step.s.length) {
+            const pend = step.s.map(i => m.s?.[i]).filter(q => q && !isOn('q:' + q[0]));
+            detail = pend.length ? `${pend.length} side(s): ${pend.map(q => q[0]).join(', ')}` : 'Conclua as sides da área.';
+          } else if (!detail && step.type === 'theater') {
+            const bits = [];
+            if (step.pers) bits.push('Ajuste DigiFarm/Cruz');
+            if (step.ev) bits.push('Evoluções da etapa');
+            if (step.skills) bits.push('Investir AP nas árvores');
+            detail = bits.join(' · ') || 'Preparação no In-Between Theater.';
+          }
+          out.push({
+            mNum: m.n,
+            isNextM,
+            stepNum: idx + 1,
+            tag: isNextM ? `M${m.n} · ${typeLabel[step.type] || 'ETAPA'}` : (typeLabel[step.type] || 'ETAPA'),
+            tagCls: typeCls[step.type] || 'cyan-tag',
+            title: step.area,
+            detail: detail.length > 115 ? detail.slice(0, 112) + '…' : detail
+          });
+        });
+      } else {
+        // Fallback for missions without explicit MISSION_FLOWS
+        (m.b || []).forEach(b => {
+          if (out.length >= maxCount) return;
+          if (!isNextM && isOn(bossStateKey(m.n, b[0]))) return;
+          out.push({ mNum: m.n, isNextM, stepNum: out.length + 1, tag: `M${m.n} · CHEFE`, tagCls: 'Valor', title: b[0].replace('_Boss', ''), detail: `${b[1]} · Fraqueza: ${b[2] || 'Ver guia'}` });
+        });
+        if (out.length < maxCount && m.tip) {
+          out.push({ mNum: m.n, isNextM, stepNum: out.length + 1, tag: `M${m.n}`, tagCls: 'cyan-tag', title: m.t, detail: m.tip.slice(0, 115) });
+        }
+      }
+    };
+
+    collectFromMission(curM, false);
+    if (out.length < maxCount) {
+      const nextM = MISSIONS.find(m => m.n && m.n > curM.n && !isOn('m:' + m.n));
+      if (nextM) collectFromMission(nextM, true);
+    }
+    return out.slice(0, maxCount);
+  };
+
   const renderNextStepRibbon = () => {
     const el = $('nextStepRibbon');
     if (!el) return;
-    // 1. Current Mission & Pending Sides
+    NS_TIP_REGISTRY = {};
+
+    // 1. Current Mission & Pending Sides + Next 3 Steps Hover Popup
     const curM = MISSIONS.find(m => m.n && !isOn('m:' + m.n)) || MISSIONS.filter(m => m.n).slice(-1)[0];
     const allCurSides = (curM?.s || []).filter(q => !q[4]);
     const pendSides = allCurSides.filter(q => !isOn('q:' + q[0]));
     const doneCurSides = allCurSides.length - pendSides.length;
     const pendSideAp = pendSides.reduce((a, q) => a + (q[1] || 0), 0);
     const sidePct = allCurSides.length ? Math.round((doneCurSides / allCurSides.length) * 100) : 100;
+    const upcomingSteps = getUpcomingMissionSteps(curM, 3);
 
-    // 2. Next Recommended Skill in AP_SPEND_PLAN
+    NS_TIP_REGISTRY.mission = {
+      color: '#38D4FF',
+      html: `<div class="nst-head">
+        <strong>${ico('pin','cyan')}Próximas Etapas (M${curM?.n || 15})</strong>
+        <span class="badge cyan-tag" style="font-size:9px">${upcomingSteps.length} passos à frente</span>
+      </div>
+      <div class="nst-list">
+        ${upcomingSteps.length ? upcomingSteps.map((st, i) => `<div class="nst-row">
+          <div class="nst-num">0${i + 1}</div>
+          <div class="nst-meta">
+            <div class="nst-title"><span>${esc(st.title)}</span><span class="badge ${st.tagCls}" style="font-size:8.5px;flex-shrink:0">${esc(st.tag)}</span></div>
+            ${st.detail ? `<div class="nst-sub">${esc(st.detail)}</div>` : ''}
+          </div>
+        </div>`).join('') : '<div class="nst-row"><div class="nst-sub">Todas as missões do Roadmap concluídas ✓</div></div>'}
+      </div>
+      <div class="nst-foot"><span>Clique no card p/ abrir o passo a passo completo</span><span>M${curM?.n || 15} ↗</span></div>`
+    };
+
+    // 2. Next Recommended Skill in AP_SPEND_PLAN + Following Skills Hover Popup
     const bal = getCurrentBalance();
-    let nextSkill = null;
-    const planOrder = [];
+    const planEntries = [];
+    const seenPlan = new Set();
     for (let n = 13; n <= 42; n++) {
-      (AP_SPEND_PLAN[n]?.skills || []).forEach(id => { if (!planOrder.includes(id)) planOrder.push(id); });
+      (AP_SPEND_PLAN[n]?.skills || []).forEach(id => {
+        if (!seenPlan.has(id) && ALL_NODES[id]) {
+          seenPlan.add(id);
+          planEntries.push({ id, mNum: n, node: ALL_NODES[id] });
+        }
+      });
     }
-    const unboughtPlan = planOrder.filter(id => ALL_NODES[id] && !isOn('n:' + id));
-    nextSkill = unboughtPlan.find(id => isNodeAvailable(id)) || unboughtPlan[0] || null;
-    const nsNode = nextSkill ? ALL_NODES[nextSkill] : null;
+    const unboughtEntries = planEntries.filter(x => !isOn('n:' + x.id));
+    const mainEntry = unboughtEntries.find(x => isNodeAvailable(x.id)) || unboughtEntries[0] || null;
+    const nsNode = mainEntry ? mainEntry.node : null;
     const nsCanBuyNow = !!(nsNode && isNodeAvailable(nsNode.id) && bal >= nsNode.cost);
     const skillApPct = nsNode ? Math.min(100, Math.round((bal / Math.max(1, nsNode.cost)) * 100)) : 100;
+    const nextSkillsList = unboughtEntries.filter(x => !nsNode || x.id !== nsNode.id).slice(0, 4);
 
-    // 3. Next Agent Rank
-    const RANK_THRESHOLDS = [0, 10, 160, 460, 960, 1710, 2710, 3960, 5460, 8610];
-    const spentAP = Object.values(ALL_NODES).filter(n => isOn('n:' + n.id)).reduce((a, n) => a + n.cost, 0);
-    const curRank = LIVE_SAVE?.agentRank || Math.max(1, RANK_THRESHOLDS.filter(t => spentAP >= t).length);
-    const nextRank = Math.min(10, curRank + 1);
-    const cumulAp = LIVE_SAVE?.cumulAp || spentAP;
-    const prevNeed = RANK_THRESHOLDS[Math.max(0, curRank - 1)] || 0;
-    const nextNeed = curRank < 10 ? RANK_THRESHOLDS[curRank] : 8610;
-    const apMissing = Math.max(0, nextNeed - cumulAp);
-    const rankStepPct = curRank >= 10 ? 100 : Math.max(0, Math.min(100, Math.round(((cumulAp - prevNeed) / Math.max(1, nextNeed - prevNeed)) * 100)));
-    const rankPerk = curRank === 4 ? 'Libera Ultimates!' : (curRank === 6 ? 'Libera Megas!' : (curRank === 7 ? 'Libera Mega+!' : 'Novos bônus de Rank'));
+    NS_TIP_REGISTRY.skill = {
+      color: '#F6C553',
+      html: `<div class="nst-head">
+        <strong>${ico('bolt','gold')}Fila de Próximas Skills</strong>
+        <span class="badge gold-tag" style="font-size:9px">Depois de ${nsNode ? esc(nsNode.name.split(':')[0]) : '—'}</span>
+      </div>
+      <div class="nst-list">
+        ${nextSkillsList.length ? nextSkillsList.map((item, i) => {
+          const nd = item.node;
+          const availNow = isNodeAvailable(nd.id);
+          return `<div class="nst-row">
+            <div class="nst-ico-box"><img src="${SKILL_ICON_URL(nd.icon)}" alt=""></div>
+            <div class="nst-meta">
+              <div class="nst-title"><span>${i + 2}. ${esc(nd.name)}</span><span class="badge gold-tag" style="font-size:8.8px;flex-shrink:0">${nd.cost} AP</span></div>
+              <div class="nst-sub">${esc(nd.tree)} · Meta M${item.mNum}${availNow ? ' · <b style="color:#38D4FF">Desbloqueável</b>' : ''}</div>
+            </div>
+          </div>`;
+        }).join('') : `<div class="nst-row"><div class="nst-sub">Sem mais skills pendentes no plano! ${ico('trophy','gold')}</div></div>`}
+      </div>
+      <div class="nst-foot"><span>Saldo atual: <b style="color:var(--gold-bright)">${bal} AP</b></span><span>Clique p/ abrir na árvore ↗</span></div>`
+    };
 
-    // 4. Evolution Readiness Radar
+    // 3. NEW: Radar de Evoluções (Closest Digimon to evolving + Next 3 Hover Popup + .evo-ready-card effect!)
+    const evoRadar = computeEvoRadarList();
+    const readyEvos = evoRadar.filter(x => x.st.ready);
+    const topEvo = evoRadar[0] || null;
+    const nextThreeEvos = evoRadar.slice(1, 4);
+
+    NS_TIP_REGISTRY.evo = {
+      color: topEvo?.st.ready ? '#34D399' : '#A78BFA',
+      html: `<div class="nst-head">
+        <strong>${ico('dna','violet')}Próximas Evoluções no Save</strong>
+        <span class="badge ${readyEvos.length ? 'ok-tag' : 'Wisdom'}" style="font-size:9px">${readyEvos.length ? `${readyEvos.length} pronta(s)!` : `Top ${Math.min(3, nextThreeEvos.length)} seguintes`}</span>
+      </div>
+      <div class="nst-list">
+        ${nextThreeEvos.length ? nextThreeEvos.map(item => `<div class="nst-row${item.st.ready ? ' is-ready' : ''}">
+          <div class="nst-pic-box">${renderDigiPortrait(item.d.name, 'sm')}</div>
+          <div class="nst-meta">
+            <div class="nst-title">
+              <span>${esc(item.d.name)} → ${esc(item.st.target)}</span>
+              <span class="badge ${item.st.ready ? 'ok-tag' : 'Wisdom'}" style="font-size:8.5px;flex-shrink:0">${item.st.ready ? '✦ PRONTO!' : `${item.pct}%`}</span>
+            </div>
+            <div class="nst-sub">${item.st.ready ? `Lv ${item.d.lv} · Pode evoluir agora no Teatro!` : `Lv ${item.d.lv} · Falta: ${esc(item.st.missing.slice(0, 2).join(' · '))}`}</div>
+            <div class="nst-bar"><div class="nst-bar-fill" style="width:${item.pct}%"></div></div>
+          </div>
+        </div>`).join('') : '<div class="nst-row"><div class="nst-sub">${topEvo ? "Apenas 1 linha de evolução ativa rastreada no momento." : "Carregue seu 0000.bin para rastrear evoluções em tempo real."}</div></div>'}
+      </div>
+      <div class="nst-foot"><span>${topEvo ? `#1 Mais próximo: ${esc(topEvo.d.name)} (${topEvo.pct}%)` : 'Radar 475 Digimons'}</span><span>Clique p/ ver Plano ↗</span></div>`
+    };
+
+    // 4. NEW: Radar de Personalidade (Strictly Personality + Up to 3 Digimons Hover Popup!)
     const roster = ((LIVE_SAVE && LIVE_SAVE.digimons) ? LIVE_SAVE.digimons : []).filter(d => !isDlcBondDigi(d));
-    const evoStates = roster.map(d => ({ d, st: checkDigimonEvoReady(d) })).filter(x => x.st);
-    const readyEvos = evoStates.filter(x => x.st.ready);
     const swapNeeded = roster.filter(d => {
       const rp = getRecommendedPersForDigi(d.name);
       return rp && d.persName !== rp;
+    }).map(d => {
+      const target = getRecommendedPersForDigi(d.name);
+      const rx = getCrossPrescription(d.persX ?? 16, d.persY ?? 48, d.persName, target);
+      return { d, target, rx };
     });
-    const focusDigiName = readyEvos.length ? readyEvos[0].d.name : (swapNeeded.length ? swapNeeded[0].name : (roster[0]?.name || 'Gatomon'));
+    const topSwap = swapNeeded[0] || null;
+    const persTipList = swapNeeded.slice(0, 3);
+    const alignedDigis = roster.filter(d => {
+      const rp = getRecommendedPersForDigi(d.name);
+      return rp && d.persName === rp;
+    });
+    const persCardPic = topSwap ? topSwap.d.name : (alignedDigis[0]?.name || roster[0]?.name || 'Gatomon');
+
+    NS_TIP_REGISTRY.pers = {
+      color: '#34D399',
+      html: `<div class="nst-head">
+        <strong>${ico('mask','emerald')}Radar de Personalidade (Cruz 4×4)</strong>
+        <span class="badge ${swapNeeded.length ? 'gold-tag' : 'ok-tag'}" style="font-size:9px">${swapNeeded.length ? `${swapNeeded.length} p/ ajustar` : '100% Alinhado ✓'}</span>
+      </div>
+      <div class="nst-list">
+        ${persTipList.length ? persTipList.map(({ d, target, rx }) => `<div class="nst-row">
+          <div class="nst-pic-box" style="border-color:rgba(52,211,153,0.48)">${renderDigiPortrait(d.name, 'sm')}</div>
+          <div class="nst-meta">
+            <div class="nst-title">
+              <span>${esc(d.name)} <small style="color:#94A3B8;font-weight:500">Lv ${d.lv}</small></span>
+              <span style="font-size:10px;color:#F6C553">${esc(d.persName)} → ${esc(target)}</span>
+            </div>
+            <div class="nst-sub">${rx && !rx.same ? `<b>Farm:</b> ${esc(rx.farm)}` : 'Pronto p/ ajustar na Cruz 4×4'}</div>
+          </div>
+        </div>`).join('') : `<div class="nst-row is-ready">
+          <div class="nst-meta">
+            <div class="nst-title"><span>✓ Todos os ${alignedDigis.length} Digimons Endgame alinhados!</span></div>
+            <div class="nst-sub">${alignedDigis.slice(0, 5).map(d => `${esc(d.name)} (${esc(d.persName)})`).join(' · ') || 'Personalidades ideais ativas.'}</div>
+          </div>
+        </div>`}
+      </div>
+      <div class="nst-foot"><span>${swapNeeded.length > 3 ? `+${swapNeeded.length - 3} outro(s) na Cruz 4×4` : 'Desconto -20%~-80% exige mesma personalidade'}</span><span>Clique p/ abrir Cruz ↗</span></div>`
+    };
+
+    const topEvoIsReady = !!(topEvo && topEvo.st.ready);
+    const topEvoMissingTxt = topEvo
+      ? (topEvoIsReady
+          ? 'Pronto p/ evoluir agora no Teatro!'
+          : (topEvo.st.missing.slice(0, 2).join(' · ') || 'Treinando requisitos'))
+      : 'Carregue seu save 0000.bin';
 
     el.innerHTML = `
-      <button type="button" class="ns-card ns-bg-mission" onclick="jumpToMission(${curM?.n || 15})">
-        <div class="ns-kicker"><span><svg class="ui-ico ico-cyan" aria-hidden="true"><use href="#ico-pin"/></svg>Missão Atual</span><span class="badge cyan-tag" style="font-size:9px">M${curM?.n || 15}</span></div>
+      <button type="button" class="ns-card ns-bg-mission" data-ns-tip="mission" onclick="jumpToMission(${curM?.n || 15})">
+        <div class="ns-kicker"><span>${ico('pin','cyan')}Missão Atual</span><span class="badge cyan-tag" style="font-size:9px">M${curM?.n || 15}</span></div>
         <div class="ns-main">${esc(curM?.t || 'Roadmap Concluído')}</div>
         <div class="ns-sub">${pendSides.length ? `<b>${pendSides.length} side(s) (+${pendSideAp} AP):</b> ${esc(pendSides[0][0])}` : 'Todas as sides desta missão concluídas ✓ — avance na história!'}</div>
         <div class="ns-meter-wrap">
@@ -7362,40 +7922,37 @@
         </div>
       </button>
 
-      <button type="button" class="ns-card ns-gold ns-bg-skill" ${nsNode ? `onclick="openSkillInTree('${nsNode.id}')"` : `onclick="switchPage('trees')"`}>
-        <div class="ns-kicker"><span><svg class="ui-ico ico-gold" aria-hidden="true"><use href="#ico-bolt"/></svg>Próxima Skill do Plano</span><span class="badge ${nsCanBuyNow ? 'ok-tag ns-ready-pulse' : 'gold-tag'}" style="font-size:9px">${nsNode ? (nsCanBuyNow ? 'COMPRAR AGORA!' : `${nsNode.cost} AP`) : '100%'}</span></div>
+      <button type="button" class="ns-card ns-gold ns-bg-skill" data-ns-tip="skill" ${nsNode ? `onclick="openSkillInTree('${nsNode.id}')"` : `onclick="switchPage('trees')"`}>
+        <div class="ns-kicker"><span>${ico('bolt','gold')}Próxima Skill do Plano</span><span class="badge ${nsCanBuyNow ? 'ok-tag ns-ready-pulse' : 'gold-tag'}" style="font-size:9px">${nsNode ? (nsCanBuyNow ? 'COMPRAR AGORA!' : `${nsNode.cost} AP`) : '100%'}</span></div>
         <div class="ns-body-row">
           ${nsNode ? `<div class="ns-visual-box"><img src="${SKILL_ICON_URL(nsNode.icon)}" alt=""></div>` : ''}
           <div style="flex:1;min-width:0">
-            <div class="ns-main" style="margin:0">${nsNode ? esc(nsNode.name) : 'Plano 100% Completo <svg class="ui-ico ico-gold" aria-hidden="true"><use href="#ico-trophy"/></svg>'}</div>
+            <div class="ns-main" style="margin:0">${nsNode ? esc(nsNode.name) : `Plano 100% Completo ${ico('trophy','gold')}`}</div>
             <div class="ns-sub">${nsNode ? `${nsNode.tree} · ${nsCanBuyNow ? `<b>${bal} AP</b> livres — clique p/ abrir!` : `Saldo: ${bal} AP (faltam ${Math.max(0, nsNode.cost - bal)} AP)`}` : 'Todas as skills compradas!'}</div>
           </div>
         </div>
         ${nsNode ? `<div class="ns-meter-wrap"><div class="ns-meter-track"><div class="ns-meter-fill" style="width:${skillApPct}%"></div></div><span class="ns-meter-txt">${Math.min(bal, nsNode.cost)}/${nsNode.cost} AP</span></div>` : ''}
       </button>
 
-      <button type="button" class="ns-card ns-violet ns-bg-rank" onclick="openRankGallery()">
-        <div class="ns-kicker"><span><svg class="ui-ico ico-gold" aria-hidden="true"><use href="#ico-crown"/></svg>Próximo Marco de Rank</span><span class="badge Wisdom" style="font-size:9px">Rank ${curRank} → ${nextRank}</span></div>
+      <button type="button" class="ns-card ns-violet ns-bg-rank${topEvoIsReady ? ' evo-ready-card' : ''}" data-ns-tip="evo" onclick="switchPage('team')">
+        <div class="ns-kicker"><span>${ico('dna','violet')}Radar de Evoluções</span><span class="badge ${topEvoIsReady ? 'ok-tag ns-ready-pulse' : 'Wisdom'}" style="font-size:9px">${topEvoIsReady ? `${readyEvos.length} PRONTO(S)!` : (topEvo ? `${topEvo.pct}%` : 'SAVE')}</span></div>
         <div class="ns-body-row">
-          <div class="ns-visual-box medallion"><img src="assets/ranks/rank-${nextRank}.png?v=2" alt="Rank ${nextRank}"></div>
+          ${topEvo ? `<div class="ns-visual-box portrait">${renderDigiPortrait(topEvo.d.name, 'sm')}</div>` : ''}
           <div style="flex:1;min-width:0">
-            <div class="ns-main" style="margin:0">${curRank < 10 ? `Faltam ${apMissing} AP` : 'Rank 10 Máximo <svg class="ui-ico ico-gold" aria-hidden="true"><use href="#ico-trophy"/></svg>'}</div>
-            <div class="ns-sub">${curRank < 10 ? `${rankPerk} (${cumulAp.toLocaleString('pt-BR')} / ${nextNeed.toLocaleString('pt-BR')} AP)` : '8.610 AP totais alcançados!'}</div>
+            <div class="ns-main" style="margin:0">${topEvo ? `${topEvoIsReady ? '✦ ' : ''}${esc(topEvo.d.name)} → ${esc(topEvo.st.target)}` : 'Sem evoluções pendentes'}</div>
+            <div class="ns-sub">${esc(topEvoMissingTxt)}</div>
           </div>
         </div>
-        <div class="ns-meter-wrap">
-          <div class="ns-meter-track"><div class="ns-meter-fill" style="width:${rankStepPct}%"></div></div>
-          <span class="ns-meter-txt">${rankStepPct}% p/ R${nextRank}</span>
-        </div>
+        ${topEvo ? `<div class="ns-meter-wrap"><div class="ns-meter-track"><div class="ns-meter-fill" style="width:${topEvo.pct}%"></div></div><span class="ns-meter-txt">${topEvoIsReady ? 'EVOLUIR!' : (topEvo.st.rankOk ? `${topEvo.pct}%` : `Req. R${topEvo.reqRank}`)}</span></div>` : ''}
       </button>
 
-      <button type="button" class="ns-card ns-emerald ns-bg-evo" onclick="switchPage('team')">
-        <div class="ns-kicker"><span><svg class="ui-ico ico-emerald" aria-hidden="true"><use href="#ico-dna"/></svg>Radar de Evolução &amp; Cruz</span><span class="badge ${readyEvos.length ? 'ok-tag ns-ready-pulse' : 'cyan-tag'}" style="font-size:9px">${readyEvos.length ? `${readyEvos.length} PRONTO(S)!` : (swapNeeded.length ? `${swapNeeded.length} p/ ajustar` : '100% OK ✓')}</span></div>
+      <button type="button" class="ns-card ns-emerald ns-bg-evo" data-ns-tip="pers" ${topSwap ? `onclick="openPersonalityCross('${esc(topSwap.d.name)}','${esc(topSwap.target)}')"` : `onclick="switchPage('team')"`}>
+        <div class="ns-kicker"><span>${ico('mask','emerald')}Radar de Personalidade</span><span class="badge ${swapNeeded.length ? 'cyan-tag' : 'ok-tag'}" style="font-size:9px">${swapNeeded.length ? `${swapNeeded.length} p/ ajustar` : '100% OK ✓'}</span></div>
         <div class="ns-body-row">
-          <div class="ns-visual-box portrait">${renderDigiPortrait(focusDigiName, 'sm')}</div>
+          <div class="ns-visual-box portrait">${renderDigiPortrait(persCardPic, 'sm')}</div>
           <div style="flex:1;min-width:0">
-            <div class="ns-main" style="margin:0">${readyEvos.length ? `✦ ${esc(readyEvos[0].d.name)} → ${esc(readyEvos[0].st.target)}` : (swapNeeded.length ? `Ajustar ${esc(swapNeeded[0].name)}` : 'Time 100% Alinhado!')}</div>
-            <div class="ns-sub">${readyEvos.length ? 'Pronto p/ evoluir agora! Clique p/ abrir Plano.' : (swapNeeded.length ? `${esc(swapNeeded[0].persName)} → <b style="color:var(--gold-bright)">${esc(getRecommendedPersForDigi(swapNeeded[0].name))}</b> · Cruz 4×4` : 'Ver Plano Individual & Cruz 4×4 →')}</div>
+            <div class="ns-main" style="margin:0">${topSwap ? `Ajustar ${esc(topSwap.d.name)}` : 'Time 100% Alinhado!'}</div>
+            <div class="ns-sub">${topSwap ? `${esc(topSwap.d.persName)} → <b style="color:var(--gold-bright)">${esc(topSwap.target)}</b> · Cruz 4×4` : `${alignedDigis.length} Digimon(s) na personalidade ideal ✓`}</div>
           </div>
         </div>
       </button>
@@ -7587,128 +8144,6 @@
 
     const firstOpenMission = MISSIONS.find(m => m.n && !isOn('m:' + m.n));
     const nextMissionNum = firstOpenMission ? firstOpenMission.n : null;
-
-    // Chronological room-by-room walkthrough steps for gameplay missions (keeps bosses near climax & puts items/ODs/scans right where you find them!)
-    const MISSION_FLOWS = {
-      13: [
-        { type: 'explore', area: 'Central Town → Duto (Lunamon) → Spiral Waterway', hint: 'Logo perto da entrada dos esgotos está o cristal de Ultimate Battle 1 (dá Pabumon Lv 50 / Talent 100 p/ Palmon!).', items: [0, 1], od: ['od_ult_1'], sc: ['DemiDevimon', 'Impmon', 'Gekomon'] },
-        { type: 'explore', area: 'Odd Underground Passage', hint: 'Na passagem subterrânea sob Central Town, registre e vença Protect the Giant Digimeat 2.', od: ['od_meat_2'], sc: ['Parrotmon'] },
-        { type: 'boss', area: 'Fundo dos Esgotos — Combate contra o Trio', b: [0, 1, 2] },
-        { type: 'theater', area: 'In-Between Theater & DigiFarm (+30 AP → Rank 4!)', pers: true, ev: true, skills: true }
-      ],
-      14: [
-        { type: 'explore', area: 'Central Town: Downtown → Central Tower → Steel Maze', hint: 'Abra os baús de Boombox A e Punching Bag A em Steel Maze e pegue a Rusty Iron Texture à direita da entrada de Factorial Area! (Obs.: a Outer Dungeon de Downtown só existe no Presente, na M29.)', items: [0, 1, 2], sc: true },
-        { type: 'boss', area: 'Steel Point — Chefe da Missão', b: [0] },
-        { type: 'theater', area: 'In-Between Theater & DigiFarm — Pós-M14', pers: true, skills: true }
-      ],
-      15: [
-        { type: 'side', area: 'Central Town — Side Quests & Forja (Antes de ir p/ Factorial)', hint: 'Entregue a Rusty Iron Texture ao Zudomon (+50 AP) e pegue as outras 2 sides no oeste de Downtown (+135 AP totais!).', s: [0, 1, 2], items: [0, 1] },
-        { type: 'explore', area: 'Factorial Area & Factorial Town', hint: 'Vença as 2 corridas Speed is Victory 1 e 2 agora (não dependem de nível — a 2ª fica atrás de barris perto do Locomon e dá Witchmon Lv 25!).', od: ['od_speed_1', 'od_speed_2'], sc: true },
-        { type: 'boss', area: 'Meio da Dungeon — Subchefe', b: [0] },
-        { type: 'boss', area: 'Câmara do Vulcanusmon — Chefe Final da Missão', b: [1] },
-        { type: 'theater', area: 'Central Town: Station & In-Between Theater', pers: true, ev: true, skills: true }
-      ],
-      16: [
-        { type: 'side', area: 'Guardian Terminal — Side Quests (+170 AP sem chefes!)', hint: 'Limpe todas as 4 side quests no Guardian Terminal antes de seguir para o palácio.', s: [0, 1, 2, 3], items: [0] },
-        { type: 'explore', area: 'Guardian Palace → Sala de Junomon', hint: 'Avance a história falando com Junomon para liberar a rota de Abyss Beach.' },
-        { type: 'theater', area: 'DigiFarm & Agent Skills — Philanthropy -60% & Valor -40% (955/960 AP!)', pers: true, skills: true }
-      ],
-      17: [
-        { type: 'side', area: 'Central Town (Downtown) — Side Quests Pré-Abyss (★ BATE RANK 5!)', s: [0, 1] },
-        { type: 'explore', area: 'Abyss Beach (Passado) & Casa do Shellmon', hint: 'Com o Rank 5 liberado em Downtown, evolua seus Ultimates no Teatro ANTES de descer! PEGUE Classroom A no baú de Abyss Surface e nade a oeste do Blimpmon p/ vencer Speed is Victory 3 (Wingdramon Lv 30 grátis!). (Obs.: Time Attack 2 só aparece no Presente, na M27!)', items: [0, 1], od: ['od_speed_3'], sc: true },
-        { type: 'boss', area: 'Fundo do Mar → Corrente do Sharkmon (Chefe)', b: [0] },
-        { type: 'theater', area: 'Vila em Ruínas & In-Between Theater — Valor -80% & Cross Art: Heal', pers: true, skills: true }
-      ],
-      18: [
-        { type: 'side', area: 'Central Town, Abyss & Gear Forest — 5 Side Quests (+240 AP!)', hint: 'Limpe todas as 5 side quests (a da Muchomon fica em Shade Tree Pier) antes de avançar para a guerra na M19.', s: [0, 1, 2, 3, 4] },
-        { type: 'explore', area: 'Gear Forest: Station → Gear Forest Village', hint: 'Atrás do pilar a noroeste da vila está Protect the Giant Digimeat 1 (fácil de vencer agora → Wizardmon Lv 15!).', od: ['od_meat_1'], items: [0] },
-        { type: 'explore', area: 'Shade Tree Pier → Floating Island Plains', hint: 'Toque nos cristais de Ultimate Battle 2 (plataforma leste) e Time Attack 4 (entrada sul) p/ registrar no Teatro.', od: ['od_ult_2', 'od_time_4'], sc: true },
-        { type: 'boss', area: 'Coração de Gear Forest — Chefes da Missão', b: [0, 1] },
-        { type: 'theater', area: 'In-Between Theater — Philanthropy -80% & Cross Art: High Field!', pers: true, ev: true, skills: true }
-      ],
-      19: [
-        { type: 'side', area: 'Guardian Terminal & Locomon Station — Side Quest (+65 AP)', s: [0], items: [0] },
-        { type: 'explore', area: 'Trem Locomon → Grand Terminal', hint: 'Prepare cura e itens antes de entrar na sequência de combates do final do Ato I.' },
-        { type: 'boss', area: 'Sala do Trono — Sequência Final do Ato I', b: [0, 1, 2, 3] },
-        { type: 'theater', area: 'In-Between Theater — Cross Art: Revive & Education: Ultimate', pers: true, skills: true }
-      ],
-      21: [
-        { type: 'explore', area: 'Shinjuku Underground Waterway → Station → Waterfall Plaza', hint: 'Aproveite o retorno a Shinjuku para registrar/limpar os cristais pendentes do Ato 0 (Survive 2, Time Attack 1 e 3)!', items: [0], sc: true },
-        { type: 'boss', area: 'Prédio do Governo — Chefe (2 Fases)', b: [0] },
-        { type: 'theater', area: 'In-Between Theater — Education Mega+ & Amicability -40%', pers: true, skills: true }
-      ],
-      27: [
-        { type: 'explore', area: 'Abyss Beach (Presente!) → Rota Submarina → Domínio do Neptunemon', hint: 'AGORA NO PRESENTE aparece o cristal de Time Attack Boss Battle 2! Suba as escadas de Abyss Beach e atravesse a caverna.', items: [0], od: ['od_time_2'] },
-        { type: 'boss', area: 'Santuário da Venusmon — Chefe do Ato II', b: [0] },
-        { type: 'theater', area: 'Pós-Chefe — 3ª Escada de Amicability (-60% · Rank 6)', skills: true }
-      ],
-      28: [
-        { type: 'explore', area: 'Abyss Beach → MasterBlimpmon → Abyss Sanctuary (Presente)', hint: 'Pegue os 2 Augment Chips II nos baús internos e registre/vença Survive Until the End 3 (lado leste — só existe no Presente!) usando seus Ultimates + Cross Art: High Field!', items: [0, 1], od: ['od_survive_3'], sc: true },
-        { type: 'boss', area: 'Câmara do Santuário — Chefes', b: [0, 1] },
-        { type: 'theater', area: 'In-Between Theater — Caminho p/ Amicability -80%', skills: true }
-      ],
-      29: [
-        { type: 'explore', area: 'Central Town: Downtown (Presente!) & Rebellion Town', hint: 'AGORA NO PRESENTE aparece a caixa quebrável na passarela superior de Central Town: Downtown para Fight the Ultimate Digimon 3! Aproveite a forja do Zudomon em Rebellion Town.', items: [0], od: ['od_ult_3'] },
-        { type: 'theater', area: 'In-Between Theater — Amicability -80% (Todas as 4 Árvores em -80%!)', skills: true }
-      ],
-      30: [
-        { type: 'side', area: 'Abyss Sanctuary (Nordeste) — Side Quest (+75 AP)', s: [0] },
-        { type: 'explore', area: 'Gear Forest Village → Forest Sanctuary', hint: 'Use seu esquadrão Ultimate + Cross Art: High Field para avançar com tranquilidade.' },
-        { type: 'boss', area: 'Forest Sanctuary — Chefes', b: [0, 1] },
-        { type: 'theater', area: 'In-Between Theater — Abre Astute Perfection (45 AP)', skills: true }
-      ],
-      31: [
-        { type: 'explore', area: 'Gear Forest Village → World of Dreams', sc: true },
-        { type: 'boss', area: 'Forest Sanctuary — Chefes', b: [0, 1] },
-        { type: 'theater', area: 'In-Between Theater — Fecha Astute Perfection (100 AP!)', skills: true }
-      ],
-      32: [
-        { type: 'side', area: 'Gear Forest & Floating Rock Islands — Side Quests (+115 AP)', s: [0, 1] },
-        { type: 'explore', area: 'Rebellion Village → Factorial Town → Shinjuku: Kabukicho', hint: 'Siga pelos hubs até chegar à Underground Arena e Vision Square.' },
-        { type: 'boss', area: 'Underground Arena & Vision Square — Chefes', b: [0, 1, 2] },
-        { type: 'theater', area: 'In-Between Theater — Fecha Overprotective Perfection (180 AP exatos!)', pers: true, skills: true }
-      ],
-      33: [
-        { type: 'explore', area: 'Underground Arena → Factorial Town → Paradise Colosseum', hint: 'Vença Speed is Victory 4 no Colosseum p/ pegar MagnaGarurumon Lv 40 grátis e fechar a série de corridas!', items: [0], od: ['od_speed_4'] },
-        { type: 'boss', area: 'Arena Paradise Colosseum — Chave do Torneio', b: [0, 1] },
-        { type: 'theater', area: 'In-Between Theater — Caminho Valor p/ Daring Perfection', skills: true }
-      ],
-      34: [
-        { type: 'side', area: 'Rebellion Village & Paradise Colosseum — Side Quests (+315 AP + Omni Blade!)', hint: 'Vença "The Greatest OMNI Carnival" para ganhar +200 AP e a Omni Blade obrigatória do Paladin Mode (guarde p/ o Rank 8 na M41)!', s: [0, 1, 2], items: [0] },
-        { type: 'theater', area: 'In-Between Theater — Daring & Enlightened Perfection + Study of Wisdom!', pers: true, skills: true }
-      ],
-      37: [
-        { type: 'side', area: 'Central Town & Shinjuku — Side Quests (+145 AP)', s: [0, 1] },
-        { type: 'explore', area: 'Dark Castle → Portão do Submundo', hint: 'No lado leste do Dark Castle, registre/faça Protect the Giant Digimeat 3!', od: ['od_meat_3'] },
-        { type: 'boss', area: 'Salão do Trono Infernal — Chefe', b: [0] },
-        { type: 'theater', area: 'In-Between Theater — ★ BATE AGENT RANK 7 (2.710 AP · MEGAS!) & Strategic/Opportunistic Perfection', pers: true, skills: true }
-      ],
-      38: [
-        { type: 'explore', area: 'Rebellion Village → Government Building → Underground Base', hint: 'Estreie seu Trio Mega (Mastemon + Venusmon + Lilithmon + Lotosmon) recém-evoluído no Portão do Rank 7!' },
-        { type: 'boss', area: 'Underground Base — Chefe (Power Loader)', b: [0] },
-        { type: 'theater', area: 'In-Between Theater & DigiFarm — Personality Skills do Trio Mega + Body Boost HP!', pers: true, skills: true }
-      ],
-      39: [
-        { type: 'explore', area: 'Cosmic Terminal → Heat Cosmic & Chill Cosmic', hint: 'Quebre pedras em Heat Cosmic (oeste) e explore atrás do trono / passarela nordeste em Chill Cosmic p/ fechar os 3 cristais finais de Outer Dungeons! Escaneie Piedmon aqui!', items: [0], od: ['od_survive_4', 'od_meat_4', 'od_ult_4'], sc: true },
-        { type: 'boss', area: 'Santuários Cósmicos — Apollomon & Dianamon', b: [0, 1] },
-        { type: 'theater', area: 'In-Between Theater & DigiFarm — Preparar Apocalymon & Sociable Perfection', pers: true, skills: true }
-      ],
-      40: [
-        { type: 'explore', area: 'Terminal Otherside — Labirinto Gamma/Alpha/Beta', hint: 'Pegue os dois Augment Chips III (SPI e HP) nos baús do labirinto antes da sala do trono.', items: [0, 1], sc: true },
-        { type: 'boss', area: 'Sala do Trono — ClavisAngemon & Junomon', b: [0, 1] },
-        { type: 'theater', area: 'In-Between Theater — Passivas Finais pré-M41', skills: true }
-      ],
-      41: [
-        { type: 'explore', area: 'In-Between Theater & Convergência Temporal (Viagem Livre no Tempo!)', hint: 'A M41 libera viagem livre no tempo e a grande onda de side quests pré-chefe final para você cruzar 3.960 AP (Agent Rank 8 — Mega+!) antes da M42!', items: [0, 1] },
-        { type: 'theater', area: 'In-Between Theater — ★ BATE AGENT RANK 8+ (Paladin Mode & Apocalymon!)', pers: true, skills: true }
-      ],
-      42: [
-        { type: 'boss', area: 'Maratona dos 7 Great Demon Lords', hint: 'Todos são Virus e fracos a Luz — Mastemon (Combo Magic) + Venusmon (Great Embrace) + Lilithmon (Planning Ahead) + Apocalymon dominam!', b: [0, 1, 2, 3, 4, 5, 6] },
-        { type: 'boss', area: 'Chefe Final — Chronomon', b: [7] },
-        { type: 'side', area: 'Pós-Jogo — Side Quests Finais (+300 AP & Farm Infinito)', s: [0, 1, 2] },
-        { type: 'theater', area: 'In-Between Theater — Fechamento 100% das Árvores', skills: true }
-      ]
-    };
 
     const renderSideQuestsHtml = (m, qs) => qs.map(q => {
       const qk = 'q:' + q[0];
